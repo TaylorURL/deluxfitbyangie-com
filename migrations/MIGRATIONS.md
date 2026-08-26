@@ -4,7 +4,7 @@
   <b>Raw, append-only SQL DDL for the DeluxFit by Angie Supabase project.</b>
 </p>
 <p align="center">
-  Numbered files applied in order — schema, RLS policies, and storage buckets —<br />
+  Numbered files applied in order (schema, RLS policies, and storage buckets)<br />
   plus a transaction-wrapped self-test that proves clients see only their own rows.
 </p>
 
@@ -19,12 +19,12 @@
 ## Why this folder
 
 The schema, its row-level security, and the storage buckets are the security perimeter of the
-whole app — the browser talks to Postgres directly, so RLS is what keeps one client from
+whole app: the browser talks to Postgres directly, so RLS is what keeps one client from
 reading another's rows. These files are the append-only record of that perimeter. Files are
-numbered and applied in order; **never edit an already-applied migration — add a new
+numbered and applied in order; **never edit an already-applied migration. Add a new
 `NNNN_*.sql` file instead.**
 
-> **Note** — the `.sql` files are gitignored (`*.sql` in the repo's `.gitignore`), so this
+> **Note**: the `.sql` files are gitignored (`*.sql` in the repo's `.gitignore`), so this
 > document is the version-controlled record of the migration set. The SQL itself lives beside
 > this folder locally and is applied straight to Supabase (CLI, `psql`, or the dashboard SQL
 > editor); a fresh clone contains this document, not the files it describes.
@@ -33,7 +33,7 @@ numbered and applied in order; **never edit an already-applied migration — add
 
 | File | What it adds |
 | :--- | :----------- |
-| `0001_init.sql` | Initial schema — `profiles`, `memberships`, `plans`, `progress_entries`, `bookings`, `conversations`, `messages`, `content_items`; the `handle_new_user()` signup trigger, the `has_entitlement()` access check, the `booking_slots_taken` view, RLS policies, and indexes. |
+| `0001_init.sql` | Initial schema: `profiles`, `memberships`, `plans`, `progress_entries`, `bookings`, `conversations`, `messages`, `content_items`; the `handle_new_user()` signup trigger, the `has_entitlement()` access check, the `booking_slots_taken` view, RLS policies, and indexes. |
 | `0002_storage.sql` | Private `message-attachments` bucket + per-user folder RLS policies for the portal Messages tab. |
 | `0003_auth_roles.sql` | `profiles.role` column (`'staff' \| 'client'`, defaults to `'client'`), the `public.is_staff(uid)` helper, a `profiles_select_staff` policy so staff can read every profile, column-level UPDATE grants so users can change their own `full_name`/`email` but never their own `role`, and an updated `handle_new_user()` that honours an invited `role` claim (set server-side by the `invite-user` edge function). |
 | `0004_nutrition.sql` | `nutrition_plans` (per-client calorie/macro targets, meal-structure suggestions, resources, notes). RLS: select-own + select-staff; writes are service-role only (the `upsert-nutrition` function). |
@@ -43,7 +43,7 @@ numbered and applied in order; **never edit an already-applied migration — add
 
 `verify_rls_isolation.sql` is a non-destructive, transaction-wrapped test that seeds two
 throwaway clients, impersonates one (via the `request.jwt.claims` GUC that `auth.uid()` reads),
-and asserts that client sees ONLY their own rows across every per-client table — then
+and asserts that client sees ONLY their own rows across every per-client table, then
 `ROLLBACK`s. It prints `RLS ISOLATION: ALL CHECKS PASSED` on success, or raises an exception
 naming the leaking table otherwise.
 
@@ -73,7 +73,7 @@ psql "$SUPABASE_DB_URL" -f migrations/0001_init.sql
 ```
 
 Get `SUPABASE_DB_URL` (the Postgres connection string) from
-**Project Settings → Database → Connection string** in the Supabase dashboard.
+**Project Settings > Database > Connection string** in the Supabase dashboard.
 
 ### SQL editor
 
@@ -81,15 +81,15 @@ Paste the file contents into the dashboard SQL editor and run.
 
 ## How it works
 
-- **Re-runnable by design** — `create table if not exists`, `create or replace function`,
+- **Re-runnable by design**: `create table if not exists`, `create or replace function`,
   `drop policy if exists` before each `create policy`, and `create index if not exists`.
-- **RLS on every table** — client access is read-only ("select own"); all sensitive writes
+- **RLS on every table**: client access is read-only ("select own"); all sensitive writes
   happen in edge functions using the service-role key, which bypasses RLS. See
   [`supabase/functions/EDGE_FUNCTIONS.md`](../supabase/functions/EDGE_FUNCTIONS.md).
-- **`pgcrypto` enabled** — for `gen_random_uuid()`.
+- **`pgcrypto` enabled**, for `gen_random_uuid()`.
 
 <br />
 
 <p align="center">
-  <sub>Every row scoped to its owner — proven on rollback.</sub>
+  <sub>Every row scoped to its owner, proven on rollback.</sub>
 </p>

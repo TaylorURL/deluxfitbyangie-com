@@ -24,11 +24,13 @@ export default function PlanPanel({ plans, entitlements }) {
         <div className="flex flex-col gap-5">
           {plans.map(plan => (
             <Card key={plan.id} variant="surface">
-              <h3 className="font-display text-xl font-400 uppercase tracking-[0.01em] text-df-text">
+              <h3 className="font-400 font-display text-xl uppercase tracking-[0.01em] text-df-text">
                 {plan.title}
               </h3>
               {plan.summary && (
-                <p className="mt-2 text-[15px] leading-relaxed text-df-text-muted">{plan.summary}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-df-text-muted">
+                  {plan.summary}
+                </p>
               )}
               {Array.isArray(plan.content?.weeks) && (
                 <ul className="mt-4 flex flex-col gap-2">

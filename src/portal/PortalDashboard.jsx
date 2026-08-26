@@ -40,7 +40,7 @@ function PortalLoadingSkeleton({ label }) {
   return (
     <div role="status" aria-live="polite" className="animate-df-fade-up">
       <span className="sr-only">{label}</span>
-      <div className="flex items-center gap-3.5 border-b border-df-border pb-6">
+      <div className="flex items-center gap-4 border-b border-df-border pb-6">
         <div className="h-12 w-12 shrink-0 animate-pulse rounded-df-md bg-df-surface-2" />
         <div className="flex flex-col gap-2">
           <div className="h-2.5 w-24 animate-pulse rounded-df-full bg-df-surface-2" />

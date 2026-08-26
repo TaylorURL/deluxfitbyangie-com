@@ -241,7 +241,7 @@ export default function AdminNutrition() {
             {!draft && (
               <Button onClick={openCreate} className="shrink-0">
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                New plan
+                New Plan
               </Button>
             )}
           </div>
@@ -268,7 +268,7 @@ export default function AdminNutrition() {
                 <Input
                   value={draft.title}
                   onChange={setField('title')}
-                  placeholder="Cutting — 1,900 kcal"
+                  placeholder="Cutting, 1,900 kcal"
                   autoComplete="off"
                 />
               </Field>
@@ -332,7 +332,7 @@ export default function AdminNutrition() {
                       <Input
                         value={row.suggestion}
                         onChange={setRow('meals', index, 'suggestion')}
-                        placeholder="Greek yogurt, berries, oats — ~40g protein"
+                        placeholder="Greek yogurt, berries, oats, about 40g protein"
                         autoComplete="off"
                       />
                     </Field>
@@ -345,7 +345,7 @@ export default function AdminNutrition() {
 
               <RepeatableSection
                 title="Resources"
-                helper="Optional links — grocery lists, recipes, supplement guides."
+                helper="Optional links: grocery lists, recipes, supplement guides."
                 rows={draft.resources}
                 onAdd={addRow('resources', { label: '', url: '' })}
                 addLabel="Add resource"
@@ -375,7 +375,7 @@ export default function AdminNutrition() {
                 disabled={isWorking}
               />
 
-              <Field label="Notes (optional)">
+              <Field label="Notes (Optional)">
                 <Textarea
                   rows={3}
                   value={draft.notes}
@@ -406,12 +406,12 @@ export default function AdminNutrition() {
                   ) : isEditing ? (
                     <>
                       <Save className="h-4 w-4" aria-hidden="true" />
-                      Save changes
+                      Save Changes
                     </>
                   ) : (
                     <>
                       <Plus className="h-4 w-4" aria-hidden="true" />
-                      Create plan
+                      Create Plan
                     </>
                   )}
                 </Button>

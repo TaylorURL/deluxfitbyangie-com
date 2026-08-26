@@ -113,7 +113,7 @@ export default function PlanQuickEditor({ clientId, plans, reload }) {
         {!open && (
           <Button type="button" variant="outline" size="sm" onClick={startCreate}>
             <Plus className="h-4 w-4" aria-hidden="true" />
-            New plan
+            New Plan
           </Button>
         )}
       </div>
@@ -182,7 +182,7 @@ export default function PlanQuickEditor({ clientId, plans, reload }) {
                 variant="ghost"
                 size="sm"
                 onClick={closeForm}
-                aria-label="Close form"
+                aria-label="Close Form"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -206,12 +206,12 @@ export default function PlanQuickEditor({ clientId, plans, reload }) {
             <Field label="Summary" helper="A short description shown to the client.">
               <Textarea value={form.summary} onChange={set('summary')} rows={2} />
             </Field>
-            <Field label="Weeks" helper="One week per line — each line becomes a week title.">
+            <Field label="Weeks" helper="One week per line. Each line becomes a week title.">
               <Textarea
                 value={form.weeks}
                 onChange={set('weeks')}
                 rows={5}
-                placeholder={'Week 1 — Foundation\nWeek 2 — Build\nWeek 3 — Peak'}
+                placeholder={'Week 1, Foundation\nWeek 2, Build\nWeek 3, Peak'}
               />
             </Field>
             <div className="flex gap-3">

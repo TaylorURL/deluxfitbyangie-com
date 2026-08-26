@@ -185,7 +185,7 @@ export default function AdminContent() {
           {!draft && (
             <Button onClick={openCreate} className="shrink-0">
               <Plus className="h-4 w-4" aria-hidden="true" />
-              New item
+              New Item
             </Button>
           )}
         </div>
@@ -212,12 +212,12 @@ export default function AdminContent() {
               <Input
                 value={draft.title}
                 onChange={setField('title')}
-                placeholder="Lower-body strength — week 1"
+                placeholder="Lower-body strength, week 1"
                 autoComplete="off"
               />
             </Field>
 
-            <Field label="Description (optional)">
+            <Field label="Description (Optional)">
               <Textarea
                 rows={3}
                 value={draft.description}
@@ -236,7 +236,7 @@ export default function AdminContent() {
                   ))}
                 </Select>
               </Field>
-              <Field label="Media type">
+              <Field label="Media Type">
                 <Select value={draft.mediaType} onChange={setField('mediaType')}>
                   {MEDIA_TYPE_OPTIONS.map(option => (
                     <option key={option.value} value={option.value}>
@@ -245,7 +245,7 @@ export default function AdminContent() {
                   ))}
                 </Select>
               </Field>
-              <Field label="Access level">
+              <Field label="Access Level">
                 <Select value={draft.accessLevel} onChange={setField('accessLevel')}>
                   {ACCESS_LEVEL_OPTIONS.map(option => (
                     <option key={option.value} value={option.value}>
@@ -256,7 +256,7 @@ export default function AdminContent() {
               </Field>
             </div>
 
-            <Field label="Sort order" helper="Lower numbers appear first in the library.">
+            <Field label="Sort Order" helper="Lower numbers appear first in the library.">
               <Input
                 type="number"
                 value={draft.sort}
@@ -267,11 +267,11 @@ export default function AdminContent() {
 
             <div className="bg-df-surface-2/40 grid gap-3 rounded-df-md border border-df-border p-4">
               <p className="text-[11px] font-700 uppercase tracking-[0.18em] text-df-text-muted">
-                Media source
+                Media Source
               </p>
               <Field
                 label="External URL"
-                helper="Paste a link to a hosted video or article — or upload a file below instead."
+                helper="Paste a link to a hosted video or article, or upload a file below instead."
               >
                 <Input
                   type="url"
@@ -296,7 +296,7 @@ export default function AdminContent() {
                   type="file"
                   onChange={handleFileChange}
                   disabled={isWorking}
-                  className="bg-df-surface-2/60 block w-full cursor-pointer rounded-df-md border border-df-border-input text-sm text-df-text-muted file:mr-4 file:cursor-pointer file:border-0 file:bg-df-surface-3 file:px-4 file:py-2.5 file:text-[11px] file:font-700 file:uppercase file:tracking-[0.18em] file:text-df-text hover:file:bg-df-accent-soft hover:file:text-df-accent-bright disabled:cursor-not-allowed disabled:opacity-50"
+                  className="bg-df-surface-2/60 block w-full cursor-pointer rounded-df-md border border-df-border-input text-sm text-df-text-muted file:mr-4 file:cursor-pointer file:border-0 file:bg-df-surface-3 file:px-4 file:py-3 file:text-[11px] file:font-700 file:uppercase file:tracking-[0.18em] file:text-df-text hover:file:bg-df-accent-soft hover:file:text-df-accent-bright disabled:cursor-not-allowed disabled:opacity-50"
                 />
                 {pickedFile ? (
                   <p className="bg-df-surface-2/60 mt-2 flex items-center justify-between gap-3 rounded-df-sm border border-df-border px-3 py-2 text-xs text-df-text">
@@ -334,7 +334,7 @@ export default function AdminContent() {
               <div className="flex items-center justify-between">
                 <p className="inline-flex items-center gap-2 text-[11px] font-700 uppercase tracking-[0.18em] text-df-text-muted">
                   <Users className="h-4 w-4" aria-hidden="true" />
-                  Assign to clients
+                  Assign to Clients
                 </p>
                 {!assigning ? (
                   <Button
@@ -343,10 +343,10 @@ export default function AdminContent() {
                     onClick={() => setAssigning(true)}
                     disabled={isWorking}
                   >
-                    Edit assignments
+                    Edit Assignments
                   </Button>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-600 uppercase tracking-[0.16em] text-df-accent">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-600 uppercase tracking-[0.16em] text-df-accent">
                     <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                     Editing
                   </span>
@@ -390,12 +390,12 @@ export default function AdminContent() {
                 ) : isEditing ? (
                   <>
                     <Save className="h-4 w-4" aria-hidden="true" />
-                    Save changes
+                    Save Changes
                   </>
                 ) : (
                   <>
                     <Upload className="h-4 w-4" aria-hidden="true" />
-                    Create item
+                    Create Item
                   </>
                 )}
               </Button>

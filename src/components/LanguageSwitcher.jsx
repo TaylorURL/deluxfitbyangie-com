@@ -2,7 +2,7 @@ import { cn } from '@deluxfit/ds'
 import { useContent, useLanguage } from '@/i18n'
 
 const SWITCHER_BASE =
-  'group/lang inline-flex items-center rounded-df-sm border border-df-border-strong bg-df-surface/40 p-0.5 transition-colors duration-200 ease-df-out hover:border-df-border-hover'
+  'group/lang inline-flex items-center rounded-df-sm border border-df-border-strong bg-df-surface/40 p-1 transition-colors duration-200 ease-df-out hover:border-df-border-hover'
 
 const OPTION_BASE =
   'relative inline-flex items-center justify-center rounded-df-xs px-3 text-[11px] font-700 uppercase tracking-[0.22em] transition-colors duration-200 ease-df-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-df-bg'
@@ -18,8 +18,7 @@ export default function LanguageSwitcher({ size = 'sm', block = false, className
   const heightClass = size === 'md' ? 'h-12' : 'h-10'
   const optionHeight = size === 'md' ? 'h-11' : 'h-9'
 
-  const ariaFor = code =>
-    code === 'es' ? language.switchToSpanish : language.switchToEnglish
+  const ariaFor = code => (code === 'es' ? language.switchToSpanish : language.switchToEnglish)
 
   return (
     <div

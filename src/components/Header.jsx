@@ -1,3 +1,5 @@
+/* nav: n1b-saas-three-section */
+
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Menu, X, UserCircle, ArrowUpRight, ShieldCheck } from 'lucide-react'
@@ -7,6 +9,7 @@ import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
 import { Link, useLocation, normalizePath } from '@/router'
 import { Magnet } from '@/components/reactbits'
+import BrandLogo from '@/components/BrandLogo'
 
 const MotionDiv = motion.div
 const MotionButton = motion.button
@@ -53,9 +56,9 @@ function useNavbarTone(defaultTone, pathname) {
   const [tone, setTone] = useState(defaultTone)
   useEffect(() => {
     if (typeof window === 'undefined') return
-    let pending = false
+    let frame = 0
     const probe = () => {
-      pending = false
+      frame = 0
       const navbar = document.querySelector('[data-navbar]')
       if (!navbar) return
       const navRect = navbar.getBoundingClientRect()
@@ -73,14 +76,15 @@ function useNavbarTone(defaultTone, pathname) {
       setTone(prev => (prev === next ? prev : next))
     }
     const onScroll = () => {
-      if (pending) return
-      pending = true
-      requestAnimationFrame(probe)
+      if (frame) return
+      frame = requestAnimationFrame(probe)
     }
     probe()
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll)
     return () => {
+      // A frame already queued would otherwise run against a torn-down tree.
+      if (frame) cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
@@ -170,9 +174,9 @@ function ClientLoginLink({ block = false, iconOnly = false, onClick, label, aria
       aria-label={ariaLabel}
       className={cn(
         'group/login inline-flex shrink-0 items-center justify-center gap-2 rounded-df-sm border border-df-border-strong text-[11px] font-700 uppercase tracking-[0.2em] text-df-text-muted transition-colors duration-200 ease-df-out hover:border-df-border-hover hover:bg-df-surface-2 hover:text-df-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-df-bg',
-        block && 'h-12 w-full px-3.5 text-[12px]',
+        block && 'h-12 w-full px-4 text-[12px]',
         !block && iconOnly && 'h-10 w-10',
-        !block && !iconOnly && 'h-10 px-3.5'
+        !block && !iconOnly && 'h-10 px-4'
       )}
     >
       <UserCircle
@@ -194,7 +198,7 @@ function AdminLink({ block = false, onClick, label, ariaLabel }) {
       aria-label={ariaLabel}
       className={cn(
         'group/admin inline-flex shrink-0 items-center justify-center gap-2 rounded-df-sm border border-df-accent bg-df-accent-softer text-[11px] font-700 uppercase tracking-[0.2em] text-df-accent-bright transition-colors duration-200 ease-df-out hover:bg-df-accent-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-df-bg',
-        block ? 'h-12 w-full px-3.5 text-[12px]' : 'h-10 px-3.5'
+        block ? 'h-12 w-full px-4 text-[12px]' : 'h-10 px-4'
       )}
     >
       <ShieldCheck aria-hidden="true" className="h-4 w-4" />
@@ -258,10 +262,13 @@ export default function Header() {
           // 12px scroll-threshold crossover. `color` is in the transition list
           // so descendant text smoothly fades between tones as the navbar's
           // `data-theme` flips at section boundaries.
-          'fixed inset-x-0 top-0 z-sticky transform-gpu transition-[background-color,color,border-color,box-shadow] duration-200 ease-df-out',
+          'fixed inset-x-0 top-0 z-sticky transform-gpu transition-[background-color,color,box-shadow] duration-200 ease-df-out',
+          // The hairline is an inset shadow rather than a border: a border adds
+          // its width to the bar, and the bar's height is a token every sticky
+          // offset below it reads.
           scrolled
-            ? 'bg-df-bg/85 border-b border-df-border shadow-[0_1px_0_rgba(225,29,42,0.18),0_18px_40px_-22px_var(--df-shadow-key)] [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]'
-            : 'border-b border-transparent bg-transparent'
+            ? 'bg-df-bg/85 shadow-[inset_0_-1px_0_var(--df-border),0_1px_0_var(--df-accent-wash),0_18px_40px_-22px_var(--df-shadow-key)] [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]'
+            : 'bg-transparent'
         )}
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
@@ -269,7 +276,7 @@ export default function Header() {
           <div
             className={cn(
               'relative flex items-center justify-between gap-3 transition-[height] duration-300 ease-df-out sm:gap-4',
-              scrolled ? 'h-14 sm:h-[68px]' : 'h-16 sm:h-24'
+              scrolled ? 'h-[var(--df-header-height-scrolled)]' : 'h-[var(--df-header-height)]'
             )}
           >
             <Link
@@ -281,23 +288,13 @@ export default function Header() {
                 aria-hidden="true"
                 className="absolute -inset-3 -z-10 rounded-df-md bg-df-accent opacity-0 blur-2xl transition-opacity duration-500 ease-df-out group-hover/logo:opacity-30"
               />
-              <img
-                src="/deluxfit-logo.png"
+              <BrandLogo
                 alt={brand.fullName}
-                width="946"
-                height="308"
+                inverted={!isLightTone}
                 className={cn(
-                  // The source PNG is black text + red accent on transparent.
-                  // Over dark sections we invert (white + red); over light we
-                  // leave it untouched (black + red). Both states use the same
-                  // filter function list so the interpolation is smooth.
-                  'w-auto select-none transition-[height,filter] duration-200 ease-df-out',
-                  scrolled ? 'h-6 sm:h-8' : 'h-7 sm:h-10',
-                  isLightTone
-                    ? '[filter:invert(0)_hue-rotate(0deg)]'
-                    : '[filter:invert(1)_hue-rotate(180deg)]'
+                  'transition-[height,filter] duration-200 ease-df-out',
+                  scrolled ? 'h-6 sm:h-8' : 'h-7 sm:h-10'
                 )}
-                draggable="false"
               />
             </Link>
 
@@ -315,14 +312,14 @@ export default function Header() {
               ))}
             </nav>
 
-            <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
+            <div className="hidden shrink-0 items-center gap-3 xl:flex">
               {isStaff && <AdminLink label={header.admin} ariaLabel={header.adminAria} />}
               <ClientLoginLink
                 iconOnly
                 label={header.clientLogin}
                 ariaLabel={header.clientLoginAria}
               />
-                            <Magnet padding={70} magnetStrength={4}>
+              <Magnet padding={70} magnetStrength={4}>
                 <PrimaryCta href={header.primaryCtaHref} label={header.primaryCta} />
               </Magnet>
             </div>
@@ -448,7 +445,7 @@ function MobileNavPortal({
                       <span>{item.label}</span>
                       <ArrowUpRight
                         aria-hidden="true"
-                        className="h-6 w-6 text-df-text-faint transition-all duration-300 ease-df-out group-hover/mlink:-translate-y-1 group-hover/mlink:translate-x-1 group-hover/mlink:text-df-accent"
+                        className="h-6 w-6 text-df-text-faint transition-[transform,color] duration-300 ease-df-out group-hover/mlink:-translate-y-1 group-hover/mlink:translate-x-1 group-hover/mlink:text-df-accent"
                       />
                     </Link>
                   )

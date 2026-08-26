@@ -37,7 +37,7 @@ function Section({ title, intro, children }) {
         <h3 className="font-400 font-display text-lg uppercase tracking-tight text-df-text">
           {title}
         </h3>
-        {intro && <p className="mt-1.5 text-sm leading-relaxed text-df-text-muted">{intro}</p>}
+        {intro && <p className="mt-2 text-sm leading-relaxed text-df-text-muted">{intro}</p>}
       </div>
       {children}
     </SectionCard>
@@ -79,10 +79,18 @@ function BookingsList({ bookings }) {
       <table className="w-full border-collapse text-left text-sm">
         <thead>
           <tr className="border-b border-df-border bg-df-surface-2 text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted">
-            <th className="px-4 py-3">Service</th>
-            <th className="px-4 py-3">Slot</th>
-            <th className="px-4 py-3">Focus</th>
-            <th className="px-4 py-3">Status</th>
+            <th scope="col" className="px-4 py-3">
+              Service
+            </th>
+            <th scope="col" className="px-4 py-3">
+              Slot
+            </th>
+            <th scope="col" className="px-4 py-3">
+              Focus
+            </th>
+            <th scope="col" className="px-4 py-3">
+              Status
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -169,7 +177,7 @@ export default function ClientDetail({ clientId, emphasis = 'manage' }) {
         </div>
         <div className="flex flex-wrap gap-2">
           {(memberships ?? []).map(m => (
-            <div key={m.id} className="flex items-center gap-1.5">
+            <div key={m.id} className="flex items-center gap-2">
               <Badge tone="accent" variant="soft" size="sm">
                 {m.product === 'coaching' ? 'Coaching' : 'Membership'}
               </Badge>

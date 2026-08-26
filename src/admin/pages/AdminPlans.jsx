@@ -196,7 +196,7 @@ export default function AdminPlans() {
             {!draft && (
               <Button onClick={openCreate} className="shrink-0">
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                New program
+                New Program
               </Button>
             )}
           </div>
@@ -219,7 +219,7 @@ export default function AdminPlans() {
                 </Button>
               </div>
 
-              <Field label="Program title" helper="e.g. Glute Growth — 8-week block">
+              <Field label="Program Title" helper="e.g. Glute Growth, 8-week block">
                 <Input
                   value={draft.title}
                   onChange={setField('title')}
@@ -234,7 +234,7 @@ export default function AdminPlans() {
                 ))}
               </datalist>
 
-              <Field label="Summary (optional)">
+              <Field label="Summary (Optional)">
                 <Textarea
                   rows={3}
                   value={draft.summary}
@@ -244,7 +244,7 @@ export default function AdminPlans() {
               </Field>
 
               <Field
-                label="Weekly schedule"
+                label="Weekly Schedule"
                 helper="One week per line. Each non-empty line becomes a week in the client's plan."
               >
                 <Textarea
@@ -252,7 +252,7 @@ export default function AdminPlans() {
                   value={draft.schedule}
                   onChange={setField('schedule')}
                   placeholder={
-                    'Week 1 — Foundation: full-body, 3 sessions\nWeek 2 — Build: add volume on lower body\nWeek 3 — Push: progressive overload'
+                    'Week 1, Foundation: full-body, 3 sessions\nWeek 2, Build: add volume on lower body\nWeek 3, Push: progressive overload'
                   }
                 />
               </Field>
@@ -279,12 +279,12 @@ export default function AdminPlans() {
                   ) : isEditing ? (
                     <>
                       <Save className="h-4 w-4" aria-hidden="true" />
-                      Save changes
+                      Save Changes
                     </>
                   ) : (
                     <>
                       <Plus className="h-4 w-4" aria-hidden="true" />
-                      Create program
+                      Create Program
                     </>
                   )}
                 </Button>
@@ -340,7 +340,7 @@ function PlanRow({ plan, onEdit, onDelete, busy }) {
               <StatusBadge status={plan.status} />
             </div>
             {plan.summary ? (
-              <p className="mt-1.5 text-sm leading-relaxed text-df-text-muted">{plan.summary}</p>
+              <p className="mt-2 text-sm leading-relaxed text-df-text-muted">{plan.summary}</p>
             ) : null}
             <p className="mt-2 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-faint">
               {weeks.length} {weeks.length === 1 ? 'week' : 'weeks'}

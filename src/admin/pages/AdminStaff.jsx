@@ -81,11 +81,11 @@ export default function AdminStaff() {
               autoComplete="off"
             />
           </Field>
-          <Field label="Full name (optional)" error={errors.fullName}>
+          <Field label="Full Name (Optional)" error={errors.fullName}>
             <Input
               value={values.fullName}
               onChange={handleChange('fullName')}
-              placeholder="Jane Doe"
+              placeholder="First and last name"
               autoComplete="off"
             />
           </Field>
@@ -106,7 +106,7 @@ export default function AdminStaff() {
               ) : (
                 <>
                   <Send className="h-4 w-4" aria-hidden="true" />
-                  Send invite
+                  Send Invite
                 </>
               )}
             </Button>

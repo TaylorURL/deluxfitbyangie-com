@@ -72,14 +72,14 @@ export default function Signup() {
       <AuthCard
         title="Create account"
         subtitle="Join the DeluxFit community. Members get the full library and one-on-one coaching."
-        footerLinks={[{ href: '/login', label: 'Already a member? Sign in' }]}
+        footerLinks={[{ href: '/login', label: 'Already a Member? Sign In' }]}
       >
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <Field label="Full name" error={errors.name}>
+          <Field label="Full Name" error={errors.name}>
             <Input
               value={values.name}
               onChange={handleChange('name')}
-              placeholder="Jane Doe"
+              placeholder="First and last name"
               autoComplete="name"
             />
           </Field>
@@ -110,7 +110,7 @@ export default function Signup() {
               </>
             ) : (
               <>
-                Create account
+                Create Account
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}

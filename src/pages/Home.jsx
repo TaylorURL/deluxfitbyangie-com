@@ -14,6 +14,7 @@ import {
 import { useContent } from '@/i18n'
 import { Link } from '@/router'
 import FramedPhoto from '@/components/FramedPhoto'
+import { imageBox, imageSrcSet } from '@/lib/images'
 import PhotoGallery from '@/components/PhotoGallery'
 import ProgramsGrid from '@/components/ProgramsGrid'
 import AnimatedBackdrop from '@/components/AnimatedBackdrop'
@@ -21,43 +22,43 @@ import { ShinyText, GradientText } from '@/components/reactbits'
 
 const HOME_GALLERY = [
   {
-    src: '/brand/gym-battle-ropes.jpg',
+    src: '/brand/gym-battle-ropes.webp',
     alt: 'Angie driving battle ropes on the turf, pink kit, gym session',
     span: 'wide',
     objectPosition: 'object-[50%_30%]',
   },
   {
-    src: '/brand/studio-red-mat-seated.jpg',
+    src: '/brand/studio-red-mat-seated.webp',
     alt: 'Angie seated on a crimson mat in a studio portrait',
     span: 'tall',
     objectPosition: 'object-[60%_35%]',
   },
   {
-    src: '/brand/gym-back-squat-discipline.jpg',
+    src: '/brand/gym-back-squat-discipline.webp',
     alt: 'Angie under the bar setting up a back squat in the rack',
     span: 'regular',
     objectPosition: 'object-[50%_45%]',
   },
   {
-    src: '/brand/studio-dumbbell-side-pose.jpg',
+    src: '/brand/studio-dumbbell-side-pose.webp',
     alt: 'Angie holding a dumbbell, step-up pose, studio lighting',
     span: 'regular',
     objectPosition: 'object-[55%_25%]',
   },
   {
-    src: '/brand/gym-dumbbell-deadlift.jpg',
+    src: '/brand/gym-dumbbell-deadlift.webp',
     alt: 'Angie mid-rep of a dumbbell Romanian deadlift in the gym',
     span: 'regular',
     objectPosition: 'object-[50%_30%]',
   },
   {
-    src: '/brand/studio-cobra-stretch.jpg',
+    src: '/brand/studio-cobra-stretch.webp',
     alt: 'Angie in an upward stretch, studio session, dumbbells at her side',
     span: 'wide',
     objectPosition: 'object-[40%_40%]',
   },
   {
-    src: '/brand/gym-leg-press.jpg',
+    src: '/brand/gym-leg-press.webp',
     alt: 'Angie pressing through a heavy leg-press set',
     span: 'wide',
     objectPosition: 'object-[50%_35%]',
@@ -102,19 +103,24 @@ export default function Home() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_80%_5%,rgba(225,29,42,0.16),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_80%_5%,var(--df-accent-wash-soft),transparent_60%)]"
         />
         {/* React Bits Aurora — a live crimson aurora drifts behind the wordmark. */}
         <AnimatedBackdrop variant="aurora" opacity={0.45} />
 
-        <Container size="xl" className="pb-14 pt-24 sm:pb-20 sm:pt-40 lg:pb-24 lg:pt-48">
-          <span className="inline-flex items-center gap-2.5 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright">
+        <Container size="xl" className="pb-12 pt-20 sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32">
+          <span className="inline-flex items-center gap-3 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright">
             <span className="h-1.5 w-1.5 rounded-df-full bg-df-accent" aria-hidden="true" />
-            <ShinyText text={hero.badge} color="#c81a27" shineColor="#ff8b95" speed={4} />
+            <ShinyText
+              text={hero.badge}
+              color="var(--df-shine)"
+              shineColor="var(--df-shine-highlight)"
+              speed={4}
+            />
           </span>
 
           <MotionH1
-            className="mt-5 font-display text-[clamp(2.5rem,11vw,9rem)] font-400 uppercase leading-[0.86] tracking-[-0.01em] text-df-text sm:mt-7"
+            className="font-400 mt-5 font-display text-[clamp(2.5rem,9.5vw,7.5rem)] uppercase leading-[0.86] tracking-[-0.01em] text-df-text sm:mt-6"
             variants={prefersReducedMotion ? undefined : LINE_STAGGER}
             initial={prefersReducedMotion ? false : 'hidden'}
             animate={prefersReducedMotion ? undefined : 'visible'}
@@ -135,7 +141,7 @@ export default function Home() {
             ))}
           </MotionH1>
 
-          <div className="mt-10 grid items-end gap-10 border-t border-df-border pt-8 sm:mt-16 sm:pt-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-8 grid items-end gap-8 border-t border-df-border pt-6 sm:mt-12 sm:gap-10 sm:pt-8 lg:grid-cols-[1.4fr_1fr]">
             <div className="max-w-xl">
               <p className="text-base leading-relaxed text-df-text-muted sm:text-lg">
                 {hero.subhead}
@@ -162,22 +168,28 @@ export default function Home() {
             </div>
 
             <MotionDiv
-              className="relative mx-auto w-full max-w-[18rem] sm:max-w-sm lg:mx-0 lg:justify-self-end"
+              className="relative mx-auto w-full max-w-[15rem] sm:max-w-[18rem] lg:mx-0 lg:justify-self-end"
               initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
               animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.25 }}
             >
               <FramedPhoto
-                src="/brand/studio-portrait-dumbbells.jpg"
+                src="/brand/studio-portrait-dumbbells.webp"
                 alt={hero.imageAlt}
                 aspect="aspect-[4/5]"
+                priority
               />
-              <div className="absolute -bottom-4 left-2 rounded-df-md border border-df-glass-border bg-df-glass-fill px-4 py-2.5 backdrop-blur-xl sm:-bottom-5 sm:-left-5 sm:px-5 sm:py-3">
+              <div className="absolute -bottom-4 left-2 rounded-df-md border border-df-glass-border bg-df-glass-fill px-4 py-3 backdrop-blur-xl sm:-bottom-5 sm:-left-5 sm:px-5 sm:py-3">
                 {/* React Bits GradientText — the headline stat glows in animated crimson. */}
                 <GradientText
-                  colors={['#fb3645', '#e11d2a', '#ff8b95', '#e11d2a']}
+                  colors={[
+                    'var(--df-accent-bright)',
+                    'var(--df-accent)',
+                    'var(--df-shine-highlight)',
+                    'var(--df-accent)',
+                  ]}
                   animationSpeed={6}
-                  className="!mx-0 font-display text-[clamp(1.75rem,5vw,3rem)] font-400 leading-none tabular-nums"
+                  className="font-400 !mx-0 font-display text-[clamp(1.75rem,5vw,3rem)] tabular-nums leading-none"
                 >
                   {hero.trust.pillarValue}
                 </GradientText>
@@ -204,7 +216,7 @@ export default function Home() {
                 className="absolute -inset-4 -z-10 rounded-df-2xl bg-df-accent-soft blur-3xl"
               />
               <FramedPhoto
-                src="/brand/studio-kettlebell-portrait.jpg"
+                src="/brand/studio-kettlebell-portrait.webp"
                 alt={intro.imageAlt}
                 aspect="aspect-[4/5]"
               />
@@ -268,7 +280,7 @@ export default function Home() {
                 <Card variant="surface" className="relative flex h-full flex-col overflow-hidden">
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-4 top-2 font-display text-6xl font-400 leading-none tabular-nums text-df-surface-3"
+                    className="font-400 pointer-events-none absolute right-4 top-2 font-display text-6xl tabular-nums leading-none text-df-surface-3"
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -278,7 +290,7 @@ export default function Home() {
                   >
                     <Icon className="h-6 w-6" strokeWidth={2} />
                   </span>
-                  <h3 className="mt-6 font-display text-2xl font-400 uppercase tracking-[0.01em] text-df-text">
+                  <h3 className="font-400 mt-6 font-display text-2xl uppercase tracking-[0.01em] text-df-text">
                     {title}
                   </h3>
                   <p className="mt-3 text-[15px] leading-relaxed text-df-text-muted">
@@ -312,7 +324,12 @@ export default function Home() {
             <div className="flex items-center gap-4">
               <SectionIndex>04</SectionIndex>
               <SectionEyebrow>
-                <ShinyText text="In the gym" color="#c81a27" shineColor="#ff8b95" speed={4} />
+                <ShinyText
+                  text="In the gym"
+                  color="var(--df-shine)"
+                  shineColor="var(--df-shine-highlight)"
+                  speed={4}
+                />
               </SectionEyebrow>
             </div>
             <SplitHeading
@@ -321,8 +338,8 @@ export default function Home() {
               className="mt-5 max-w-[20ch] text-[clamp(2rem,4.5vw,3.25rem)] leading-[0.95]"
             />
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-df-text-muted sm:text-lg">
-              Studio portraits and gym sessions from the DeluxFit shoot — the same energy
-              Angie brings to every program.
+              Studio portraits and gym sessions from the DeluxFit shoot, the same energy Angie
+              brings to every program.
             </p>
           </Reveal>
 
@@ -338,7 +355,11 @@ export default function Home() {
         className="relative isolate overflow-hidden border-y border-df-border bg-df-bg py-20 text-df-text sm:py-36"
       >
         <img
-          src="/brand/gym-back-squat-discipline.jpg"
+          src="/brand/gym-back-squat-discipline.webp"
+          srcSet={imageSrcSet('/brand/gym-back-squat-discipline.webp')}
+          sizes="100vw"
+          width={imageBox('/brand/gym-back-squat-discipline.webp')?.width}
+          height={imageBox('/brand/gym-back-squat-discipline.webp')?.height}
           alt=""
           aria-hidden="true"
           loading="lazy"
@@ -347,11 +368,11 @@ export default function Home() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-df-bg via-df-bg/85 to-df-bg"
+          className="via-df-bg/85 pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-df-bg to-df-bg"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,rgba(189,21,33,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,var(--df-accent-wash-deep),transparent_70%)]"
         />
         <Container size="lg">
           <Reveal className="flex flex-col items-start">

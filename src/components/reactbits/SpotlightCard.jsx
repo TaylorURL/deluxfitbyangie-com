@@ -1,56 +1,60 @@
-import { useRef, useState } from 'react';
+import { useCallback, useRef } from 'react'
 
-const SpotlightCard = ({ children, className = '', spotlightColor = 'rgba(255, 255, 255, 0.25)' }) => {
-  const divRef = useRef(null);
-  const [isFocused, setIsFocused] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [opacity, setOpacity] = useState(0);
+/**
+ * A card that lights a soft radial under the pointer.
+ *
+ * The pointer position is written straight to a custom property on the layer
+ * rather than held in state: it arrives on every mouse move, and a re-render
+ * per frame is what makes an effect like this stutter on a long page. The
+ * gradient reads the property, so the browser repaints one element and React
+ * is not involved.
+ */
+const SpotlightCard = ({
+  children,
+  className = '',
+  spotlightColor = 'var(--df-accent-wash-soft)',
+}) => {
+  const cardRef = useRef(null)
+  const glowRef = useRef(null)
 
-  const handleMouseMove = e => {
-    if (!divRef.current || isFocused) return;
+  const move = useCallback(event => {
+    const card = cardRef.current
+    const glow = glowRef.current
+    if (!card || !glow) return
+    const rect = card.getBoundingClientRect()
+    glow.style.setProperty('--spot-x', `${event.clientX - rect.left}px`)
+    glow.style.setProperty('--spot-y', `${event.clientY - rect.top}px`)
+  }, [])
 
-    const rect = divRef.current.getBoundingClientRect();
-    setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
+  const show = useCallback(() => {
+    if (glowRef.current) glowRef.current.style.opacity = '0.6'
+  }, [])
 
-  const handleFocus = () => {
-    setIsFocused(true);
-    setOpacity(0.6);
-  };
-
-  const handleBlur = () => {
-    setIsFocused(false);
-    setOpacity(0);
-  };
-
-  const handleMouseEnter = () => {
-    setOpacity(0.6);
-  };
-
-  const handleMouseLeave = () => {
-    setOpacity(0);
-  };
+  const hide = useCallback(() => {
+    if (glowRef.current) glowRef.current.style.opacity = '0'
+  }, [])
 
   return (
     <div
-      ref={divRef}
-      onMouseMove={handleMouseMove}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className={`relative rounded-3xl border border-neutral-800 bg-neutral-900 overflow-hidden p-8 ${className}`}
+      ref={cardRef}
+      onMouseMove={move}
+      onFocus={show}
+      onBlur={hide}
+      onMouseEnter={show}
+      onMouseLeave={hide}
+      className={`relative overflow-hidden rounded-df-2xl border border-df-border bg-df-surface p-8 ${className}`}
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-in-out"
+        ref={glowRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 ease-df-out"
         style={{
-          opacity,
-          background: `radial-gradient(circle at ${position.x}px ${position.y}px, ${spotlightColor}, transparent 80%)`
+          background: `radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), ${spotlightColor}, transparent 80%)`,
         }}
       />
       {children}
     </div>
-  );
-};
+  )
+}
 
-export default SpotlightCard;
+export default SpotlightCard

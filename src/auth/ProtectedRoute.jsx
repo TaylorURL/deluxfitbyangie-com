@@ -13,12 +13,7 @@ import { roleLandingPath } from './roles'
  * @param {React.ReactNode} [props.fallback] - shown while auth/profile are
  *        still hydrating (defaults to a quiet loading line).
  */
-export default function ProtectedRoute({
-  children,
-  allow,
-  redirectTo = '/login',
-  fallback,
-}) {
+export default function ProtectedRoute({ children, allow, redirectTo = '/login', fallback }) {
   const { user, role, loading, profileLoading } = useAuth()
   const { pathname, navigate } = useLocation()
 
@@ -29,7 +24,8 @@ export default function ProtectedRoute({
 
   useEffect(() => {
     if (shouldRedirectUnauthed) {
-      const next = pathname && pathname !== redirectTo ? `?next=${encodeURIComponent(pathname)}` : ''
+      const next =
+        pathname && pathname !== redirectTo ? `?next=${encodeURIComponent(pathname)}` : ''
       navigate(`${redirectTo}${next}`, { replace: true })
     } else if (shouldBounceByRole) {
       navigate(roleLandingPath(role), { replace: true })
@@ -39,7 +35,7 @@ export default function ProtectedRoute({
   if (!authReady || shouldRedirectUnauthed || shouldBounceByRole || !allowed) {
     return (
       fallback ?? (
-        <div className="grid min-h-screen place-items-center bg-df-bg text-sm text-df-text-faint">
+        <div className="grid min-h-dvh place-items-center bg-df-bg text-sm text-df-text-faint">
           Loading…
         </div>
       )

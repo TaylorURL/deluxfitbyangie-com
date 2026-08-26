@@ -26,7 +26,7 @@ export const Field = forwardRef(function Field(
     : children
 
   return (
-    <div ref={ref} className={cn('flex flex-col gap-1.5', className)} {...props}>
+    <div ref={ref} className={cn('flex flex-col gap-2', className)} {...props}>
       {label && (
         <label
           htmlFor={controlId}
@@ -37,7 +37,10 @@ export const Field = forwardRef(function Field(
       )}
       {control}
       {message && (
-        <p id={messageId} className={cn('text-xs', error ? 'text-df-danger' : 'text-df-text-faint')}>
+        <p
+          id={messageId}
+          className={cn('text-xs', error ? 'text-df-danger' : 'text-df-text-faint')}
+        >
           {message}
         </p>
       )}

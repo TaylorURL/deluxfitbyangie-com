@@ -38,7 +38,7 @@ export default function SingleSession() {
       />
 
       <PhotoBand
-        src="/brand/studio-dumbbell-side-pose.jpg"
+        src="/brand/studio-dumbbell-side-pose.webp"
         alt="Angie set up at a single-session studio drill with a dumbbell"
         objectPosition="object-[55%_25%]"
       />
@@ -52,7 +52,7 @@ export default function SingleSession() {
           {session.perfectFor.map(({ icon: Icon, title }, index) => (
             <Reveal key={title} delay={index * 0.05} className="flex">
               <SpotlightCard
-                spotlightColor="rgba(225,29,42,0.15)"
+                spotlightColor="var(--df-accent-wash-soft)"
                 className="flex h-full w-full items-start gap-4 !rounded-df-lg !border-df-border !bg-df-surface !p-6 sm:!p-8"
               >
                 <span
@@ -61,7 +61,7 @@ export default function SingleSession() {
                 >
                   <Icon className="h-5 w-5" strokeWidth={2} />
                 </span>
-                <p className="pt-1.5 text-[15px] font-600 leading-snug text-df-text">{title}</p>
+                <p className="pt-2 text-[15px] font-600 leading-snug text-df-text">{title}</p>
               </SpotlightCard>
             </Reveal>
           ))}
@@ -74,7 +74,7 @@ export default function SingleSession() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_-10%,rgba(225,29,42,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_-10%,var(--df-accent-wash-strong),transparent_70%)]"
         />
         <Container size="md">
           <Reveal className="flex flex-col items-start">
@@ -106,19 +106,19 @@ export default function SingleSession() {
 function ServicePriceTile({ service }) {
   return (
     <SpotlightCard
-      spotlightColor="rgba(225,29,42,0.16)"
-      className="!rounded-df-2xl !border-df-border !bg-df-surface/85 !p-6 shadow-df-xl backdrop-blur-xl sm:!p-8"
+      spotlightColor="var(--df-accent-wash-soft)"
+      className="!bg-df-surface/85 !rounded-df-2xl !border-df-border !p-6 shadow-df-xl backdrop-blur-xl sm:!p-8"
     >
       <Badge tone="accent" variant="soft" size="md" className="w-fit">
         {service.eyebrow}
       </Badge>
-      <p className="mt-4 font-display text-xl font-400 uppercase tracking-[0.02em] text-df-text-muted sm:mt-5">
+      <p className="font-400 mt-4 font-display text-xl uppercase tracking-[0.02em] text-df-text-muted sm:mt-5">
         {service.name}
       </p>
       <div className="mt-4 flex items-end gap-2 border-b border-df-border pb-5 sm:pb-6">
         <AnimatedPrice
           value={service.price}
-          className="font-display text-[clamp(2.75rem,11vw,4.5rem)] font-400 leading-[0.82] tabular-nums text-df-text"
+          className="font-400 font-display text-[clamp(2.75rem,11vw,4.5rem)] tabular-nums leading-[0.82] text-df-text"
         />
         <span className="pb-2 text-sm text-df-text-faint">{service.period}</span>
       </div>
@@ -129,7 +129,7 @@ function ServicePriceTile({ service }) {
         {service.perfectFor.map(feature => (
           <li key={feature} className="flex items-start gap-3 text-sm text-df-text-muted">
             <span
-              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full bg-df-accent-soft text-df-accent-bright"
+              className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full bg-df-accent-soft text-df-accent-bright"
               aria-hidden="true"
             >
               <Check className="h-3 w-3" strokeWidth={3} />

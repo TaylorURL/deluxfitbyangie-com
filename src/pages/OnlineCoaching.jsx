@@ -42,7 +42,7 @@ export default function OnlineCoaching() {
       />
 
       <PhotoBand
-        src="/brand/gym-squat-rack-portrait.jpg"
+        src="/brand/gym-squat-rack-portrait.webp"
         alt="Angie at the squat rack in her training space"
         objectPosition="object-[55%_30%]"
       />
@@ -72,7 +72,7 @@ export default function OnlineCoaching() {
               <div className="flex items-baseline gap-5 border-t border-df-border py-5">
                 <span
                   aria-hidden="true"
-                  className="font-display text-2xl font-400 leading-none tabular-nums text-df-accent-bright"
+                  className="font-400 font-display text-2xl tabular-nums leading-none text-df-accent-bright"
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -103,7 +103,7 @@ export default function OnlineCoaching() {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_-10%,rgba(225,29,42,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_-10%,var(--df-accent-wash-strong),transparent_70%)]"
         />
         <Container size="md">
           <Reveal className="flex flex-col items-start">
@@ -135,19 +135,19 @@ export default function OnlineCoaching() {
 function ServicePriceTile({ service }) {
   return (
     <SpotlightCard
-      spotlightColor="rgba(225,29,42,0.24)"
-      className="!rounded-df-2xl !border-df-accent !bg-df-surface/85 !p-6 shadow-df-glow-soft backdrop-blur-xl sm:!p-8"
+      spotlightColor="var(--df-accent-wash-strong)"
+      className="!bg-df-surface/85 !rounded-df-2xl !border-df-accent !p-6 shadow-df-glow-soft backdrop-blur-xl sm:!p-8"
     >
       <Badge tone="accent" variant="solid" size="md" className="w-fit">
         {service.eyebrow}
       </Badge>
-      <p className="mt-4 font-display text-xl font-400 uppercase tracking-[0.02em] text-df-text-muted sm:mt-5">
+      <p className="font-400 mt-4 font-display text-xl uppercase tracking-[0.02em] text-df-text-muted sm:mt-5">
         {service.name}
       </p>
       <div className="mt-4 flex items-end gap-2 border-b border-df-border pb-5 sm:pb-6">
         <AnimatedPrice
           value={service.price}
-          className="font-display text-[clamp(2.75rem,11vw,4.5rem)] font-400 leading-[0.82] tabular-nums text-df-text"
+          className="font-400 font-display text-[clamp(2.75rem,11vw,4.5rem)] tabular-nums leading-[0.82] text-df-text"
         />
         <span className="pb-2 text-sm text-df-text-faint">{service.period}</span>
       </div>
@@ -155,7 +155,7 @@ function ServicePriceTile({ service }) {
         {service.includes.slice(0, 6).map(feature => (
           <li key={feature} className="flex items-start gap-3 text-sm text-df-text-muted">
             <span
-              className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full bg-df-accent text-df-on-accent"
+              className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full bg-df-accent text-df-on-accent"
               aria-hidden="true"
             >
               <Check className="h-3 w-3" strokeWidth={3} />

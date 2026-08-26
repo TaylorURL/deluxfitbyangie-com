@@ -48,12 +48,20 @@ function PhotoThumb({ path, label }) {
       rel="noreferrer"
       className="block h-20 w-20 shrink-0 overflow-hidden rounded-df-md border border-df-border transition hover:border-df-accent"
     >
-      <img src={url} alt={label} loading="lazy" className="h-full w-full object-cover" />
+      <img
+        src={url}
+        alt={label}
+        width="80"
+        height="80"
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
     </a>
   )
 }
 
-/** A minimal inline SVG sparkline of weight over time (oldest → newest). */
+/** A minimal inline SVG sparkline of weight over time, oldest to newest. */
 function WeightSparkline({ points }) {
   if (points.length < 2) return null
   const width = 220
@@ -68,7 +76,7 @@ function WeightSparkline({ points }) {
       viewBox={`0 0 ${width} ${height}`}
       className="h-12 w-full max-w-[220px]"
       role="img"
-      aria-label="Weight trend"
+      aria-label="Weight Trend"
     >
       <path
         d={line}
@@ -88,7 +96,7 @@ export default function ProgressReview({ progress }) {
     return <AdminEmpty body="No progress entries logged yet." />
   }
 
-  // entries arrive newest-first; sparkline wants oldest → newest.
+  // entries arrive newest-first; sparkline wants oldest to newest.
   const weighted = [...entries]
     .filter(e => e.weight != null)
     .reverse()
@@ -102,7 +110,7 @@ export default function ProgressReview({ progress }) {
       {weighted.length >= 2 && (
         <div>
           <p className="text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted">
-            Weight trend
+            Weight Trend
           </p>
           <div className="mt-2">
             <WeightSparkline points={weighted} />
@@ -129,7 +137,7 @@ export default function ProgressReview({ progress }) {
                 </span>
               </div>
               {measurements.length > 0 && (
-                <div className="mt-2 flex flex-wrap gap-1.5">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {measurements.map(([label, value]) => (
                     <Badge key={label} tone="neutral" variant="outline" size="sm">
                       {label}: {String(value)}

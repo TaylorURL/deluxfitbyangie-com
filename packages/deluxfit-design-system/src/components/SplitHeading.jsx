@@ -18,14 +18,14 @@ export const SplitHeading = forwardRef(function SplitHeading(
     <Component
       ref={ref}
       className={cn(
-        'font-display font-400 leading-[0.9] tracking-[-0.01em] text-df-text',
+        'font-400 font-display leading-[0.9] tracking-[-0.01em] text-df-text',
         className
       )}
       {...props}
     >
       {before}
       {hasAccent && (
-        <span className="font-accent italic font-400 text-df-accent-bright">{accent}</span>
+        <span className="font-400 font-accent italic text-df-accent-bright">{accent}</span>
       )}
       {after}
     </Component>

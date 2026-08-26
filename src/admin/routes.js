@@ -31,7 +31,7 @@ export const ADMIN_ROUTES = [
     icon: LayoutDashboard,
     component: AdminDashboard,
     exact: true,
-    description: 'Your business at a glance — live metrics and quick jumps.',
+    description: 'Your business at a glance, with live metrics and quick jumps.',
   },
   {
     path: '/admin/clients',

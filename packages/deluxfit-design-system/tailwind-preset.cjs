@@ -1,11 +1,11 @@
 /**
- * DeluxFit Design System — Tailwind preset.
+ * DeluxFit Design System, Tailwind preset.
  *
  * Add to any Tailwind config to get the `df-*` color utilities
  * (`bg-df-surface`, `text-df-text-muted`, `border-df-border-strong`, …), the
- * literal `red-*`/`brand-*` crimson scale, the Oswald/Inter font stacks, the
- * radius/shadow scales (including the signature red glow), and the motion
- * vocabulary.
+ * literal `red-*`/`brand-*` crimson scale, the Anton, Bodoni Moda and Inter
+ * font stacks, the radius and shadow scales (including the signature red
+ * glow), and the motion vocabulary.
  *
  *   // tailwind.config.js
  *   module.exports = {
@@ -23,7 +23,7 @@
 
 const dfColor = name => `var(--df-${name})`
 
-/** Literal crimson scale — usable directly (e.g. `text-red-600`) and reused
+/** Literal crimson scale, usable directly (e.g. `text-red-600`) and reused
  *  for both the `red` and `brand` keys so either name resolves to the brand. */
 const crimsonScale = {
   50: '#fff1f2',
@@ -78,7 +78,7 @@ module.exports = {
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         display: ['Anton', 'Oswald', 'system-ui', 'sans-serif'],
-        accent: ['Fraunces', 'Georgia', 'Times New Roman', 'serif'],
+        accent: ['Bodoni Moda', 'Georgia', 'Times New Roman', 'serif'],
       },
       borderRadius: {
         df: 'var(--df-radius-md)',
@@ -101,7 +101,6 @@ module.exports = {
       transitionTimingFunction: {
         'df-out': 'cubic-bezier(0.22, 1, 0.36, 1)',
         'df-in-out': 'cubic-bezier(0.77, 0, 0.175, 1)',
-        'df-spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
       zIndex: {
         sticky: '1100',
@@ -135,7 +134,7 @@ module.exports = {
         },
       },
       animation: {
-        'df-fade-up': 'df-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards',
+        'df-fade-up': 'df-fade-up 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards',
         'df-pop-in': 'df-pop-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'df-marquee': 'df-marquee 28s linear infinite',
         'df-glow-pulse': 'df-glow-pulse 3.2s ease-in-out infinite',

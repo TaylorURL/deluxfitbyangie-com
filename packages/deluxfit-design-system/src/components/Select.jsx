@@ -36,7 +36,9 @@ export const Select = forwardRef(function Select(
       <select
         ref={ref}
         aria-invalid={invalid || undefined}
-        defaultValue={value === undefined && defaultValue === undefined && showPlaceholder ? '' : defaultValue}
+        defaultValue={
+          value === undefined && defaultValue === undefined && showPlaceholder ? '' : defaultValue
+        }
         value={value}
         className={cn(selectVariants({ size, invalid, className }))}
         {...props}

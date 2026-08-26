@@ -15,7 +15,7 @@ import { Button } from './Button'
  * @param {string} props.price
  * @param {string} [props.period]
  * @param {string} [props.description]
- * @param {string[]} props.features
+ * @param {string[]} props.includes
  * @param {string} props.ctaLabel
  * @param {string} props.ctaHref
  * @param {boolean} [props.highlighted]
@@ -28,7 +28,7 @@ export const PricingCard = forwardRef(function PricingCard(
     price,
     period,
     description,
-    features = [],
+    includes = [],
     ctaLabel,
     ctaHref,
     highlighted = false,
@@ -59,12 +59,12 @@ export const PricingCard = forwardRef(function PricingCard(
         </div>
       )}
 
-      <h3 className="font-display text-xl font-400 uppercase tracking-[0.04em] text-df-text-muted">
+      <h3 className="font-400 font-display text-xl uppercase tracking-[0.04em] text-df-text-muted">
         {name}
       </h3>
 
       <div className="mt-5 flex items-end gap-2 border-b border-df-border pb-6 sm:mt-6 sm:pb-7">
-        <span className="font-display text-[clamp(3rem,12vw,5.5rem)] font-400 leading-[0.82] tracking-tight tabular-nums text-df-text">
+        <span className="font-400 font-display text-[clamp(3rem,12vw,5.5rem)] tabular-nums leading-[0.82] tracking-tight text-df-text">
           {price}
         </span>
         {period && <span className="pb-2 text-sm text-df-text-faint">{period}</span>}
@@ -74,13 +74,15 @@ export const PricingCard = forwardRef(function PricingCard(
         <p className="mt-5 text-[15px] leading-relaxed text-df-text-muted">{description}</p>
       )}
 
-      <ul className="mt-7 flex flex-1 flex-col gap-3.5">
-        {features.map(feature => (
+      <ul className="mt-7 flex flex-1 flex-col gap-4">
+        {includes.map(feature => (
           <li key={feature} className="flex items-start gap-3 text-sm text-df-text-muted">
             <span
               className={cn(
-                'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full',
-                highlighted ? 'bg-df-accent text-df-on-accent' : 'bg-df-accent-soft text-df-accent-bright'
+                'mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full',
+                highlighted
+                  ? 'bg-df-accent text-df-on-accent'
+                  : 'bg-df-accent-soft text-df-accent-bright'
               )}
             >
               <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />

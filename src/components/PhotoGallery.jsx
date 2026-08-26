@@ -1,4 +1,5 @@
 import { cn } from '@deluxfit/ds'
+import { imageBox, imageSrcSet } from '@/lib/images'
 
 /**
  * Renders an asymmetric, masonry-style layout that mixes tall portraits with
@@ -12,7 +13,7 @@ export default function PhotoGallery({ items, className }) {
   return (
     <div
       className={cn(
-        'grid auto-rows-[180px] grid-cols-2 gap-2.5 sm:auto-rows-[260px] sm:gap-4 lg:grid-cols-4',
+        'grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[260px] sm:gap-4 lg:grid-cols-4',
         className
       )}
     >
@@ -26,11 +27,15 @@ export default function PhotoGallery({ items, className }) {
         >
           <img
             src={src}
+            srcSet={imageSrcSet(src)}
+            sizes="(min-width: 1024px) 25vw, 50vw"
+            width={imageBox(src)?.width}
+            height={imageBox(src)?.height}
             alt={alt}
             loading="lazy"
             decoding="async"
             className={cn(
-              'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-df-out group-hover:scale-[1.04]',
+              'absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-df-out group-hover:scale-[1.04]',
               objectPosition
             )}
           />

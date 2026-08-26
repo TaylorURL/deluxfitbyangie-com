@@ -31,8 +31,7 @@ export default function OnlineCoachingApplicationForm() {
   )
 
   const handleChange = key => event => {
-    const next =
-      event.target.type === 'checkbox' ? event.target.checked : event.target.value
+    const next = event.target.type === 'checkbox' ? event.target.checked : event.target.value
     setValues(prev => ({ ...prev, [key]: next }))
     if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }))
   }
@@ -170,23 +169,16 @@ export default function OnlineCoachingApplicationForm() {
           type="checkbox"
           checked={values.consent}
           onChange={handleChange('consent')}
-          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-df-accent-bright"
+          className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-df-accent-bright"
           required
         />
         <span>
           {fields.consent.label}
-          {errors.consent && (
-            <span className="ml-2 text-xs text-df-danger">{errors.consent}</span>
-          )}
+          {errors.consent && <span className="ml-2 text-xs text-df-danger">{errors.consent}</span>}
         </span>
       </label>
 
-      <Button
-        type="submit"
-        size="lg"
-        disabled={isSubmitting}
-        className="mt-7 w-full sm:w-auto"
-      >
+      <Button type="submit" size="lg" disabled={isSubmitting} className="mt-7 w-full sm:w-auto">
         {isSubmitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

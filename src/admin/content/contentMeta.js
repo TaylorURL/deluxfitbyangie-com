@@ -1,6 +1,5 @@
 import { BookOpen, FileText, PlayCircle } from 'lucide-react'
 
-
 export const CATEGORY_OPTIONS = [
   { value: 'workout', label: 'Workout' },
   { value: 'nutrition', label: 'Nutrition' },

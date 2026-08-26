@@ -57,7 +57,7 @@ export default function MembershipSignupForm() {
         body={
           notice
             ? `${notice} Angie will follow up with your access details.`
-            : 'Thanks for signing up — Angie will send your access details and onboarding info by email.'
+            : 'Thanks for signing up. Angie will send your access details and onboarding info by email.'
         }
       />
     )
@@ -70,7 +70,7 @@ export default function MembershipSignupForm() {
       className="rounded-df-2xl border border-df-border bg-df-surface p-5 shadow-df-lg sm:px-8 sm:py-9"
     >
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Full name" error={errors.name}>
+        <Field label="Full Name" error={errors.name}>
           <Input
             value={values.name}
             onChange={handleChange('name')}
@@ -93,7 +93,7 @@ export default function MembershipSignupForm() {
 
       <Field
         label="Anything Angie should know? (optional)"
-        helper="Goals, schedule, equipment access — totally optional."
+        helper="Goals, schedule, equipment access. All optional."
         className="mt-5"
       >
         <Input value={values.notes} onChange={handleChange('notes')} placeholder="Optional notes" />
@@ -112,7 +112,7 @@ export default function MembershipSignupForm() {
           </>
         ) : (
           <>
-            Sign up — $14.99 / month
+            Sign Up for $14.99 a Month
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </>
         )}

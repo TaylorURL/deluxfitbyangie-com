@@ -5,12 +5,15 @@
  * https://reactbits.dev/r/<Name>-JS-TW.json and lives in-tree as source we own,
  * rather than as an opaque npm dependency. These are the JS + Tailwind variants.
  *
- * Because the source is ours, two things diverge from upstream and have to be
- * kept that way on any re-pull: `motion/react` imports are rewritten to
- * `framer-motion` (the same library, already a dependency — a second animation
- * runtime buys nothing), and StarBorder's keyframes live in tailwind.config.js
- * rather than in the component. The WebGL backdrops (Aurora / Particles /
- * Threads) additionally pull in `ogl`.
+ * Because the source is ours, it diverges from upstream and has to be kept that
+ * way on any re-pull: `motion/react` imports are rewritten to `framer-motion`
+ * (the same library, already a dependency — a second animation runtime buys
+ * nothing), colour defaults resolve to `--df-*` tokens instead of the registry's
+ * literals, and pointer physics run on motion values rather than React state.
+ * The WebGL backdrops (Aurora / Particles / Threads) additionally pull in `ogl`.
+ *
+ * Only what a page renders is kept. A registry component nothing imports is a
+ * component nobody is holding to the rest of the system.
  *
  * Everything is re-exported here under a single, named surface so pages import
  * from '@/components/reactbits'. Consumers gate the motion-heavy pieces behind
@@ -22,20 +25,13 @@ export { default as ShinyText } from './ShinyText'
 export { default as GradientText } from './GradientText'
 export { default as CountUp } from './CountUp'
 export { default as BlurText } from './BlurText'
-export { default as RotatingText } from './RotatingText'
-export { default as TrueFocus } from './TrueFocus'
 export { default as DecryptedText } from './DecryptedText'
 export { ScrollVelocity } from './ScrollVelocity'
 
 // Interaction + cards
 export { default as SpotlightCard } from './SpotlightCard'
-export { default as StarBorder } from './StarBorder'
 export { default as ClickSpark } from './ClickSpark'
 export { default as Magnet } from './Magnet'
-export { default as TiltedCard } from './TiltedCard'
-export { default as GlareHover } from './GlareHover'
-export { default as PixelCard } from './PixelCard'
-export { default as AnimatedList } from './AnimatedList'
 
 // WebGL backdrops (ogl)
 export { default as Aurora } from './Aurora'

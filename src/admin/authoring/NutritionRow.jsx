@@ -38,7 +38,7 @@ export default function NutritionRow({ plan, onEdit, onDelete, busy }) {
               <StatusBadge status={plan.status} />
             </div>
             {macros.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-2 flex flex-wrap gap-2">
                 {macros.map(macro => (
                   <Badge key={macro} tone="neutral" variant="outline" size="sm">
                     {macro}
@@ -69,7 +69,7 @@ export default function NutritionRow({ plan, onEdit, onDelete, busy }) {
       {meals.length > 0 && (
         <ul className="grid gap-2 border-t border-df-border pt-3">
           {meals.map((row, index) => (
-            <li key={index} className="flex flex-col gap-0.5 text-sm sm:flex-row sm:gap-3">
+            <li key={index} className="flex flex-col gap-1 text-sm sm:flex-row sm:gap-3">
               <span className="shrink-0 font-600 text-df-text sm:w-32">{row?.meal}</span>
               <span className="text-df-text-muted">{row?.suggestion}</span>
             </li>
@@ -92,14 +92,14 @@ export default function NutritionRow({ plan, onEdit, onDelete, busy }) {
                 href={row.url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-df-sm border border-df-border bg-df-surface px-3 py-1.5 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-muted transition-colors hover:border-df-border-strong hover:text-df-accent-bright"
+                className="inline-flex items-center gap-2 rounded-df-sm border border-df-border bg-df-surface px-3 py-2 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-muted transition-colors hover:border-df-border-strong hover:text-df-accent-bright"
               >
                 {row.label || row.url}
               </a>
             ) : (
               <span
                 key={index}
-                className="inline-flex items-center gap-1.5 rounded-df-sm border border-df-border bg-df-surface px-3 py-1.5 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-muted"
+                className="inline-flex items-center gap-2 rounded-df-sm border border-df-border bg-df-surface px-3 py-2 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-muted"
               >
                 {row?.label}
               </span>

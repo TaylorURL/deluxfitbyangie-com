@@ -16,12 +16,12 @@ export default function IncludesGrid({ id, eyebrow, heading, accent, items = [] 
         {items.map(({ icon: Icon, title, description }, index) => (
           <Reveal key={title} delay={index * 0.05} className="flex">
             <SpotlightCard
-              spotlightColor="rgba(225,29,42,0.15)"
+              spotlightColor="var(--df-accent-wash-soft)"
               className="flex h-full w-full flex-col !rounded-df-lg !border-df-border !bg-df-surface !p-6 sm:!p-8"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 top-2 font-display text-5xl font-400 leading-none tabular-nums text-df-surface-3 sm:text-6xl"
+                className="font-400 pointer-events-none absolute right-4 top-2 font-display text-5xl tabular-nums leading-none text-df-surface-3 sm:text-6xl"
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -33,13 +33,11 @@ export default function IncludesGrid({ id, eyebrow, heading, accent, items = [] 
                   <Icon className="h-6 w-6" strokeWidth={2} />
                 </span>
               )}
-              <h3 className="mt-6 font-display text-xl font-400 uppercase tracking-[0.01em] text-df-text">
+              <h3 className="font-400 mt-6 font-display text-xl uppercase tracking-[0.01em] text-df-text">
                 {title}
               </h3>
               {description && (
-                <p className="mt-3 text-[15px] leading-relaxed text-df-text-muted">
-                  {description}
-                </p>
+                <p className="mt-3 text-[15px] leading-relaxed text-df-text-muted">{description}</p>
               )}
             </SpotlightCard>
           </Reveal>

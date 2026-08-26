@@ -51,7 +51,7 @@ export default function ResetPassword() {
       <AuthCard
         title="Reset password"
         subtitle="Enter the email on your account and we'll send you a reset link."
-        footerLinks={[{ href: '/login', label: 'Back to sign in' }]}
+        footerLinks={[{ href: '/login', label: 'Back to Sign In' }]}
       >
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
           <Field label="Email" error={emailError}>
@@ -75,7 +75,7 @@ export default function ResetPassword() {
               </>
             ) : (
               <>
-                Send reset link
+                Send Reset Link
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}

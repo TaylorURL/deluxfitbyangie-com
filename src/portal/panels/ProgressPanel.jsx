@@ -170,7 +170,7 @@ export default function ProgressPanel({ progress, reloadProgress }) {
                 onChange={event => setFile(event.target.files?.[0] ?? null)}
                 className="block w-full text-sm text-df-text-muted file:mr-4 file:rounded-df-sm file:border-0 file:bg-df-accent-soft file:px-4 file:py-2 file:text-[11px] file:font-700 file:uppercase file:tracking-[0.14em] file:text-df-accent-bright hover:file:bg-df-surface-3"
               />
-              <p className="mt-1.5 text-xs text-df-text-faint">{copy.photoHelper}</p>
+              <p className="mt-2 text-xs text-df-text-faint">{copy.photoHelper}</p>
             </Field>
 
             <Button type="submit" size="md" disabled={saving} className="self-start">
@@ -195,18 +195,28 @@ export default function ProgressPanel({ progress, reloadProgress }) {
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-df-border bg-df-surface-2 text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted">
-                <th className="px-4 py-3">{copy.colDate}</th>
-                <th className="px-4 py-3">{copy.colWeight}</th>
-                <th className="px-4 py-3">{copy.colBodyFat}</th>
-                <th className="px-4 py-3">{copy.colNotes}</th>
-                <th className="px-4 py-3">{copy.photo}</th>
+                <th scope="col" className="px-4 py-3">
+                  {copy.colDate}
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  {copy.colWeight}
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  {copy.colBodyFat}
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  {copy.colNotes}
+                </th>
+                <th scope="col" className="px-4 py-3">
+                  {copy.photo}
+                </th>
               </tr>
             </thead>
             <tbody>
               {progress.map(entry => (
                 <tr
                   key={entry.id}
-                  className="border-b border-df-border text-df-text-muted transition-colors duration-150 ease-df-out last:border-0 hover:bg-df-surface/40"
+                  className="hover:bg-df-surface/40 border-b border-df-border text-df-text-muted transition-colors duration-150 ease-df-out last:border-0"
                 >
                   <td className="px-4 py-3 text-df-text">{entry.entry_date}</td>
                   <td className="px-4 py-3">{entry.weight ?? '—'}</td>

@@ -38,20 +38,20 @@ export default function ContentRow({ item, onEdit, onDelete, busy }) {
           </Badge>
         </div>
         {item.description ? (
-          <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-df-text-muted">
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-df-text-muted">
             {item.description}
           </p>
         ) : null}
-        <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-faint">
+        <p className="mt-2 inline-flex items-center gap-2 text-[11px] font-600 uppercase tracking-[0.16em] text-df-text-faint">
           {hasUpload ? (
             <>
               <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
-              Uploaded file
+              Uploaded File
             </>
           ) : hasUrl ? (
             <>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              External link
+              External Link
             </>
           ) : (
             'No media'

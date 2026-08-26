@@ -26,7 +26,7 @@ export const StatBlock = forwardRef(function StatBlock(
     >
       <div
         className={cn(
-          'font-display font-400 leading-[0.82] tracking-tight tabular-nums',
+          'font-400 font-display tabular-nums leading-[0.82] tracking-tight',
           VALUE_SIZE[size] ?? VALUE_SIZE.md,
           accent ? 'text-df-accent-bright' : 'text-df-text'
         )}
