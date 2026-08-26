@@ -35,7 +35,11 @@ export default function OverviewPanel({ profile, entitlements, user }) {
                 {label}
               </p>
               <div className="mt-2">
-                <StatusPill active={active} activeLabel={copy.active} inactiveLabel={copy.inactive} />
+                <StatusPill
+                  active={active}
+                  activeLabel={copy.active}
+                  inactiveLabel={copy.inactive}
+                />
               </div>
             </div>
           </Card>

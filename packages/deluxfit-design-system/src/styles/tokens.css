@@ -22,18 +22,27 @@
  * for AA contrast, the canonical vivid red on dark / gray.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700;800&display=swap');
+/*
+ * The `@font-face` rules for Anton, Bodoni Moda and Inter live in the host
+ * app's stylesheet, which also owns the files they point at. A CSS `@import`
+ * from here is discovered only once this stylesheet has been fetched and
+ * parsed, which puts the font request a whole round trip behind the paint it
+ * is holding up.
+ */
 
 /* Global, theme-independent scales */
 :root {
-  --df-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --df-font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Display — Anton: an ultra-condensed grotesque that carries the whole
-     "type specimen" identity at extreme scale. Accent — Fraunces: a soft,
-     high-contrast serif used in italic for one phrase per heading, the
-     couture-feminine counterweight that keeps the system off gym-bro. */
+     "type specimen" identity at extreme scale. Accent — Bodoni Moda: the
+     didone the fashion press has set its mastheads in for a century, used in
+     italic for one phrase per heading. Its hairline-to-stem contrast is the
+     couture-feminine counterweight that keeps the system off gym-bro, and it
+     is the one serif on the page, chosen for that job rather than reached for
+     as a default. */
   --df-font-display: 'Anton', 'Oswald', system-ui, sans-serif;
-  --df-font-accent: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --df-font-accent: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
 
   /* Radius scale */
   --df-radius-xs: 4px;
@@ -44,13 +53,14 @@
   --df-radius-2xl: 28px;
   --df-radius-full: 9999px;
 
-  /* Motion — durations + athletic easings */
+  /* Motion — durations + athletic easings. The slow step is the ceiling for a
+     state change: past about a third of a second the control stops reading as
+     responsive and starts reading as slow. */
   --df-duration-fast: 140ms;
   --df-duration-base: 220ms;
-  --df-duration-slow: 420ms;
+  --df-duration-slow: 280ms;
   --df-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --df-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --df-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Elevation — layered ambient + key light so surfaces read as lifted. */
   --df-shadow-ambient: rgba(0, 0, 0, 0.55);
@@ -61,9 +71,14 @@
   --df-shadow-xl: 0 4px 10px var(--df-shadow-ambient), 0 30px 70px var(--df-shadow-key);
 
   /* Signature red glow — used on the highlighted pricing tier + CTAs. */
-  --df-shadow-glow: 0 0 0 1px rgba(225, 29, 42, 0.45),
-    0 18px 60px -12px rgba(225, 29, 42, 0.55);
+  --df-shadow-glow: 0 0 0 1px rgba(225, 29, 42, 0.45), 0 18px 60px -12px rgba(225, 29, 42, 0.55);
   --df-shadow-glow-soft: 0 14px 50px -16px rgba(225, 29, 42, 0.45);
+
+  /* The height of the fixed bar in each of its two states. Anchor scroll
+     padding and every sticky offset below it read these, so a bar that changes
+     height moves them with it instead of leaving them behind. */
+  --df-header-height: 4rem;
+  --df-header-height-scrolled: 3.5rem;
 
   /* Layering */
   --df-z-sticky: 1100;
@@ -126,6 +141,22 @@
   --df-overlay: rgba(0, 0, 0, 0.72);
   --df-glass-fill: rgba(18, 18, 20, 0.72);
   --df-glass-border: rgba(255, 255, 255, 0.1);
+
+  /* Washes — the crimson bloom laid behind heroes, bands, and cards. Three
+     strengths, so a section picks a tier rather than inventing an alpha. */
+  --df-accent-wash-soft: rgba(225, 29, 42, 0.14);
+  --df-accent-wash: rgba(225, 29, 42, 0.18);
+  --df-accent-wash-strong: rgba(225, 29, 42, 0.22);
+  --df-accent-wash-deep: rgba(189, 21, 33, 0.22);
+
+  /* Shine — the two stops of the sweeping highlight on eyebrow type. */
+  --df-shine: #c81a27;
+  --df-shine-highlight: #ff8b95;
+
+  /* Aurora — the three stops of the WebGL backdrop gradient. */
+  --df-aurora-deep: #4a0910;
+  --df-aurora-mid: #a81420;
+  --df-aurora-black: #0d0204;
 }
 
 /* Light theme */
@@ -139,7 +170,7 @@
   --df-surface-2: #f5f1ec;
   --df-surface-3: #e8e3dc;
 
-  --df-border: rgba(15, 15, 15, 0.10);
+  --df-border: rgba(15, 15, 15, 0.1);
   --df-border-strong: rgba(15, 15, 15, 0.18);
   --df-border-input: rgba(15, 15, 15, 0.26);
   --df-border-hover: rgba(189, 21, 33, 0.55);
@@ -167,7 +198,7 @@
   --df-accent: #bd1521;
   --df-accent-bright: #9c141e;
   --df-accent-deep: #81151d;
-  --df-accent-soft: rgba(189, 21, 33, 0.10);
+  --df-accent-soft: rgba(189, 21, 33, 0.1);
   --df-accent-softer: rgba(189, 21, 33, 0.06);
   --df-on-accent: #ffffff;
 
@@ -180,13 +211,26 @@
 
   --df-overlay: rgba(255, 255, 255, 0.78);
   --df-glass-fill: rgba(255, 255, 255, 0.72);
-  --df-glass-border: rgba(15, 15, 15, 0.10);
+  --df-glass-border: rgba(15, 15, 15, 0.1);
+
+  /* Washes sit lighter on cream: the same bloom at full strength turns the
+     surface pink rather than tinting it. */
+  --df-accent-wash-soft: rgba(189, 21, 33, 0.07);
+  --df-accent-wash: rgba(189, 21, 33, 0.1);
+  --df-accent-wash-strong: rgba(189, 21, 33, 0.13);
+  --df-accent-wash-deep: rgba(129, 21, 29, 0.13);
+
+  --df-shine: #9c141e;
+  --df-shine-highlight: #e11d2a;
+
+  --df-aurora-deep: #ffc4c8;
+  --df-aurora-mid: #fb5663;
+  --df-aurora-black: #faf8f5;
 
   /* Lift shadows so elevation reads against a light bg without smudging. */
-  --df-shadow-ambient: rgba(15, 15, 15, 0.10);
+  --df-shadow-ambient: rgba(15, 15, 15, 0.1);
   --df-shadow-key: rgba(15, 15, 15, 0.08);
-  --df-shadow-glow: 0 0 0 1px rgba(189, 21, 33, 0.45),
-    0 18px 60px -12px rgba(189, 21, 33, 0.32);
+  --df-shadow-glow: 0 0 0 1px rgba(189, 21, 33, 0.45), 0 18px 60px -12px rgba(189, 21, 33, 0.32);
   --df-shadow-glow-soft: 0 14px 50px -16px rgba(189, 21, 33, 0.28);
 }
 
@@ -201,7 +245,7 @@
   --df-surface-3: #54545d;
 
   --df-border: rgba(255, 255, 255, 0.12);
-  --df-border-strong: rgba(255, 255, 255, 0.20);
+  --df-border-strong: rgba(255, 255, 255, 0.2);
   --df-border-input: rgba(255, 255, 255, 0.28);
   --df-border-hover: rgba(225, 29, 42, 0.55);
 
@@ -225,7 +269,7 @@
   --df-accent-bright: #fb3645;
   --df-accent-deep: #bd1521;
   --df-accent-soft: rgba(225, 29, 42, 0.16);
-  --df-accent-softer: rgba(225, 29, 42, 0.10);
+  --df-accent-softer: rgba(225, 29, 42, 0.1);
   --df-on-accent: #ffffff;
 
   --df-positive: #34d399;
@@ -238,6 +282,29 @@
   --df-overlay: rgba(0, 0, 0, 0.65);
   --df-glass-fill: rgba(58, 58, 66, 0.72);
   --df-glass-border: rgba(255, 255, 255, 0.12);
+
+  /* A mid-tone ground swallows a low-alpha wash, so gray runs a stop hotter
+     than dark to land at the same visible strength. */
+  --df-accent-wash-soft: rgba(225, 29, 42, 0.16);
+  --df-accent-wash: rgba(225, 29, 42, 0.2);
+  --df-accent-wash-strong: rgba(225, 29, 42, 0.26);
+  --df-accent-wash-deep: rgba(189, 21, 33, 0.26);
+
+  --df-shine: #e11d2a;
+  --df-shine-highlight: #ff9aa2;
+
+  --df-aurora-deep: #4a0910;
+  --df-aurora-mid: #a81420;
+  --df-aurora-black: #2a2a2e;
+}
+
+/* The bar grows once there is room for it. Both states move together, so the
+   scroll padding that clears the bar is right at every width. */
+@media (min-width: 640px) {
+  :root {
+    --df-header-height: 5rem;
+    --df-header-height-scrolled: 4rem;
+  }
 }
 
 /* Base element resets bound to tokens */

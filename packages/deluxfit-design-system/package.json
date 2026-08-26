@@ -2,7 +2,7 @@
   "name": "@deluxfit/ds",
   "version": "1.0.0",
   "private": true,
-  "description": "DeluxFit by Angie design system — red/black gym-luxe tokens, theme, components, and layout primitives for React + Tailwind.",
+  "description": "DeluxFit by Angie design system: red and black gym-luxe tokens, theme, components, and layout primitives for React + Tailwind.",
   "type": "module",
   "sideEffects": [
     "*.css"

@@ -1,116 +1,125 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
-import { motion, useMotionValue, useAnimationFrame, useTransform } from 'framer-motion';
+import { useState, useCallback, useEffect, useRef } from 'react'
+import { motion, useMotionValue, useAnimationFrame, useTransform } from 'framer-motion'
 
 export default function GradientText({
   children,
   className = '',
-  colors = ['#5227FF', '#FF9FFC', '#B497CF'],
+  colors = ['var(--df-accent-deep)', 'var(--df-accent-bright)', 'var(--df-accent)'],
   animationSpeed = 8,
   showBorder = false,
   direction = 'horizontal',
   pauseOnHover = false,
-  yoyo = true
+  yoyo = true,
 }) {
-  const [isPaused, setIsPaused] = useState(false);
-  const progress = useMotionValue(0);
-  const elapsedRef = useRef(0);
-  const lastTimeRef = useRef(null);
+  const [isPaused, setIsPaused] = useState(false)
+  const progress = useMotionValue(0)
+  const elapsedRef = useRef(0)
+  const lastTimeRef = useRef(null)
 
-  const animationDuration = animationSpeed * 1000;
+  const animationDuration = animationSpeed * 1000
 
   useAnimationFrame(time => {
     if (isPaused) {
-      lastTimeRef.current = null;
-      return;
+      lastTimeRef.current = null
+      return
     }
 
     if (lastTimeRef.current === null) {
-      lastTimeRef.current = time;
-      return;
+      lastTimeRef.current = time
+      return
     }
 
-    const deltaTime = time - lastTimeRef.current;
-    lastTimeRef.current = time;
-    elapsedRef.current += deltaTime;
+    const deltaTime = time - lastTimeRef.current
+    lastTimeRef.current = time
+    elapsedRef.current += deltaTime
 
     if (yoyo) {
-      const fullCycle = animationDuration * 2;
-      const cycleTime = elapsedRef.current % fullCycle;
+      const fullCycle = animationDuration * 2
+      const cycleTime = elapsedRef.current % fullCycle
 
       if (cycleTime < animationDuration) {
-        progress.set((cycleTime / animationDuration) * 100);
+        progress.set((cycleTime / animationDuration) * 100)
       } else {
-        progress.set(100 - ((cycleTime - animationDuration) / animationDuration) * 100);
+        progress.set(100 - ((cycleTime - animationDuration) / animationDuration) * 100)
       }
     } else {
-      progress.set((elapsedRef.current / animationDuration) * 100);
+      progress.set((elapsedRef.current / animationDuration) * 100)
     }
-  });
+  })
 
   useEffect(() => {
-    elapsedRef.current = 0;
-    progress.set(0);
-  }, [animationSpeed, progress, yoyo]);
+    elapsedRef.current = 0
+    progress.set(0)
+  }, [animationSpeed, progress, yoyo])
 
   const backgroundPosition = useTransform(progress, p => {
     if (direction === 'horizontal') {
-      return `${p}% 50%`;
+      return `${p}% 50%`
     } else if (direction === 'vertical') {
-      return `50% ${p}%`;
+      return `50% ${p}%`
     } else {
       // Diagonal moves horizontally only; animating both axes beats against itself.
-      return `${p}% 50%`;
+      return `${p}% 50%`
     }
-  });
+  })
 
   const handleMouseEnter = useCallback(() => {
-    if (pauseOnHover) setIsPaused(true);
-  }, [pauseOnHover]);
+    if (pauseOnHover) setIsPaused(true)
+  }, [pauseOnHover])
 
   const handleMouseLeave = useCallback(() => {
-    if (pauseOnHover) setIsPaused(false);
-  }, [pauseOnHover]);
+    if (pauseOnHover) setIsPaused(false)
+  }, [pauseOnHover])
 
   const gradientAngle =
-    direction === 'horizontal' ? 'to right' : direction === 'vertical' ? 'to bottom' : 'to bottom right';
+    direction === 'horizontal'
+      ? 'to right'
+      : direction === 'vertical'
+        ? 'to bottom'
+        : 'to bottom right'
   // First colour repeated at the end so the loop point is invisible.
-  const gradientColors = [...colors, colors[0]].join(', ');
+  const gradientColors = [...colors, colors[0]].join(', ')
 
   const gradientStyle = {
     backgroundImage: `linear-gradient(${gradientAngle}, ${gradientColors})`,
-    backgroundSize: direction === 'horizontal' ? '300% 100%' : direction === 'vertical' ? '100% 300%' : '300% 300%',
-    backgroundRepeat: 'repeat'
-  };
+    backgroundSize:
+      direction === 'horizontal'
+        ? '300% 100%'
+        : direction === 'vertical'
+          ? '100% 300%'
+          : '300% 300%',
+    backgroundRepeat: 'repeat',
+  }
 
   return (
     <motion.div
-      className={`relative mx-auto flex max-w-fit flex-row items-center justify-center rounded-[1.25rem] font-medium backdrop-blur transition-shadow duration-500 overflow-hidden cursor-pointer ${showBorder ? 'py-1 px-2' : ''} ${className}`}
+      className={`relative mx-auto flex max-w-fit cursor-pointer flex-row items-center justify-center overflow-hidden rounded-df-2xl font-medium backdrop-blur transition-shadow duration-500 ${showBorder ? 'px-2 py-1' : ''} ${className}`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       {showBorder && (
         <motion.div
-          className="absolute inset-0 z-0 pointer-events-none rounded-[1.25rem]"
+          className="pointer-events-none absolute inset-0 z-0 rounded-df-2xl"
           style={{ ...gradientStyle, backgroundPosition }}
         >
           <div
-            className="absolute bg-black rounded-[1.25rem] z-[-1]"
+            className="absolute z-[-1] rounded-df-2xl bg-df-bg"
             style={{
               width: 'calc(100% - 2px)',
               height: 'calc(100% - 2px)',
               left: '50%',
               top: '50%',
-              transform: 'translate(-50%, -50%)'
+              transform: 'translate(-50%, -50%)',
             }}
           />
         </motion.div>
       )}
       <motion.div
-        className="inline-block relative z-2 text-transparent bg-clip-text"
+        className="z-2 relative inline-block bg-clip-text text-transparent"
         style={{ ...gradientStyle, backgroundPosition, WebkitBackgroundClip: 'text' }}
       >
         {children}
       </motion.div>
     </motion.div>
-  );
+  )
 }

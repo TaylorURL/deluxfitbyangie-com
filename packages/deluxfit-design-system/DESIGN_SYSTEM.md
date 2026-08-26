@@ -1,11 +1,11 @@
 <h1 align="center">@deluxfit/ds</h1>
 
 <p align="center">
-  <b>The DeluxFit by Angie design system — a red/black "gym-luxe" theme for the coaching funnel.</b>
+  <b>The DeluxFit by Angie design system. A red and black “gym-luxe” theme for the coaching funnel.</b>
 </p>
 <p align="center">
   Bold, high-contrast, athletic: true blacks and crimson, a condensed display face,<br />
-  and <code>cva</code>-based components — consumed straight from source, no build step.
+  and <code>cva</code>-based components, consumed straight from source with no build step.
 </p>
 
 <p align="center">
@@ -19,7 +19,7 @@
 
 ## Why @deluxfit/ds
 
-The whole site — funnel, portal, and coach dashboard — is drawn from one visual language: true blacks and charcoals, an aggressive crimson accent, off-white text, an ultra-condensed display face (Anton) for headlines, a high-contrast serif (Fraunces, set in italic) for accent phrases, and a clean sans (Inter) for body. `@deluxfit/ds` is that language made importable. It exposes tokens as CSS variables and a Tailwind preset, ships accessible `cva`-based components, and is aliased to source in the app — so a change to a token or component shows up everywhere with no publish and no build.
+The whole site (funnel, portal, and coach dashboard) is drawn from one visual language: true blacks and charcoals, an aggressive crimson accent, off-white text, an ultra-condensed display face (Anton) for headlines, a didone serif (Bodoni Moda, set in italic) for accent phrases, and a clean sans (Inter) for body. `@deluxfit/ds` is that language made importable. It exposes tokens as CSS variables and a Tailwind preset, ships accessible `cva`-based components, and is aliased to source in the app, so a change to a token or component shows up everywhere with no publish and no build.
 
 ## Usage
 
@@ -46,36 +46,36 @@ Tokens are the single source of truth, exposed two ways:
 | Borders    | `border-df-border`, `border-df-border-strong`, `border-df-border-hover` |
 | Text       | `text-df-text`, `text-df-text-muted`, `text-df-text-faint` |
 | Accent     | `bg-df-accent`, `text-df-accent-bright`, `bg-df-accent-soft` |
-| Brand red  | `text-red-600`, `bg-brand-700` (literal 50–950 crimson scale) |
+| Brand red  | `text-red-600`, `bg-brand-700` (literal 50-950 crimson scale) |
 | Semantic   | `text-df-positive`, `text-df-warning`, `text-df-danger` |
 | Radii      | `rounded-df-sm` … `rounded-df-2xl`, `rounded-df-full` |
 | Shadows    | `shadow-df-md`, `shadow-df-lg`, `shadow-df-glow` (signature red glow) |
-| Fonts      | `font-display` (Anton), `font-accent` (Fraunces, italic), `font-sans` (Inter) |
-| Motion     | `ease-df-out`, `ease-df-spring`, `animate-df-fade-up`, `animate-df-marquee` |
+| Fonts      | `font-display` (Anton), `font-accent` (Bodoni Moda, italic), `font-sans` (Inter) |
+| Motion     | `ease-df-out`, `ease-df-in-out`, `animate-df-fade-up`, `animate-df-marquee` |
 
 ## Components
 
 All components are `cva`-based, composable, accessible, and theme-bound.
 
-- **Button** — `variant`: `primary` (solid red) · `secondary` (outline surface) · `outline` ·
+- **Button**: `variant`: `primary` (solid red) · `secondary` (outline surface) · `outline` ·
   `ghost`; `size`: `sm` · `md` · `lg`; `block`; `asChild` for anchors.
-- **Badge** — eyebrow / status pill; `tone` × `variant` (`soft`/`solid`/`outline`).
-- **Card** — elevated charcoal surface; `variant`, `padded`, `interactive`.
-- **PricingCard** — tier name, price, period, feature list with check icons, a highlighted
+- **Badge**: eyebrow / status pill; `tone` × `variant` (`soft`/`solid`/`outline`).
+- **Card**: elevated charcoal surface; `variant`, `padded`, `interactive`.
+- **PricingCard**: tier name, price, period, feature list with check icons, a highlighted
   "Most Popular" state (red glow + scale), and an anchor CTA that opens a Stripe link.
-- **Testimonial** — quote, star rating, avatar (monogram fallback), name, result.
-- **StatBlock** — oversized metric + label, optional accent color.
-- **Input / Textarea / Select + Field** — form controls with a labelled, a11y-wired wrapper.
-- **SectionEyebrow / SectionIndex / SplitHeading** — uppercase kickers, numbered index labels,
+- **Testimonial**: quote, star rating, avatar (monogram fallback), name, result.
+- **StatBlock**: oversized metric + label, optional accent color.
+- **Input / Textarea / Select + Field**: form controls with a labelled, a11y-wired wrapper.
+- **SectionEyebrow / SectionIndex / SplitHeading**: uppercase kickers, numbered index labels,
   and split display headings for section headers.
-- **Marquee** — scrolling logo/label strip that loops without a visible seam (pauses on hover, freezes under reduced
+- **Marquee**: scrolling logo/label strip that loops without a visible seam (pauses on hover, freezes under reduced
   motion).
 
 ## Layout
 
-- **Container** — width-capped, centered, responsive gutters (`sm`–`full`).
-- **Section** — vertical rhythm band with an optional reveal-on-scroll header
-  (eyebrow → heading → subhead) and inner Container.
+- **Container**: width-capped, centered, responsive gutters (`sm` to `full`).
+- **Section**: vertical rhythm band with an optional reveal-on-scroll header
+  (eyebrow, then heading, then subhead) and inner Container.
 
 ## Motion
 
@@ -93,10 +93,10 @@ sequencing.
 
 ## License
 
-Private and proprietary — `UNLICENSED`. Part of the DeluxFit by Angie codebase.
+Private and proprietary, `UNLICENSED`. Part of the DeluxFit by Angie codebase.
 
 <br />
 
 <p align="center">
-  <sub>One crimson language — tokens in, whole site out.</sub>
+  <sub>One crimson language: tokens in, whole site out.</sub>
 </p>

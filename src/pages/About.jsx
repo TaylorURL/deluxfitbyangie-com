@@ -18,25 +18,25 @@ import { ShinyText, DecryptedText, SpotlightCard } from '@/components/reactbits'
 
 const ABOUT_GALLERY = [
   {
-    src: '/brand/gym-squat-rack-portrait.jpg',
+    src: '/brand/gym-squat-rack-portrait.webp',
     alt: 'Angie leaning on the Force USA squat rack between sets',
     span: 'tall',
     objectPosition: 'object-[55%_30%]',
   },
   {
-    src: '/brand/gym-lat-pulldown.jpg',
+    src: '/brand/gym-lat-pulldown.webp',
     alt: 'Angie pulling through a lat pulldown set',
     span: 'regular',
     objectPosition: 'object-[50%_30%]',
   },
   {
-    src: '/brand/studio-back-pose.jpg',
+    src: '/brand/studio-back-pose.webp',
     alt: 'Angie in a posed standing stretch, studio session',
     span: 'regular',
     objectPosition: 'object-[55%_30%]',
   },
   {
-    src: '/brand/gym-barbell-squat.jpg',
+    src: '/brand/gym-barbell-squat.webp',
     alt: 'Angie pinned at the bottom of a barbell squat',
     span: 'wide',
     objectPosition: 'object-[50%_40%]',
@@ -51,7 +51,7 @@ export default function About() {
       <section className="relative isolate overflow-hidden bg-df-bg pb-10 pt-24 sm:pb-12 sm:pt-40 lg:pt-48">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_85%_5%,rgba(225,29,42,0.16),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_85%_5%,var(--df-accent-wash-soft),transparent_60%)]"
         />
         {/* React Bits Aurora — ambient crimson drift behind Angie's story. */}
         <AnimatedBackdrop variant="aurora" opacity={0.4} />
@@ -63,17 +63,24 @@ export default function About() {
                 className="absolute -inset-4 -z-10 rounded-df-2xl bg-df-accent-soft blur-3xl"
               />
               <FramedPhoto
-                src="/brand/studio-seated-portrait.jpg"
+                src="/brand/studio-seated-portrait.webp"
                 alt={about.hero.imageAlt}
                 aspect="aspect-[4/5]"
+                priority
               />
             </Reveal>
 
             <Reveal delay={0.1} className="flex flex-col items-start">
               <SectionEyebrow>
-                <ShinyText text={about.hero.eyebrow} color="#c81a27" shineColor="#ff8b95" speed={4} />
+                <ShinyText
+                  text={about.hero.eyebrow}
+                  color="var(--df-shine)"
+                  shineColor="var(--df-shine-highlight)"
+                  speed={4}
+                />
               </SectionEyebrow>
               <SplitHeading
+                as="h1"
                 text={about.hero.heading}
                 accent={about.hero.accent}
                 className="mt-5 text-[clamp(2rem,8vw,4rem)] leading-[0.95] sm:mt-6"
@@ -136,7 +143,7 @@ export default function About() {
             <Reveal key={item} as="li">
               <div className="flex items-start gap-3 border-t border-df-border py-5">
                 <span
-                  className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full bg-df-accent-soft text-df-accent-bright"
+                  className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-df-full bg-df-accent-soft text-df-accent-bright"
                   aria-hidden="true"
                 >
                   <Check className="h-3 w-3" strokeWidth={3} />
@@ -147,13 +154,15 @@ export default function About() {
           ))}
         </ul>
         {about.credentials.note && (
-          <p className="mt-8 text-xs leading-relaxed text-df-text-faint">{about.credentials.note}</p>
+          <p className="mt-8 text-xs leading-relaxed text-df-text-faint">
+            {about.credentials.note}
+          </p>
         )}
       </Section>
 
       <PhotoBand
-        src="/brand/gym-back-squat-discipline.jpg"
-        alt="Angie under the bar — discipline over excuses"
+        src="/brand/gym-back-squat-discipline.webp"
+        alt="Angie under the bar, mid-set at the squat rack"
         objectPosition="object-[40%_30%]"
         height="short"
       />
@@ -168,12 +177,12 @@ export default function About() {
           {about.philosophy.pillars.map(({ icon: Icon, title, description }, index) => (
             <Reveal key={title} delay={index * 0.06} className="flex">
               <SpotlightCard
-                spotlightColor="rgba(225,29,42,0.15)"
+                spotlightColor="var(--df-accent-wash-soft)"
                 className="flex h-full w-full flex-col !rounded-df-lg !border-df-border !bg-df-surface !p-6 sm:!p-8"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute right-4 top-2 font-display text-6xl font-400 leading-none tabular-nums text-df-surface-3"
+                  className="font-400 pointer-events-none absolute right-4 top-2 font-display text-6xl tabular-nums leading-none text-df-surface-3"
                 >
                   {String(index + 1).padStart(2, '0')}
                 </span>
@@ -183,7 +192,7 @@ export default function About() {
                 >
                   <Icon className="h-6 w-6" strokeWidth={2} />
                 </span>
-                <h3 className="mt-6 font-display text-2xl font-400 uppercase tracking-[0.01em] text-df-text">
+                <h3 className="font-400 mt-6 font-display text-2xl uppercase tracking-[0.01em] text-df-text">
                   {title}
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-df-text-muted">{description}</p>
@@ -208,7 +217,7 @@ export default function About() {
       <section className="relative isolate overflow-hidden border-y border-df-border bg-df-bg-elevated py-16 sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,rgba(225,29,42,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,var(--df-accent-wash-strong),transparent_70%)]"
         />
         {/* React Bits Particles — a quiet crimson field under the closing CTA. */}
         <AnimatedBackdrop variant="particles" opacity={0.45} />
@@ -217,7 +226,12 @@ export default function About() {
             <div className="flex items-center gap-3 sm:gap-4">
               <SectionIndex>05</SectionIndex>
               <SectionEyebrow>
-                <ShinyText text={about.hero.eyebrow} color="#c81a27" shineColor="#ff8b95" speed={4} />
+                <ShinyText
+                  text={about.hero.eyebrow}
+                  color="var(--df-shine)"
+                  shineColor="var(--df-shine-highlight)"
+                  speed={4}
+                />
               </SectionEyebrow>
             </div>
             <SplitHeading

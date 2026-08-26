@@ -3,14 +3,14 @@ import { cva } from 'class-variance-authority'
 import { cn } from '../lib/cn'
 
 const badgeVariants = cva(
-  'inline-flex items-center gap-1.5 whitespace-nowrap rounded-df-full font-semibold uppercase tracking-wider leading-none',
+  'inline-flex items-center gap-2 whitespace-nowrap rounded-df-full font-semibold uppercase tracking-wider leading-none',
   {
     variants: {
       tone: { accent: '', neutral: '', positive: '', warning: '' },
       variant: { soft: '', solid: '', outline: '' },
       size: {
-        sm: 'px-2.5 py-1 text-[10px]',
-        md: 'px-3 py-1.5 text-[11px]',
+        sm: 'px-3 py-1 text-[10px]',
+        md: 'px-3 py-2 text-[11px]',
         lg: 'px-4 py-2 text-[12px]',
       },
     },
@@ -21,8 +21,8 @@ const badgeVariants = cva(
       { tone: 'warning', variant: 'soft', class: 'bg-df-warning-soft text-df-warning' },
       { tone: 'accent', variant: 'solid', class: 'bg-df-accent text-df-on-accent' },
       { tone: 'neutral', variant: 'solid', class: 'bg-df-surface-3 text-df-text' },
-      { tone: 'positive', variant: 'solid', class: 'bg-df-positive text-black' },
-      { tone: 'warning', variant: 'solid', class: 'bg-df-warning text-black' },
+      { tone: 'positive', variant: 'solid', class: 'bg-df-positive text-df-bg' },
+      { tone: 'warning', variant: 'solid', class: 'bg-df-warning text-df-bg' },
       {
         tone: 'accent',
         variant: 'outline',
@@ -44,10 +44,7 @@ const badgeVariants = cva(
   }
 )
 
-export const Badge = forwardRef(function Badge(
-  { className, tone, variant, size, ...props },
-  ref
-) {
+export const Badge = forwardRef(function Badge({ className, tone, variant, size, ...props }, ref) {
   return (
     <span ref={ref} className={cn(badgeVariants({ tone, variant, size, className }))} {...props} />
   )

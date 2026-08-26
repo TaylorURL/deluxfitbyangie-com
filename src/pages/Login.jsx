@@ -19,7 +19,8 @@ export default function Login() {
   // Once authed AND profile is loaded, route by role (honouring ?next when safe).
   useEffect(() => {
     if (!user || profileLoading || !role) return
-    const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
+    const params =
+      typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
     const next = params?.get('next')
     const landing = roleLandingPath(role)
     if (next && nextIsAllowedForRole(next, role)) {
@@ -60,8 +61,8 @@ export default function Login() {
         title="Sign in"
         subtitle="Welcome back. Pick up right where you left off."
         footerLinks={[
-          { href: '/signup', label: 'Create an account' },
-          { href: '/reset-password', label: 'Forgot password?' },
+          { href: '/signup', label: 'Create an Account' },
+          { href: '/reset-password', label: 'Forgot Password?' },
         ]}
       >
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -92,7 +93,7 @@ export default function Login() {
               </>
             ) : (
               <>
-                Sign in
+                Sign In
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}

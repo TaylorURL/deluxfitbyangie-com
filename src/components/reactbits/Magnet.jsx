@@ -1,55 +1,62 @@
-import { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 
+/**
+ * Pulls its child toward the pointer while the pointer is within `padding` of
+ * the element, and lets it settle back when the pointer leaves.
+ *
+ * The offset is a motion value rather than React state. Pointer position
+ * arrives on every mouse move, and holding it in state re-renders the tree at
+ * that rate, which is what collapses this effect on a phone. The spring writes
+ * straight to the transform and the component renders once.
+ *
+ * @param {object} props
+ * @param {number} [props.padding] - how far outside its own box the field reaches
+ * @param {boolean} [props.disabled]
+ * @param {number} [props.magnetStrength] - larger divides the offset down
+ */
 const Magnet = ({
   children,
   padding = 100,
   disabled = false,
   magnetStrength = 2,
-  activeTransition = 'transform 0.3s ease-out',
-  inactiveTransition = 'transform 0.5s ease-in-out',
   wrapperClassName = '',
   innerClassName = '',
   ...props
 }) => {
-  const [isActive, setIsActive] = useState(false);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const magnetRef = useRef(null);
+  const magnetRef = useRef(null)
+  const offsetX = useMotionValue(0)
+  const offsetY = useMotionValue(0)
+  const springX = useSpring(offsetX, MAGNET_SPRING)
+  const springY = useSpring(offsetY, MAGNET_SPRING)
+  const prefersReducedMotion = useReducedMotion()
+  const inert = disabled || prefersReducedMotion
 
   useEffect(() => {
-    if (disabled) {
-      setPosition({ x: 0, y: 0 });
-      return;
+    if (inert) {
+      offsetX.set(0)
+      offsetY.set(0)
+      return
     }
 
-    const handleMouseMove = e => {
-      if (!magnetRef.current) return;
+    const onPointerMove = event => {
+      const element = magnetRef.current
+      if (!element) return
 
-      const { left, top, width, height } = magnetRef.current.getBoundingClientRect();
-      const centerX = left + width / 2;
-      const centerY = top + height / 2;
+      const { left, top, width, height } = element.getBoundingClientRect()
+      const centerX = left + width / 2
+      const centerY = top + height / 2
+      const withinReach =
+        Math.abs(centerX - event.clientX) < width / 2 + padding &&
+        Math.abs(centerY - event.clientY) < height / 2 + padding
 
-      const distX = Math.abs(centerX - e.clientX);
-      const distY = Math.abs(centerY - e.clientY);
+      offsetX.set(withinReach ? (event.clientX - centerX) / magnetStrength : 0)
+      offsetY.set(withinReach ? (event.clientY - centerY) / magnetStrength : 0)
+    }
 
-      if (distX < width / 2 + padding && distY < height / 2 + padding) {
-        setIsActive(true);
-
-        const offsetX = (e.clientX - centerX) / magnetStrength;
-        const offsetY = (e.clientY - centerY) / magnetStrength;
-        setPosition({ x: offsetX, y: offsetY });
-      } else {
-        setIsActive(false);
-        setPosition({ x: 0, y: 0 });
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, [padding, disabled, magnetStrength]);
-
-  const transitionStyle = isActive ? activeTransition : inactiveTransition;
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onPointerMove)
+  }, [padding, inert, magnetStrength, offsetX, offsetY])
 
   return (
     <div
@@ -58,18 +65,14 @@ const Magnet = ({
       style={{ position: 'relative', display: 'inline-block' }}
       {...props}
     >
-      <div
-        className={innerClassName}
-        style={{
-          transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-          transition: transitionStyle,
-          willChange: 'transform'
-        }}
-      >
+      <motion.div className={innerClassName} style={{ x: springX, y: springY }}>
         {children}
-      </div>
+      </motion.div>
     </div>
-  );
-};
+  )
+}
 
-export default Magnet;
+/** Critically damped enough to arrive without a visible overshoot. */
+const MAGNET_SPRING = { stiffness: 260, damping: 30, mass: 0.6 }
+
+export default Magnet

@@ -21,7 +21,7 @@ export default function AdminReview() {
       <SectionHeading
         eyebrow="Monthly review"
         title="Monthly review."
-        intro="Review progress, photos, measurements, and update the program — all from one place."
+        intro="Review progress, photos, and measurements, and update the program, all from one place."
       />
 
       <SectionCard>

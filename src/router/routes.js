@@ -6,30 +6,37 @@
  *
  * Anything that renders its own root-level shell instead of SiteShell lives in
  * `App.jsx` under STANDALONE_ROUTES, not here.
+ *
+ * The paths come from `./paths.js`, which the build also reads to write
+ * `sitemap.xml`. A route mounted here is therefore published, and one that is
+ * not mounted is not — which is the point of taking the list from the router
+ * rather than from the file tree.
  */
 
-import Home from '../pages/Home'
-import About from '../pages/About'
-import Membership from '../pages/Membership'
-import OnlineCoaching from '../pages/OnlineCoaching'
-import SingleSession from '../pages/SingleSession'
-import LiveTrainingProgram from '../pages/LiveTrainingProgram'
-import Testimonials from '../pages/Testimonials'
-import Contact from '../pages/Contact'
-import NotFound from '../pages/NotFound'
+import { lazy } from 'react'
+import { ROUTE_PATHS } from './paths'
 
-export const ROUTES = [
-  { path: '/', component: Home },
-  { path: '/about', component: About },
-  { path: '/membership', component: Membership },
-  { path: '/online-coaching', component: OnlineCoaching },
-  { path: '/single-session', component: SingleSession },
-  { path: '/training', component: LiveTrainingProgram },
-  { path: '/testimonials', component: Testimonials },
-  { path: '/contact', component: Contact },
-]
+/*
+ * Each page is its own chunk. A visitor reading the membership page has no use
+ * for the contact form's validation or the testimonials gallery, and shipping
+ * all eight in one bundle makes the first page wait for the other seven.
+ */
+const COMPONENTS = {
+  '/': lazy(() => import('../pages/Home')),
+  '/about': lazy(() => import('../pages/About')),
+  '/membership': lazy(() => import('../pages/Membership')),
+  '/online-coaching': lazy(() => import('../pages/OnlineCoaching')),
+  '/single-session': lazy(() => import('../pages/SingleSession')),
+  '/training': lazy(() => import('../pages/LiveTrainingProgram')),
+  '/testimonials': lazy(() => import('../pages/Testimonials')),
+  '/contact': lazy(() => import('../pages/Contact')),
+  '/privacy': lazy(() => import('../pages/Privacy')),
+  '/terms': lazy(() => import('../pages/Terms')),
+}
 
-export const NOT_FOUND = NotFound
+export const ROUTES = ROUTE_PATHS.map(({ path }) => ({ path, component: COMPONENTS[path] }))
+
+export const NOT_FOUND = lazy(() => import('../pages/NotFound'))
 
 /**
  * Normalize a pathname by stripping trailing slashes (except root) and

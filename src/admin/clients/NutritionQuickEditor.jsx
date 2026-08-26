@@ -139,12 +139,12 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
     <div className="grid gap-4">
       <div className="flex items-center justify-between gap-3">
         <p className="text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted">
-          Current nutrition
+          Current Nutrition
         </p>
         {!open && (
           <Button type="button" variant="outline" size="sm" onClick={startCreate}>
             <Plus className="h-4 w-4" aria-hidden="true" />
-            New plan
+            New Plan
           </Button>
         )}
       </div>
@@ -166,7 +166,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                 variant="ghost"
                 size="sm"
                 onClick={() => startEdit(current)}
-                aria-label="Edit nutrition plan"
+                aria-label="Edit Nutrition Plan"
               >
                 <Pencil className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -176,7 +176,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                 size="sm"
                 onClick={() => handleDelete(current.id)}
                 disabled={deleting}
-                aria-label="Delete nutrition plan"
+                aria-label="Delete Nutrition Plan"
               >
                 {deleting ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -187,7 +187,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap gap-1.5">
+          <div className="mt-3 flex flex-wrap gap-2">
             {current.calorie_target != null && (
               <Badge tone="accent" variant="soft" size="sm">
                 {current.calorie_target} kcal
@@ -211,7 +211,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
           </div>
 
           {Array.isArray(current.meal_structure) && current.meal_structure.length > 0 && (
-            <ul className="mt-3 grid gap-1.5 text-sm text-df-text-muted">
+            <ul className="mt-3 grid gap-2 text-sm text-df-text-muted">
               {current.meal_structure.map((row, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="font-600 text-df-text">{row.meal}</span>
@@ -256,7 +256,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                 variant="ghost"
                 size="sm"
                 onClick={closeForm}
-                aria-label="Close form"
+                aria-label="Close Form"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </Button>
@@ -308,7 +308,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
             <div className="grid gap-2">
               <div className="flex items-center justify-between">
                 <p className="text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted">
-                  Meal structure
+                  Meal Structure
                 </p>
                 <Button
                   type="button"
@@ -317,7 +317,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                   onClick={addRow('mealStructure', { meal: '', suggestion: '' })}
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
-                  Add meal
+                  Add Meal
                 </Button>
               </div>
               {form.mealStructure.map((row, i) => (
@@ -338,7 +338,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                     variant="ghost"
                     size="sm"
                     onClick={removeRow('mealStructure', i)}
-                    aria-label="Remove meal"
+                    aria-label="Remove Meal"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </Button>
@@ -358,7 +358,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                   onClick={addRow('resources', { label: '', url: '' })}
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
-                  Add resource
+                  Add Resource
                 </Button>
               </div>
               {form.resources.map((row, i) => (
@@ -380,7 +380,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
                     variant="ghost"
                     size="sm"
                     onClick={removeRow('resources', i)}
-                    aria-label="Remove resource"
+                    aria-label="Remove Resource"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                   </Button>

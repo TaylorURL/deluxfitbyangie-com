@@ -18,8 +18,8 @@ const TONE_THEME = { dark: 'dark', light: 'light', gray: 'gray' }
 /**
  * When `heading`/`eyebrow` is supplied it renders an editorial, left-aligned
  * header: an oversized outlined index numeral as type furniture, the crimson
- * eyebrow, a giant condensed headline (with one phrase accented in Fraunces
- * italic), and a measured subhead. Pass `bare` for fully custom content.
+ * eyebrow, a giant condensed headline (with one phrase accented in Bodoni
+ * Moda italic), and a measured subhead. Pass `bare` for fully custom content.
  *
  * `tone` switches the section's surface context (dark / light / gray) by
  * scoping the `--df-*` tokens to this element via `data-theme`. All children
@@ -77,7 +77,10 @@ export const Section = forwardRef(function Section(
       {bare ? (
         children
       ) : (
-        <Container size={containerSize}>
+        <Container
+          size={containerSize}
+          className={cn('flex flex-col', hasHeader && 'gap-10 sm:gap-20')}
+        >
           {hasHeader && (
             <Reveal
               className={cn(
@@ -85,12 +88,7 @@ export const Section = forwardRef(function Section(
                 centered ? 'items-center text-center' : 'items-start text-left'
               )}
             >
-              <div
-                className={cn(
-                  'flex items-center gap-3 sm:gap-6',
-                  centered && 'justify-center'
-                )}
-              >
+              <div className={cn('flex items-center gap-3 sm:gap-6', centered && 'justify-center')}>
                 {index && <SectionIndex>{index}</SectionIndex>}
                 {eyebrow && <SectionEyebrow>{eyebrow}</SectionEyebrow>}
               </div>
@@ -116,7 +114,7 @@ export const Section = forwardRef(function Section(
               )}
             </Reveal>
           )}
-          <div className={cn(hasHeader && 'mt-10 sm:mt-20')}>{children}</div>
+          <div>{children}</div>
         </Container>
       )}
     </Component>

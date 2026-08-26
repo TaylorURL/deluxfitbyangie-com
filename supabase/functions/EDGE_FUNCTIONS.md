@@ -1,10 +1,10 @@
 <h1 align="center">Edge functions</h1>
 
 <p align="center">
-  <b>The service-role backend for DeluxFit by Angie — 14 Deno edge functions.</b>
+  <b>The service-role backend for DeluxFit by Angie: 14 Deno edge functions.</b>
 </p>
 <p align="center">
-  Every privileged write — bookings, messaging, checkout, media, coach/admin content —<br />
+  Every privileged write (bookings, messaging, checkout, media, coach and admin content)<br />
   runs here, behind CORS, JWT auth, and a server-side <code>requireStaff</code> gate.
 </p>
 
@@ -19,7 +19,7 @@
 
 ## Why edge functions
 
-The browser only ever reads RLS-scoped rows — it never holds a secret. Anything that must be
+The browser only ever reads RLS-scoped rows and never holds a secret. Anything that must be
 trusted (writing another table, calling Stripe, sending a signed media URL, inviting a user)
 lives here instead, in a function that runs with the service-role key. Each function is a
 standard `Deno.serve` handler that:
@@ -30,7 +30,7 @@ standard `Deno.serve` handler that:
    `supabase.auth.getUser(jwt)` when auth is needed.
 
 Shared CORS headers and the `json()` response helper live in `_shared/cors.ts`. Shared auth
-helpers (`serviceClient`, `requireUser`, `requireStaff`) live in `_shared/auth.ts` — the
+helpers (`serviceClient`, `requireUser`, `requireStaff`) live in `_shared/auth.ts`; the
 coach/admin functions use `requireStaff` to enforce `profiles.role = 'staff'` server-side
 before any write.
 
@@ -43,15 +43,15 @@ before any write.
 | `create-booking` | optional | Insert a booking; `slot_end = slotStart + 60min`; returns `409 { code:'slot_taken' }` on a double-book (partial unique index, PG `23505`). Sends a Resend confirmation email if `RESEND_API_KEY` is set. |
 | `send-message` | required | Upsert the caller's conversation, insert a `sender='client'` message. |
 | `log-progress` | required | Insert a `progress_entries` row for the caller (weight, body fat, notes, photo path, free-form `measurements`). |
-| `signed-url` | required | Media-access broker. Returns a short-lived signed URL for a private object only if the caller may see it: staff → any; client → own upload, an attachment on a message in their conversation, or library media assigned/entitled to them. |
-| `create-checkout` | optional | Create a Stripe Checkout Session (subscription for membership/coaching, payment for sessions). Returns `{ configured:false }` if Stripe env is unset — never fakes a charge. |
+| `signed-url` | required | Media-access broker. Returns a short-lived signed URL for a private object only if the caller may see it: staff get any; client gets their own upload, an attachment on a message in their conversation, or library media assigned or entitled to them. |
+| `create-checkout` | optional | Create a Stripe Checkout Session (subscription for membership/coaching, payment for sessions). Returns `{ configured:false }` if Stripe env is unset, rather than faking a charge. |
 | `stripe-webhook` | Stripe sig | Verifies `Stripe-Signature` (Web Crypto HMAC-SHA256) and upserts `memberships` on `checkout.session.completed` / `customer.subscription.updated\|deleted`. Returns `{ configured:false }` if `STRIPE_WEBHOOK_SECRET` is unset. |
 
 ### Coach / admin (all `requireStaff`)
 
 | Function | Purpose |
 | :------- | :------ |
-| `invite-user` | Sends a Supabase Auth invite email for `{ email, fullName?, role }` (role ∈ `'client'`/`'staff'`), pre-stamping `data.role` so `handle_new_user()` records the right role. The frontend never writes roles or creates users directly. |
+| `invite-user` | Sends a Supabase Auth invite email for `{ email, fullName?, role }` (role is `'client'` or `'staff'`), pre-stamping `data.role` so `handle_new_user()` records the right role. The frontend never writes roles or creates users directly. |
 | `upsert-plan` | Create / update / delete a client's workout program (`plans` row). |
 | `upsert-nutrition` | Create / update / delete a client's nutrition plan (`nutrition_plans` row). |
 | `upsert-content` | Create / update / delete a `content_items` row and sync its per-client `content_assignments`. |
@@ -72,7 +72,7 @@ for fn in create-booking send-message log-progress signed-url invite-user \
   supabase functions deploy "$fn"
 done
 
-# The webhook receives unauthenticated calls from Stripe — disable JWT verify.
+# The webhook receives unauthenticated calls from Stripe, so JWT verify is off.
 supabase functions deploy stripe-webhook --no-verify-jwt
 ```
 
@@ -90,14 +90,14 @@ runtime. The rest are set with `supabase secrets set KEY=value` (or in the dashb
 | Variable | Used by | Notes |
 | :------- | :------ | :---- |
 | `SUPABASE_URL` | all | Auto-injected in production. |
-| `SUPABASE_SERVICE_ROLE_KEY` | all | Auto-injected in production. Bypasses RLS — keep secret. |
+| `SUPABASE_SERVICE_ROLE_KEY` | all | Auto-injected in production. Bypasses RLS, so keep it secret. |
 | `RESEND_API_KEY` | create-booking | Optional. If absent, the confirmation email is skipped gracefully. |
 | `STRIPE_SECRET_KEY` | create-checkout | If absent, returns `{ configured:false }`. |
 | `STRIPE_WEBHOOK_SECRET` | stripe-webhook | Signing secret (`whsec_…`). If absent, returns `{ configured:false }`. |
-| `STRIPE_PRICE_MEMBERSHIP` | create-checkout, stripe-webhook | TODO: $14.99/mo recurring price ID. |
-| `STRIPE_PRICE_COACHING` | create-checkout, stripe-webhook | TODO: $150/mo recurring price ID. |
-| `STRIPE_PRICE_SINGLE_SESSION` | create-checkout | TODO: $75 one-off price ID. |
-| `STRIPE_PRICE_LIVE_PROGRAM` | create-checkout | TODO: $50 one-off price ID (quantity = sessions). |
+| `STRIPE_PRICE_MEMBERSHIP` | create-checkout, stripe-webhook | The $14.99/mo recurring price ID. |
+| `STRIPE_PRICE_COACHING` | create-checkout, stripe-webhook | The $150/mo recurring price ID. |
+| `STRIPE_PRICE_SINGLE_SESSION` | create-checkout | The $75 one-off price ID. |
+| `STRIPE_PRICE_LIVE_PROGRAM` | create-checkout | The $50 one-off price ID (quantity = sessions). |
 | `ALLOWED_REDIRECT_ORIGINS` | create-checkout | Optional. Comma-separated origins accepted for `successUrl` / `cancelUrl`. Defaults to the production domain, its `www` alias, and `http://localhost:5173`. Set it to authorise preview deployments. |
 
 ```bash
@@ -120,13 +120,13 @@ Point a Stripe webhook endpoint at
 
 ## How it works
 
-- **Service role, never the browser** — functions import `createClient` from
+- **Service role, never the browser**: functions import `createClient` from
   `jsr:@supabase/supabase-js@2` and run with the service-role key; the client never holds it.
-- **Staff is re-checked here** — `requireStaff` enforces `profiles.role = 'staff'` before any
+- **Staff is re-checked here**: `requireStaff` enforces `profiles.role = 'staff'` before any
   coach/admin write, independent of the UI.
-- **Degrade gracefully** — missing Stripe or Resend secrets return `{ configured:false }` or
+- **Degrade gracefully**: missing Stripe or Resend secrets return `{ configured:false }` or
   skip the email rather than erroring or faking a charge.
-- **No bundler required** — the Supabase Deno runtime resolves JSR/npm specifiers directly, so
+- **No bundler required**: the Supabase Deno runtime resolves JSR/npm specifiers directly, so
   there is no `package.json` in this folder.
 
 <br />

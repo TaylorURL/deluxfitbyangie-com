@@ -14,17 +14,17 @@ export function PanelHeading({ eyebrow, title, intro, actions }) {
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
           {eyebrow && (
-            <span className="inline-flex items-center gap-2.5 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright">
+            <span className="inline-flex items-center gap-3 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright">
               <span className="h-px w-7 bg-df-accent" aria-hidden="true" />
               {eyebrow}
             </span>
           )}
-          <h2 className="mt-3 font-display text-[clamp(1.875rem,4vw,2.75rem)] font-400 uppercase leading-[0.95] tracking-tight text-df-text">
+          <h2 className="font-400 mt-3 font-display text-[clamp(1.875rem,4vw,2.75rem)] uppercase leading-[0.95] tracking-tight text-df-text">
             {title}
             <span className="text-df-accent">.</span>
           </h2>
         </div>
-        {actions && <div className="flex shrink-0 items-center gap-2.5">{actions}</div>}
+        {actions && <div className="flex shrink-0 items-center gap-3">{actions}</div>}
       </div>
       {intro && (
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-df-text-muted">{intro}</p>
@@ -36,10 +36,10 @@ export function PanelHeading({ eyebrow, title, intro, actions }) {
 /** EmptyState — a bordered placeholder with a crimson rule mark and optional CTA. */
 export function EmptyState({ title, body, ctaLabel, ctaHref }) {
   return (
-    <div className="rounded-df-xl border border-dashed border-df-border-strong bg-df-surface/60 px-6 py-14 text-center sm:py-16">
+    <div className="bg-df-surface/60 rounded-df-xl border border-dashed border-df-border-strong px-6 py-14 text-center sm:py-16">
       <span aria-hidden="true" className="mx-auto mb-6 block h-px w-10 bg-df-accent" />
       {title && (
-        <p className="font-display text-xl font-400 uppercase tracking-[0.02em] text-df-text sm:text-2xl">
+        <p className="font-400 font-display text-xl uppercase tracking-[0.02em] text-df-text sm:text-2xl">
           {title}
         </p>
       )}

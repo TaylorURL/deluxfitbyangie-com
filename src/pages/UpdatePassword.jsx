@@ -45,7 +45,10 @@ export default function UpdatePassword() {
   if (status === 'done') {
     return (
       <AuthShell>
-        <FormSuccess heading="Password updated" body="You're signed in. Heading to your dashboard…" />
+        <FormSuccess
+          heading="Password updated"
+          body="You're signed in. Heading to your dashboard…"
+        />
         <div className="mt-6">
           <Button onClick={() => navigate(roleLandingPath(role))} size="lg" block>
             Continue
@@ -63,7 +66,7 @@ export default function UpdatePassword() {
         subtitle="Pick something strong. You'll use it the next time you sign in."
       >
         <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <Field label="New password" helper="At least 8 characters" error={errors.password}>
+          <Field label="New Password" helper="At least 8 characters" error={errors.password}>
             <Input
               type="password"
               value={values.password}
@@ -72,7 +75,7 @@ export default function UpdatePassword() {
               autoComplete="new-password"
             />
           </Field>
-          <Field label="Confirm password" error={errors.confirm}>
+          <Field label="Confirm Password" error={errors.confirm}>
             <Input
               type="password"
               value={values.confirm}
@@ -90,7 +93,7 @@ export default function UpdatePassword() {
               </>
             ) : (
               <>
-                Update password
+                Update Password
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </>
             )}

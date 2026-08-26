@@ -35,7 +35,7 @@ function JumpLink({ href, children }) {
   return (
     <a
       href={href}
-      className="inline-flex items-center gap-1.5 rounded-df-xs text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted transition-colors duration-150 ease-df-out hover:text-df-accent-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-df-bg"
+      className="inline-flex items-center gap-2 rounded-df-xs text-[11px] font-700 uppercase tracking-[0.16em] text-df-text-muted transition-colors duration-150 ease-df-out hover:text-df-accent-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-2 focus-visible:ring-offset-df-bg"
     >
       {children}
       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -90,7 +90,7 @@ export default function TodayHero({ bookings, plans, nutrition, progress, entitl
 
   return (
     <section aria-label={copy.eyebrow} className="animate-df-fade-up">
-      <p className="mb-5 inline-flex items-center gap-2.5 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright">
+      <p className="mb-5 inline-flex items-center gap-3 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright">
         <span className="h-px w-7 bg-df-accent" aria-hidden="true" />
         {copy.eyebrow}
       </p>
@@ -176,7 +176,7 @@ export default function TodayHero({ bookings, plans, nutrition, progress, entitl
                 <p className="font-400 font-display text-3xl leading-none tracking-tight text-df-text">
                   {nutrition.calorie_target ?? '—'}
                 </p>
-                <p className="mt-1.5 text-[10px] font-700 uppercase tracking-[0.16em] text-df-text-faint">
+                <p className="mt-2 text-[10px] font-700 uppercase tracking-[0.16em] text-df-text-faint">
                   {copy.kcal}
                 </p>
                 {macros.some(macro => macro.value != null) && (

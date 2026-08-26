@@ -1,14 +1,10 @@
-import { useEffect } from 'react'
-import ClientPortal from './portal/ClientPortal'
-import DevUpload from './components/DevUpload'
+import { lazy, Suspense, useEffect } from 'react'
 import SiteShell from './components/SiteShell'
-import AdminApp from './admin/AdminApp'
-import Login from './pages/Login'
-import Signup from './pages/Signup'
-import ResetPassword from './pages/ResetPassword'
-import UpdatePassword from './pages/UpdatePassword'
+import TaylorURLBar from './components/TaylorURLBar'
+import RouteFallback from './components/RouteFallback'
 import { matchRoute, NOT_FOUND, normalizePath, useLocation } from './router'
-import { useContent } from './i18n'
+import { useContent, useLanguage } from './i18n'
+import { absoluteUrl, SITE_SHARE_IMAGE } from './config/site'
 
 /**
  * Standalone routes — these render outside the SiteShell because they own
@@ -16,49 +12,129 @@ import { useContent } from './i18n'
  *
  * `/admin` matches by prefix (the matcher uses startsWith) so every
  * `/admin/*` sub-route lands inside AdminApp, which gates access on
- * `profiles.role = 'staff'` via ProtectedRoute. The auth pages
- * (/login, /signup, /reset-password, /update-password) carry their own
- * AuthShell — same back-to-site treatment, no SiteShell chrome.
+ * `profiles.role = 'staff'` via ProtectedRoute, and again in the database
+ * through row level security. The auth pages (/login, /signup,
+ * /reset-password, /update-password) carry their own AuthShell: same
+ * back-to-site treatment, no SiteShell chrome.
  */
 const STANDALONE_ROUTES = [
-  { path: '/portal', component: ClientPortal },
-  { path: '/admin', component: AdminApp },
-  { path: '/login', component: Login },
-  { path: '/signup', component: Signup },
-  { path: '/reset-password', component: ResetPassword },
-  { path: '/update-password', component: UpdatePassword },
-  { path: '/dev-upload', component: DevUpload },
+  { path: '/portal', component: lazy(() => import('./portal/ClientPortal')) },
+  { path: '/admin', component: lazy(() => import('./admin/AdminApp')) },
+  { path: '/login', component: lazy(() => import('./pages/Login')) },
+  { path: '/signup', component: lazy(() => import('./pages/Signup')) },
+  { path: '/reset-password', component: lazy(() => import('./pages/ResetPassword')) },
+  { path: '/update-password', component: lazy(() => import('./pages/UpdatePassword')) },
 ]
 
 function matchStandalone(pathname) {
   const normalized = normalizePath(pathname)
   return (
-    STANDALONE_ROUTES.find(route =>
-      normalized === normalizePath(route.path) ||
-      normalized.startsWith(`${normalizePath(route.path)}/`)
+    STANDALONE_ROUTES.find(
+      route =>
+        normalized === normalizePath(route.path) ||
+        normalized.startsWith(`${normalizePath(route.path)}/`)
     ) ?? null
   )
 }
 
 /**
- * Keep <title> and the description / OG meta tags in sync with the active
- * locale and the current route so search engines and social previews stay
- * accurate.
+ * The head is written from JavaScript because the shell is one static
+ * `index.html` served for every path. Everything a crawler or a share service
+ * reads about a route — its title, its description, the URL it considers
+ * canonical, and the card it renders — has to be rewritten as the router moves,
+ * or all eight routes present themselves as the same page.
  */
-function useDocumentMeta(meta, pathname) {
+function upsertMeta(attribute, name, content) {
+  const head = document.head
+  let tag = head.querySelector(`meta[${attribute}="${name}"]`)
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute(attribute, name)
+    head.appendChild(tag)
+  }
+  tag.setAttribute('content', content)
+}
+
+function upsertLink(rel, href) {
+  const head = document.head
+  let tag = head.querySelector(`link[rel="${rel}"]`)
+  if (!tag) {
+    tag = document.createElement('link')
+    tag.setAttribute('rel', rel)
+    head.appendChild(tag)
+  }
+  tag.setAttribute('href', href)
+}
+
+/**
+ * Structured data is written as its own island rather than merged into the
+ * shell's, so a route's breadcrumb goes away with the route instead of
+ * outliving it.
+ */
+function upsertJsonLd(id, data) {
+  const head = document.head
+  let tag = head.querySelector(`script[data-jsonld="${id}"]`)
+  if (!data) {
+    tag?.remove()
+    return
+  }
+  if (!tag) {
+    tag = document.createElement('script')
+    tag.type = 'application/ld+json'
+    tag.setAttribute('data-jsonld', id)
+    head.appendChild(tag)
+  }
+  tag.textContent = JSON.stringify(data)
+}
+
+function breadcrumbFor(routeMeta, canonical, homeName) {
+  if (!routeMeta?.breadcrumb || canonical === absoluteUrl('/')) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: homeName, item: absoluteUrl('/') },
+      { '@type': 'ListItem', position: 2, name: routeMeta.breadcrumb, item: canonical },
+    ],
+  }
+}
+
+/**
+ * Keeps the title, description, canonical link, share card, and breadcrumb
+ * structured data in step with the active locale and the current route.
+ */
+function useDocumentMeta(content, pathname, locale) {
+  const normalized = normalizePath(pathname)
+  const routeMeta = content.routes?.[normalized]
+  const isKnownRoute = Boolean(routeMeta) || Boolean(matchStandalone(pathname))
+  const resolved =
+    routeMeta ?? (isKnownRoute ? content.meta : content.routes?.notFound) ?? content.meta
+  const { title, description } = resolved
+
   useEffect(() => {
     if (typeof document === 'undefined') return
-    document.title = meta.title
+    const canonical = absoluteUrl(normalized)
 
-    const setMeta = (selector, value) => {
-      const tag = document.head.querySelector(selector)
-      if (tag) tag.setAttribute('content', value)
-    }
+    document.title = title
 
-    setMeta('meta[name="description"]', meta.description)
-    setMeta('meta[property="og:title"]', meta.title)
-    setMeta('meta[property="og:description"]', meta.description)
-  }, [meta.title, meta.description, pathname])
+    upsertMeta('name', 'description', description)
+    upsertLink('canonical', canonical)
+
+    upsertMeta('property', 'og:type', 'website')
+    upsertMeta('property', 'og:site_name', content.brand.fullName)
+    upsertMeta('property', 'og:locale', locale === 'es' ? 'es_US' : 'en_US')
+    upsertMeta('property', 'og:title', title)
+    upsertMeta('property', 'og:description', description)
+    upsertMeta('property', 'og:url', canonical)
+    upsertMeta('property', 'og:image', SITE_SHARE_IMAGE)
+
+    upsertMeta('name', 'twitter:card', 'summary_large_image')
+    upsertMeta('name', 'twitter:title', title)
+    upsertMeta('name', 'twitter:description', description)
+    upsertMeta('name', 'twitter:image', SITE_SHARE_IMAGE)
+
+    upsertJsonLd('breadcrumb', breadcrumbFor(routeMeta, canonical, content.nav[0].label))
+  }, [title, description, normalized, locale, routeMeta, content])
 }
 
 /**
@@ -71,6 +147,9 @@ function useScrollToTopOnNavigate(pathname, hash) {
     if (typeof window === 'undefined') return
     if (hash) return
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
+    // Scroll alone moves the page but not the reading position, which strands a
+    // screen reader wherever the previous route left it.
+    document.getElementById('main')?.focus({ preventScroll: true })
   }, [pathname, hash])
 }
 
@@ -127,25 +206,38 @@ function useGlobalLinkInterception(navigate) {
  * `src/router/routes.js`, then a branded 404 — the last two inside SiteShell.
  */
 export default function App() {
-  const { meta } = useContent()
+  const content = useContent()
+  const { locale } = useLanguage()
   const { pathname, hash, navigate } = useLocation()
 
-  useDocumentMeta(meta, pathname)
+  useDocumentMeta(content, pathname, locale)
   useScrollToTopOnNavigate(pathname, hash)
   useGlobalLinkInterception(navigate)
 
   const standalone = matchStandalone(pathname)
   if (standalone) {
     const Standalone = standalone.component
-    return <Standalone />
+    return (
+      <>
+        <Suspense fallback={<RouteFallback />}>
+          <Standalone />
+        </Suspense>
+        <TaylorURLBar />
+      </>
+    )
   }
 
   const matched = matchRoute(pathname)
   const PageComponent = matched ? matched.component : NOT_FOUND
 
   return (
-    <SiteShell>
-      <PageComponent />
-    </SiteShell>
+    <>
+      <SiteShell>
+        <Suspense fallback={<RouteFallback />}>
+          <PageComponent />
+        </Suspense>
+      </SiteShell>
+      <TaylorURLBar />
+    </>
   )
 }

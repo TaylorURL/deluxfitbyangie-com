@@ -9,7 +9,6 @@ import { Inbox, Loader2 } from 'lucide-react'
 import { Badge, Card, Select, cn } from '@deluxfit/ds'
 import { formatDate, formatDateTime } from '@/lib/datetime'
 
-
 export function SectionCard({ children, className }) {
   return (
     <Card variant="elevated" padded className={className}>
@@ -52,9 +51,7 @@ export function AdminEmpty({ body, title, icon: Icon = Inbox }) {
             {title}
           </p>
         )}
-        <p className={cn('text-sm leading-relaxed text-df-text-muted', title && 'mt-1.5')}>
-          {body}
-        </p>
+        <p className={cn('text-sm leading-relaxed text-df-text-muted', title && 'mt-2')}>{body}</p>
       </div>
     </div>
   )
@@ -62,7 +59,7 @@ export function AdminEmpty({ body, title, icon: Icon = Inbox }) {
 
 export function AdminLoading({ label = 'Loading…' }) {
   return (
-    <p className="flex items-center justify-center gap-2.5 py-10 text-[11px] font-700 uppercase tracking-[0.18em] text-df-text-faint">
+    <p className="flex items-center justify-center gap-3 py-10 text-[11px] font-700 uppercase tracking-[0.18em] text-df-text-faint">
       <Loader2 className="h-4 w-4 animate-spin text-df-accent-bright" aria-hidden="true" />
       {label}
     </p>

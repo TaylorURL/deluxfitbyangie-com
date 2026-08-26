@@ -108,7 +108,7 @@ export default function CoachThread({ clientId, messages, reload }) {
               >
                 <div
                   className={cn(
-                    'max-w-[80%] rounded-df-lg px-4 py-2.5 text-sm leading-relaxed',
+                    'max-w-[80%] rounded-df-lg px-4 py-3 text-sm leading-relaxed',
                     fromCoach
                       ? 'bg-df-accent text-df-on-accent'
                       : 'border border-df-border bg-df-surface-2 text-df-text'
@@ -150,7 +150,7 @@ export default function CoachThread({ clientId, messages, reload }) {
             variant="ghost"
             size="sm"
             onClick={() => fileInputRef.current?.click()}
-            aria-label="Attach video or file"
+            aria-label="Attach Video or File"
           >
             <Paperclip className="h-4 w-4" aria-hidden="true" />
             {file ? file.name : 'Attach video / file'}

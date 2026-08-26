@@ -9,7 +9,7 @@ import { supabase } from '@/config/supabase'
  * index — so a race that slips past the greyed-out UI still fails closed (409).
  */
 
-/** Standing weekly availability: weekday (0=Sun) → list of 24h start hours. */
+/** Standing weekly availability: weekday (0=Sun) to a list of 24h start hours. */
 const BUSINESS_HOURS = {
   0: [], // Sunday — closed
   1: [6, 7, 8, 9, 16, 17, 18, 19],

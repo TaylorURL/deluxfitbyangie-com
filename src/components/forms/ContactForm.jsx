@@ -88,12 +88,7 @@ export default function ContactForm() {
         </Field>
       </div>
 
-      <Button
-        type="submit"
-        size="lg"
-        disabled={isSubmitting}
-        className="mt-7 w-full sm:w-auto"
-      >
+      <Button type="submit" size="lg" disabled={isSubmitting} className="mt-7 w-full sm:w-auto">
         {isSubmitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />

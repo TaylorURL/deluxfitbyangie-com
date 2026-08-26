@@ -1,20 +1,42 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { supabase } from '@/config/supabase'
 import { AuthContext } from './useAuth'
+
+/*
+ * The client is fetched rather than imported.
+ *
+ * This provider wraps the whole app, so a static import puts the Supabase SDK
+ * (57KB compressed) in the first-load bundle of a marketing page that has no
+ * account to read. Fetching it from an effect leaves it in its own chunk, which
+ * a visitor downloads when the app asks who they are rather than before the
+ * first screen has painted. The promise is cached, so every caller after the
+ * first gets the same client without a second request.
+ */
+let clientPromise = null
+
+function client() {
+  if (!clientPromise) clientPromise = import('@/config/supabase').then(m => m.supabase)
+  return clientPromise
+}
 
 /**
  * Session lifecycle:
- *   * Hydrated once on mount via getSession().
- *   * Kept in sync with onAuthStateChange().
- *   * Profile (id, role, full_name, email) is loaded whenever the session's
- *     user id changes and cleared on sign-out.
+ *   * Identity is hydrated on mount, and again on every auth event, from
+ *     getUser(). That call asks the auth server who the token belongs to.
+ *     getSession() reads the copy in browser storage and reports whatever it
+ *     says, so nothing that decides access is taken from it.
+ *   * The session is kept for the access token the data client sends;
+ *     identity comes from the verified account beside it.
+ *   * Profile (id, role, full_name, email) is loaded whenever the verified
+ *     account id changes, and cleared on sign-out.
  *
- * The profile is read with the user's own JWT — the `profiles_select_own`
- * policy ensures they can read their row. Role / privilege changes never go
- * through this provider; they live in the `invite-user` edge function.
+ * The profile is read under `profiles_select_own`, so the role behind
+ * `isStaff` is a decision the database made rather than one the browser
+ * announced. Role and privilege changes never go through this provider; they
+ * live in the `invite-user` edge function.
  */
 export default function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
+  const [user, setUser] = useState(null)
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
   const [profileLoading, setProfileLoading] = useState(false)
@@ -22,14 +44,32 @@ export default function AuthProvider({ children }) {
 
   useEffect(() => {
     let active = true
-    supabase.auth.getSession().then(({ data }) => {
+    let listener = null
+
+    client().then(async supabase => {
+      const verify = async nextSession => {
+        if (!nextSession) {
+          if (!active) return
+          setSession(null)
+          setUser(null)
+          setLoading(false)
+          return
+        }
+        const { data, error } = await supabase.auth.getUser()
+        if (!active) return
+        setSession(error ? null : nextSession)
+        setUser(error ? null : (data.user ?? null))
+        setLoading(false)
+      }
+
+      const { data } = await supabase.auth.getSession()
       if (!active) return
-      setSession(data.session ?? null)
-      setLoading(false)
+      await verify(data.session ?? null)
+      listener = supabase.auth.onAuthStateChange((_event, nextSession) => {
+        verify(nextSession ?? null)
+      }).data
     })
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession ?? null)
-    })
+
     return () => {
       active = false
       listener?.subscription?.unsubscribe()
@@ -37,7 +77,7 @@ export default function AuthProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    const userId = session?.user?.id ?? null
+    const userId = user?.id ?? null
     if (!userId) {
       setProfile(null)
       lastLoadedUserIdRef.current = null
@@ -47,11 +87,14 @@ export default function AuthProvider({ children }) {
 
     let active = true
     setProfileLoading(true)
-    supabase
-      .from('profiles')
-      .select('id, role, full_name, email')
-      .eq('id', userId)
-      .maybeSingle()
+    client()
+      .then(supabase =>
+        supabase
+          .from('profiles')
+          .select('id, role, full_name, email')
+          .eq('id', userId)
+          .maybeSingle()
+      )
       .then(({ data, error }) => {
         if (!active) return
         if (error) {
@@ -65,9 +108,10 @@ export default function AuthProvider({ children }) {
     return () => {
       active = false
     }
-  }, [session])
+  }, [user])
 
   const signIn = useCallback(async ({ email, password }) => {
+    const supabase = await client()
     const { error } = await supabase.auth.signInWithPassword({ email, password })
     if (error) throw error
   }, [])
@@ -79,6 +123,7 @@ export default function AuthProvider({ children }) {
    * self-promote. Staff creation goes through the `invite-user` edge function.
    */
   const signUp = useCallback(async ({ email, password, fullName }) => {
+    const supabase = await client()
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
@@ -89,6 +134,7 @@ export default function AuthProvider({ children }) {
   }, [])
 
   const signOut = useCallback(async () => {
+    const supabase = await client()
     await supabase.auth.signOut()
   }, [])
 
@@ -99,6 +145,7 @@ export default function AuthProvider({ children }) {
    */
   const requestPasswordReset = useCallback(async ({ email }) => {
     const origin = typeof window !== 'undefined' ? window.location.origin : ''
+    const supabase = await client()
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: origin ? `${origin}/update-password` : undefined,
     })
@@ -110,12 +157,12 @@ export default function AuthProvider({ children }) {
    * `/update-password` after the user clicks a recovery or invite email link.
    */
   const updatePassword = useCallback(async ({ password }) => {
+    const supabase = await client()
     const { error } = await supabase.auth.updateUser({ password })
     if (error) throw error
   }, [])
 
   const value = useMemo(() => {
-    const user = session?.user ?? null
     const role = profile?.role ?? null
     return {
       session,
@@ -134,6 +181,7 @@ export default function AuthProvider({ children }) {
     }
   }, [
     session,
+    user,
     profile,
     loading,
     profileLoading,

@@ -1,7 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
 /**
- * DeluxFit's public Supabase project — anon key is shipped intentionally.
+ * DeluxFit's public Supabase project. The publishable key is shipped
+ * intentionally, and it is the `sb_publishable_` key rather than the legacy
+ * anon JWT: the two grant the same thing, and only one of them looks like a
+ * token to anything scanning the bundle.
  *
  * The member portal uses Supabase Auth, so the client persists sessions and
  * auto-refreshes tokens. Privileged writes (bookings, messages, progress,
@@ -15,8 +18,7 @@ import { createClient } from '@supabase/supabase-js'
 export const SUPABASE_URL =
   import.meta.env?.VITE_SUPABASE_URL || 'https://wmqwcnpiewfujmxaivvy.supabase.co'
 export const SUPABASE_ANON_KEY =
-  import.meta.env?.VITE_SUPABASE_ANON_KEY ||
-  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndtcXdjbnBpZXdmdWpteGFpdnZ5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MTM0MDYsImV4cCI6MjA5NzQ4OTQwNn0.ZDECuBgZPSTgetCNIx_rWeBaYL47SOmehbkwyH_vBgA'
+  import.meta.env?.VITE_SUPABASE_ANON_KEY || 'sb_publishable_tt--aNq041OKafRlo-5Pww_Ep-4oV-M'
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {

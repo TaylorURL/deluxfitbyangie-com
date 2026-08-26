@@ -1,11 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import {
-  Button,
-  Container,
-  Reveal,
-  SectionEyebrow,
-  SplitHeading,
-} from '@deluxfit/ds'
+import { Button, Container, Reveal, SectionEyebrow, SplitHeading } from '@deluxfit/ds'
 import { Link } from '@/router'
 import AnimatedBackdrop from '@/components/AnimatedBackdrop'
 import { ShinyText, BlurText } from '@/components/reactbits'
@@ -13,28 +7,21 @@ import { ShinyText, BlurText } from '@/components/reactbits'
 /**
  * @param {object} props
  * @param {string} props.eyebrow
- * @param {string} props.heading
+ * @param {string} props.heading - the page's h1; every route that renders this
+ *   takes its top-level subject from it, so there is exactly one per page
  * @param {string} [props.accent]
  * @param {string} [props.subhead]
  * @param {{ label: string, href: string }} [props.primary]
  * @param {{ label: string, href: string }} [props.secondary]
  * @param {React.ReactNode} [props.aside] - optional decoration to the right
  */
-export default function PageHero({
-  eyebrow,
-  heading,
-  accent,
-  subhead,
-  primary,
-  secondary,
-  aside,
-}) {
+export default function PageHero({ eyebrow, heading, accent, subhead, primary, secondary, aside }) {
   const hasAside = Boolean(aside)
   return (
     <section className="relative isolate overflow-hidden bg-df-bg pb-12 pt-24 sm:pb-16 sm:pt-40 lg:pt-48">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_85%_5%,rgba(225,29,42,0.16),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_85%_5%,var(--df-accent-wash-soft),transparent_60%)]"
       />
       <AnimatedBackdrop variant="aurora" opacity={0.4} />
       <Container size="xl">
@@ -48,11 +35,17 @@ export default function PageHero({
           <Reveal className="flex max-w-3xl flex-col items-start">
             {eyebrow && (
               <SectionEyebrow>
-                <ShinyText text={eyebrow} color="#c81a27" shineColor="#ff8b95" speed={4} />
+                <ShinyText
+                  text={eyebrow}
+                  color="var(--df-shine)"
+                  shineColor="var(--df-shine-highlight)"
+                  speed={4}
+                />
               </SectionEyebrow>
             )}
             {heading && (
               <SplitHeading
+                as="h1"
                 text={heading}
                 accent={accent}
                 className="mt-5 text-[clamp(2.25rem,9vw,5.5rem)] leading-[0.92] sm:mt-6"

@@ -1,4 +1,4 @@
-import { ArrowRight, Info } from 'lucide-react'
+import { ArrowRight, Info, Quote } from 'lucide-react'
 import {
   Button,
   Container,
@@ -13,7 +13,6 @@ import { useContent } from '@/i18n'
 import { Link } from '@/router'
 import PageHero from '@/components/PageHero'
 import PhotoBand from '@/components/PhotoBand'
-import PhotoPlaceholder from '@/components/PhotoPlaceholder'
 import AnimatedBackdrop from '@/components/AnimatedBackdrop'
 import { ShinyText, ScrollVelocity } from '@/components/reactbits'
 
@@ -30,18 +29,16 @@ export default function Testimonials() {
       />
 
       <PhotoBand
-        src="/brand/studio-red-mat-seated.jpg"
-        alt="Angie seated on a crimson studio mat — the DeluxFit aesthetic"
+        src="/brand/studio-red-mat-seated.webp"
+        alt="Angie seated on a crimson studio mat in the DeluxFit studio"
         objectPosition="object-[55%_35%]"
       />
 
       <Container size="lg">
         <Reveal>
-          <div className="flex items-start gap-3 rounded-df-md border border-df-border bg-df-surface-2/60 px-4 py-3.5">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-df-accent-bright" aria-hidden="true" />
-            <p className="text-xs leading-relaxed text-df-text-muted">
-              {testimonials.placeholderNote}
-            </p>
+          <div className="bg-df-surface-2/60 flex items-start gap-3 rounded-df-md border border-df-border px-4 py-4">
+            <Info className="mt-1 h-4 w-4 shrink-0 text-df-accent-bright" aria-hidden="true" />
+            <p className="text-xs leading-relaxed text-df-text-muted">{testimonials.storiesNote}</p>
           </div>
         </Reveal>
       </Container>
@@ -52,7 +49,7 @@ export default function Testimonials() {
         className="mt-12 overflow-hidden border-y border-df-border bg-df-bg-elevated py-6 sm:mt-16 sm:py-8"
       >
         <ScrollVelocity
-          texts={['Real results — Real grit — ', 'Discipline over excuses — ']}
+          texts={['Real results · Real grit · ', 'Discipline over excuses · ']}
           velocity={55}
           numCopies={5}
           className="text-df-surface-3"
@@ -62,61 +59,63 @@ export default function Testimonials() {
 
       <Section
         index="01"
-        eyebrow="Client stories"
-        heading="What clients will say."
-        accent="will say"
+        eyebrow={testimonials.storiesEyebrow}
+        heading={testimonials.storiesHeading}
+        accent={testimonials.storiesAccent}
       >
-        <div className="grid gap-4 sm:gap-5 lg:grid-cols-3">
-          {testimonials.items.map(({ metric, quote, name, result, rating }, index) => (
-            <Reveal key={`${name}-${index}`} delay={index * 0.06}>
-              <Testimonial
-                metric={metric}
-                quote={quote}
-                name={name}
-                result={result}
-                rating={rating}
-              />
-            </Reveal>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        index="02"
-        eyebrow={testimonials.galleryEyebrow}
-        heading={testimonials.galleryHeading}
-        accent={testimonials.galleryAccent}
-      >
-        <Reveal>
-          <p className="text-[11px] font-700 uppercase tracking-[0.22em] text-df-text-faint">
-            {testimonials.galleryNote}
-          </p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-            {testimonials.gallery.map(({ label, alt }, index) => (
-              <PhotoPlaceholder
-                key={`${label}-${index}`}
-                label={label}
-                alt={alt}
-                aspect="aspect-[4/3]"
-              />
+        {testimonials.items?.length ? (
+          <div className="grid gap-4 sm:gap-6 lg:grid-cols-3">
+            {testimonials.items.map(({ metric, quote, name, result, rating }, index) => (
+              <Reveal key={`${name}-${index}`} delay={index * 0.06}>
+                <Testimonial
+                  metric={metric}
+                  quote={quote}
+                  name={name}
+                  result={result}
+                  rating={rating}
+                />
+              </Reveal>
             ))}
           </div>
-        </Reveal>
+        ) : (
+          <Reveal>
+            <div className="bg-df-surface-2/60 flex flex-col items-start gap-4 rounded-df-lg border border-df-border-strong px-6 py-8 sm:px-8 sm:py-12">
+              <Quote className="h-6 w-6 text-df-accent-bright" aria-hidden="true" />
+              <h3 className="font-400 font-display text-2xl uppercase leading-tight sm:text-3xl">
+                {testimonials.storiesEmpty.heading}
+              </h3>
+              <p className="max-w-xl text-sm leading-relaxed text-df-text-muted sm:text-base">
+                {testimonials.storiesEmpty.body}
+              </p>
+              <Button asChild className="mt-2">
+                <Link href={testimonials.storiesEmpty.ctaHref}>
+                  {testimonials.storiesEmpty.ctaLabel}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </Reveal>
+        )}
       </Section>
 
       <section className="relative isolate overflow-hidden border-y border-df-border bg-df-bg-elevated py-16 sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,rgba(225,29,42,0.22),transparent_70%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,var(--df-accent-wash-strong),transparent_70%)]"
         />
         {/* React Bits Particles — a soft crimson field under the closing CTA. */}
         <AnimatedBackdrop variant="particles" opacity={0.45} />
         <Container size="lg">
           <Reveal className="flex flex-col items-start">
             <div className="flex items-center gap-3 sm:gap-4">
-              <SectionIndex>03</SectionIndex>
+              <SectionIndex>02</SectionIndex>
               <SectionEyebrow>
-                <ShinyText text={testimonials.hero.eyebrow} color="#c81a27" shineColor="#ff8b95" speed={4} />
+                <ShinyText
+                  text={testimonials.hero.eyebrow}
+                  color="var(--df-shine)"
+                  shineColor="var(--df-shine-highlight)"
+                  speed={4}
+                />
               </SectionEyebrow>
             </div>
             <SplitHeading
@@ -135,7 +134,9 @@ export default function Testimonials() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="secondary" className="w-full sm:w-auto">
-                <Link href={testimonials.cta.secondary.href}>{testimonials.cta.secondary.label}</Link>
+                <Link href={testimonials.cta.secondary.href}>
+                  {testimonials.cta.secondary.label}
+                </Link>
               </Button>
             </div>
           </Reveal>

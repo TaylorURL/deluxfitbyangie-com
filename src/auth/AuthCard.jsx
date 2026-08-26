@@ -2,14 +2,12 @@ import { Link } from '@/router'
 
 export default function AuthCard({ title, subtitle, children, footerLinks }) {
   return (
-    <div className="rounded-df-2xl border border-df-border bg-df-surface/85 p-8 shadow-df-xl backdrop-blur-xl sm:p-10">
-      <h1 className="font-display text-[clamp(2rem,6vw,2.75rem)] font-400 uppercase leading-[0.95] tracking-tight text-df-text">
+    <div className="bg-df-surface/85 rounded-df-2xl border border-df-border p-8 shadow-df-xl backdrop-blur-xl sm:p-10">
+      <h1 className="font-400 font-display text-[clamp(2rem,6vw,2.75rem)] uppercase leading-[0.95] tracking-tight text-df-text">
         {title}
         <span className="text-df-accent">.</span>
       </h1>
-      {subtitle && (
-        <p className="mt-3 text-sm leading-relaxed text-df-text-muted">{subtitle}</p>
-      )}
+      {subtitle && <p className="mt-3 text-sm leading-relaxed text-df-text-muted">{subtitle}</p>}
 
       <div className="mt-7">{children}</div>
 

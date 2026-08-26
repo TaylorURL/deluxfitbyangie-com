@@ -9,7 +9,7 @@ export const SectionEyebrow = forwardRef(function SectionEyebrow(
     <span
       ref={ref}
       className={cn(
-        'inline-flex items-center gap-2.5 text-xs font-700 uppercase tracking-[0.22em] text-df-accent-bright',
+        'inline-flex items-center gap-3 text-xs font-700 uppercase tracking-[0.22em] text-df-accent-bright',
         className
       )}
       {...props}

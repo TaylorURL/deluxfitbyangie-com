@@ -1,5 +1,10 @@
 import { useReducedMotion } from 'framer-motion'
+import { hexToUnitRgb, useTokenColors } from '@deluxfit/ds'
 import { Aurora, Particles, Threads } from '@/components/reactbits'
+
+const AURORA_TOKENS = ['--df-aurora-deep', '--df-aurora-mid', '--df-aurora-black']
+const PARTICLE_TOKENS = ['--df-accent-bright', '--df-accent', '--df-text']
+const THREAD_TOKENS = ['--df-accent-deep']
 
 /**
  * @param {object} props
@@ -9,6 +14,10 @@ import { Aurora, Particles, Threads } from '@/components/reactbits'
  */
 export default function AnimatedBackdrop({ variant = 'aurora', className = '', opacity = 0.6 }) {
   const prefersReducedMotion = useReducedMotion()
+  const auroraStops = useTokenColors(AURORA_TOKENS)
+  const particleColors = useTokenColors(PARTICLE_TOKENS)
+  const [threadColor] = useTokenColors(THREAD_TOKENS)
+
   if (prefersReducedMotion) return null
 
   return (
@@ -17,12 +26,12 @@ export default function AnimatedBackdrop({ variant = 'aurora', className = '', o
       className={`pointer-events-none absolute inset-0 -z-10 overflow-hidden ${className}`}
       style={{ opacity }}
     >
-      {variant === 'aurora' && (
-        <Aurora colorStops={['#4a0910', '#a81420', '#0d0204']} amplitude={0.55} blend={0.32} speed={0.55} />
+      {variant === 'aurora' && auroraStops.length > 0 && (
+        <Aurora colorStops={auroraStops} amplitude={0.55} blend={0.32} speed={0.55} />
       )}
-      {variant === 'particles' && (
+      {variant === 'particles' && particleColors.length > 0 && (
         <Particles
-          particleColors={['#fb3645', '#e11d2a', '#f5f3f2']}
+          particleColors={particleColors}
           particleCount={170}
           particleSpread={12}
           speed={0.06}
@@ -32,8 +41,8 @@ export default function AnimatedBackdrop({ variant = 'aurora', className = '', o
           disableRotation={false}
         />
       )}
-      {variant === 'threads' && (
-        <Threads color={[0.74, 0.11, 0.16]} amplitude={1.1} distance={0.35} />
+      {variant === 'threads' && threadColor && (
+        <Threads color={hexToUnitRgb(threadColor)} amplitude={1.1} distance={0.35} />
       )}
     </div>
   )

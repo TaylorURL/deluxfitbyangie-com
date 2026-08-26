@@ -20,7 +20,7 @@ export const Testimonial = forwardRef(function Testimonial(
     <Card ref={ref} variant="elevated" className={cn('flex h-full flex-col', className)} {...props}>
       {(metric || result) && (
         <div className="flex items-baseline justify-between gap-4 border-b border-df-border pb-5">
-          <span className="font-display text-[clamp(2.25rem,5vw,3.25rem)] font-400 leading-[0.85] tracking-tight text-df-accent-bright">
+          <span className="font-400 font-display text-[clamp(2.25rem,5vw,3.25rem)] leading-[0.85] tracking-tight text-df-accent-bright">
             {metric ?? result}
           </span>
           <div className="flex gap-1" aria-label={`${rating} out of 5 stars`}>
@@ -46,11 +46,15 @@ export const Testimonial = forwardRef(function Testimonial(
         {avatar ? (
           <img
             src={avatar}
-            alt={name}
+            alt={`${name}, DeluxFit client`}
+            width="44"
+            height="44"
+            loading="lazy"
+            decoding="async"
             className="h-11 w-11 rounded-df-full object-cover ring-2 ring-df-border-strong"
           />
         ) : (
-          <span className="flex h-11 w-11 items-center justify-center rounded-df-full bg-df-accent-soft font-display text-lg font-400 text-df-accent-bright">
+          <span className="font-400 flex h-11 w-11 items-center justify-center rounded-df-full bg-df-accent-soft font-display text-lg text-df-accent-bright">
             {name?.charAt(0) ?? '?'}
           </span>
         )}

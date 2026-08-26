@@ -113,7 +113,7 @@ export default function MessagesPanel({ messages, entitlements, reloadMessages }
               >
                 <div
                   className={cn(
-                    'max-w-[80%] rounded-df-lg px-4 py-2.5 text-sm leading-relaxed',
+                    'max-w-[80%] rounded-df-lg px-4 py-3 text-sm leading-relaxed',
                     fromClient
                       ? 'bg-df-accent text-df-on-accent'
                       : 'border border-df-border bg-df-surface-2 text-df-text'
