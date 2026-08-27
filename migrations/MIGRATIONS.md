@@ -38,6 +38,24 @@ numbered and applied in order; **never edit an already-applied migration. Add a 
 | `0003_auth_roles.sql` | `profiles.role` column (`'staff' \| 'client'`, defaults to `'client'`), the `public.is_staff(uid)` helper, a `profiles_select_staff` policy so staff can read every profile, column-level UPDATE grants so users can change their own `full_name`/`email` but never their own `role`, and an updated `handle_new_user()` that honours an invited `role` claim (set server-side by the `invite-user` edge function). |
 | `0004_nutrition.sql` | `nutrition_plans` (per-client calorie/macro targets, meal-structure suggestions, resources, notes). RLS: select-own + select-staff; writes are service-role only (the `upsert-nutrition` function). |
 | `0005_coach_access.sql` | Coach (staff) read access + supporting columns: `*_select_staff` policies on `memberships`, `plans`, `progress_entries`, `bookings`, `conversations`, `messages`; `content_assignments` with a widened `content_items` SELECT; `content_items.media_path`; `progress_entries.measurements jsonb`; `messages.attachment_bucket`; and the private `progress-photos` + `library-media` buckets with per-user and staff RLS. |
+| `0006_slots_view_grants.sql` | Revokes `insert`, `update`, `delete`, `truncate`, `references` and `trigger` on `booking_slots_taken` from `anon` and `authenticated`, leaving `select`. |
+
+### `booking_slots_taken` is read-only to the browser
+
+The view is `security_invoker=off`, so it runs as its owner and a write through it
+reaches `bookings` without RLS in the way. It is also a plain projection of one
+table, which makes it auto-updatable: while `anon` held `insert`, `update` and
+`delete` on it, an unauthenticated caller could rewrite or drop every booking the
+view selects. `0006` takes those back, and the whole of it is:
+
+```sql
+revoke insert, update, delete, truncate, references, trigger
+    on public.booking_slots_taken from anon, authenticated;
+```
+
+Anything added to this view later inherits the same rule: the browser reads
+`slot_start` through it and writes nothing, because bookings are created by the
+`create-booking` function.
 
 ### Verification
 
