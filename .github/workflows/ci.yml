@@ -5,6 +5,10 @@ on:
     branches: [develop, main]
   push:
     branches: [develop, main]
+  # A run that GitHub never scheduled cannot be re-fired by any push, close or
+  # reopen, and a required context that never appears blocks a branch for good.
+  # This is the one lever that does not depend on an event being delivered.
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -25,7 +29,11 @@ jobs:
         shell: bash
         run: |
           git fetch --quiet origin "$GITHUB_BASE_REF"
-          base=$(git show "origin/$GITHUB_BASE_REF:package.json" 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).version||"")}catch{console.log("")}})')
+          # A base branch with no package.json yet is the first PR into a new
+          # repo, not a failure. git exits 128 there, and under pipefail that
+          # kills the step before the gate has said anything.
+          base_pkg=$(git show "origin/$GITHUB_BASE_REF:package.json" 2>/dev/null || true)
+          base=$(printf '%s' "$base_pkg" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{console.log(JSON.parse(s).version||"")}catch{console.log("")}})')
           head=$(node -e 'console.log(require("./package.json").version||"")')
           node -e '
             const [b, h] = process.argv.slice(1);
@@ -42,7 +50,10 @@ jobs:
             fi
           fi
           if [ -f README.md ]; then
-            badge=$(grep -o 'version-[0-9][0-9A-Za-z.+-]*-' README.md | head -1 | sed 's/^version-//; s/-$//' || true)
+            # shields.io writes a literal dash in the version as a double dash, so the
+          # badge spells 2026.35.27-1 as 2026.35.27--1. Undo that before comparing,
+          # or a hyphenated version reads as drift against the manifest stating it.
+          badge=$(grep -o 'version-[0-9][0-9A-Za-z.+-]*-' README.md | head -1 | sed 's/^version-//; s/-$//; s/--/-/g' || true)
             if [ -n "$badge" ] && [ "$badge" != "$head" ]; then
               echo "README version badge says $badge but package.json says $head; move the badge with the version (version-badge.py does it)."
               exit 1
