@@ -56,10 +56,11 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
-  // Vendored React Bits components (reactbits.dev) — third-party library source
-  // we own but do not hand-maintain. Exempt from HMR-only-component and from the
-  // no-unused-vars false positive on JSX-only `motion.*` usage (this project has
-  // no eslint-plugin-react, so `jsx-uses-vars` isn't available to mark it used).
+  // Vendored React Bits components (reactbits.dev): library source that lives
+  // in-tree rather than being hand-maintained here. Exempt from
+  // HMR-only-component, and from the no-unused-vars false positive on `motion.*`
+  // bindings used only in JSX — without eslint-plugin-react there is no
+  // `jsx-uses-vars` rule to mark those as used.
   {
     files: ['src/components/reactbits/**/*.{js,jsx}'],
     rules: {

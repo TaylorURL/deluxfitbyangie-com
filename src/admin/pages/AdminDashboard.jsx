@@ -54,8 +54,9 @@ export default function AdminDashboard() {
   const greetingName = profile?.full_name || user?.email || 'Coach'
   const { data, loading, error } = useAsyncData(loadMetrics, [], null)
 
-  // Computed in the body (not at module scope) to avoid a TDZ crash from the
-  // routes.js and AdminDashboard would import each other. Every route except the dashboard.
+  // routes.js imports this component and this component reads routes.js, so a
+  // module-scope read of ADMIN_ROUTES lands in the temporal dead zone. Reading
+  // it here happens after both modules have finished evaluating.
   const quickLinks = ADMIN_ROUTES.filter(route => route.path !== '/admin')
 
   return (

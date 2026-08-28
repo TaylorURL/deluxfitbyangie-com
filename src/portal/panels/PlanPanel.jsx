@@ -3,8 +3,9 @@ import { useContent } from '@/i18n'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 
 /**
- * Plans are gated behind active coaching; otherwise the empty/gated state
- * routes the client to apply.
+ * A client with no coaching entitlement has no plan to show and never will
+ * until they buy one, so the empty state points at the application rather than
+ * telling them to wait.
  */
 export default function PlanPanel({ plans, entitlements }) {
   const { portal } = useContent()

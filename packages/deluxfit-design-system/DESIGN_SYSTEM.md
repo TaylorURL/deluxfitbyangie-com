@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/React-19-2563eb?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-preset-2563eb?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind preset" />
-  <img src="https://img.shields.io/badge/Radix_UI-slot-2563eb?style=for-the-badge&logo=radixui&logoColor=white" alt="Radix UI" />
-  <img src="https://img.shields.io/badge/private-UNLICENSED-2563eb?style=for-the-badge" alt="Private / UNLICENSED" />
+  <img src="https://img.shields.io/badge/React-19-e11d2a?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-preset-e11d2a?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind preset" />
+  <img src="https://img.shields.io/badge/Radix_UI-slot-e11d2a?style=for-the-badge&logo=radixui&logoColor=white" alt="Radix UI" />
+  <img src="https://img.shields.io/badge/private-UNLICENSED-e11d2a?style=for-the-badge" alt="Private / UNLICENSED" />
 </p>
 
 <br />
@@ -34,8 +34,11 @@ import { Button, PricingCard, Section } from '@deluxfit/ds'
 
 Tokens are the single source of truth, exposed two ways:
 
-1. **CSS variables** under the `--df-*` namespace, defined in `src/styles/tokens.css` on the
-   `.df-root` wrapper.
+1. **CSS variables** under the `--df-*` namespace, defined in `src/styles/tokens.css`. The
+   scales that do not change with tone (radii, motion, elevation, header height, layering)
+   sit on `:root`; the colours are declared per tone, so a `data-theme` of `dark`, `light`
+   or `gray` on any element re-scopes every colour token below it. `.df-root` carries the
+   dark set and the base element styles.
 2. **A Tailwind preset** (`tailwind-preset.cjs`) that maps those vars onto `df-*` utilities
    plus a literal `red-*` / `brand-*` crimson scale. The app's `tailwind.config.js` extends
    this preset.
@@ -62,7 +65,8 @@ All components are `cva`-based, composable, accessible, and theme-bound.
 - **Badge**: eyebrow / status pill; `tone` × `variant` (`soft`/`solid`/`outline`).
 - **Card**: elevated charcoal surface; `variant`, `padded`, `interactive`.
 - **PricingCard**: tier name, price, period, feature list with check icons, a highlighted
-  "Most Popular" state (red glow + scale), and an anchor CTA that opens a Stripe link.
+  "Most Popular" state (red glow + scale), and an anchor CTA — an internal path stays in the
+  app, an absolute URL opens in a new tab with `rel="noopener noreferrer"`.
 - **Testimonial**: quote, star rating, avatar (monogram fallback), name, result.
 - **StatBlock**: oversized metric + label, optional accent color.
 - **Input / Textarea / Select + Field**: form controls with a labelled, a11y-wired wrapper.

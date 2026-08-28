@@ -1,5 +1,3 @@
-/* footer: ft1-mast-headed */
-
 import { Container } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
 import { Link } from '@/router'

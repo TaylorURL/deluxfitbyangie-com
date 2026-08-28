@@ -1,5 +1,3 @@
-/* nav: n1b-saas-three-section */
-
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Menu, X, UserCircle, ArrowUpRight, ShieldCheck } from 'lucide-react'
@@ -45,12 +43,10 @@ function useScrolled(threshold = 12) {
 const NAVBAR_TONES = new Set(['dark', 'light', 'gray'])
 
 /**
- * useNavbarTone — resolves the tone of whatever toned section currently sits
- * under the fixed navbar, by hit-testing every `[data-theme]` panel against a
- * probe line through the middle of the navbar's height band. Reuses the same
- * source of truth the page already declares (the alternating toned sections)
- * so we never re-detect colors from pixels. Re-runs on scroll,
- * resize, and route change.
+ * The tone of whatever toned section currently sits under the fixed bar, found
+ * by hit-testing every `[data-theme]` panel against a probe line through the
+ * middle of the bar. The panels already declare their tone, so the bar reads
+ * that declaration rather than sampling pixels it would then have to classify.
  */
 function useNavbarTone(defaultTone, pathname) {
   const [tone, setTone] = useState(defaultTone)
@@ -218,11 +214,6 @@ function PrimaryCta({ size = 'sm', block = false, onClick, href, label }) {
   )
 }
 
-/**
- * The mobile drawer + backdrop are rendered through a body-level portal so
- * they live outside the header's stacking context — keeping the nav reliably
- * tappable at any scroll position.
- */
 export default function Header() {
   const { brand, nav, header } = useContent()
   const { isStaff } = useAuth()
@@ -255,13 +246,12 @@ export default function Header() {
         data-navbar
         data-theme={navbarTone}
         className={cn(
-          // `transform-gpu` pins the header to its own compositor layer so the
-          // browser doesn't re-promote it mid-scroll (which can drop the first
-          // touch event on iOS Safari). We deliberately do NOT transition
-          // `backdrop-filter` — that transition can also drop touches on the
-          // 12px scroll-threshold crossover. `color` is in the transition list
-          // so descendant text smoothly fades between tones as the navbar's
-          // `data-theme` flips at section boundaries.
+          // `transform-gpu` pins the bar to its own compositor layer so the
+          // browser does not re-promote it mid-scroll, which drops the first
+          // touch on iOS Safari. `backdrop-filter` stays out of the transition
+          // list for the same reason: animating it drops touches as the bar
+          // crosses the scroll threshold. `color` is in the list so descendant
+          // text fades between tones as `data-theme` flips at a section edge.
           'fixed inset-x-0 top-0 z-sticky transform-gpu transition-[background-color,color,box-shadow] duration-200 ease-df-out',
           // The hairline is an inset shadow rather than a border: a border adds
           // its width to the bar, and the bar's height is a token every sticky
@@ -357,9 +347,9 @@ export default function Header() {
 }
 
 /**
- * MobileNavPortal — renders the slide-out drawer and its backdrop into a
- * body-level portal so they're free of the header's stacking context, which
- * is critical for touch responsiveness on mobile Safari at non-zero scroll.
+ * The drawer and its backdrop go into a body-level portal so they sit outside
+ * the header's stacking context. Inside it, mobile Safari stops delivering
+ * touches to them once the page has been scrolled.
  */
 function MobileNavPortal({
   open,

@@ -15,8 +15,8 @@ export default {
     },
     extend: {
       fontWeight: {
-        // Numeric aliases used throughout the DS components (Oswald exposes a
-        // continuous weight axis; these keep class names self-documenting).
+        // Weights are written numerically across the app (`font-700`), which
+        // Tailwind only accepts as a utility once the numbers are named here.
         500: '500',
         600: '600',
         700: '700',

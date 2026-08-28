@@ -18,8 +18,8 @@ import { ROUTE_PATHS } from './paths'
 
 /*
  * Each page is its own chunk. A visitor reading the membership page has no use
- * for the contact form's validation or the testimonials gallery, and shipping
- * all eight in one bundle makes the first page wait for the other seven.
+ * for the contact form's validation or the testimonials gallery, and one
+ * bundle holding them all makes the first page wait for every other one.
  */
 const COMPONENTS = {
   '/': lazy(() => import('../pages/Home')),

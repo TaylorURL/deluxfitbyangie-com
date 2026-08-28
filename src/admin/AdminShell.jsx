@@ -2,6 +2,7 @@ import { ArrowLeft, LogOut } from 'lucide-react'
 import { Container, cn } from '@deluxfit/ds'
 import { Link, useLocation } from '@/router'
 import { useAuth } from '@/auth/useAuth'
+import BrandLogo from '@/components/BrandLogo'
 import { ADMIN_ROUTES, matchAdminRoute } from './routes'
 
 export default function AdminShell() {

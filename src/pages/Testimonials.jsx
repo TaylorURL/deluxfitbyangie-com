@@ -43,7 +43,6 @@ export default function Testimonials() {
         </Reveal>
       </Container>
 
-      {/* React Bits ScrollVelocity — a ghosted brand mantra that reacts to scroll. */}
       <div
         data-theme="dark"
         className="mt-12 overflow-hidden border-y border-df-border bg-df-bg-elevated py-6 sm:mt-16 sm:py-8"
@@ -103,7 +102,6 @@ export default function Testimonials() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,var(--df-accent-wash-strong),transparent_70%)]"
         />
-        {/* React Bits Particles — a soft crimson field under the closing CTA. */}
         <AnimatedBackdrop variant="particles" opacity={0.45} />
         <Container size="lg">
           <Reveal className="flex flex-col items-start">

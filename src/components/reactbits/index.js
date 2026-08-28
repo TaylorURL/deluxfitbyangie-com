@@ -2,11 +2,11 @@
  * React Bits — vendored animated component library (reactbits.dev)
  *
  * React Bits ships shadcn-style: each component is pulled from the registry at
- * https://reactbits.dev/r/<Name>-JS-TW.json and lives in-tree as source we own,
- * rather than as an opaque npm dependency. These are the JS + Tailwind variants.
+ * https://reactbits.dev/r/<Name>-JS-TW.json and lands in-tree as source rather
+ * than as an opaque npm dependency. These are the JS + Tailwind variants.
  *
- * Because the source is ours, it diverges from upstream and has to be kept that
- * way on any re-pull: `motion/react` imports are rewritten to `framer-motion`
+ * The in-tree copies have diverged from upstream and have to be brought back to
+ * that state on any re-pull: `motion/react` imports are rewritten to `framer-motion`
  * (the same library, already a dependency — a second animation runtime buys
  * nothing), colour defaults resolve to `--df-*` tokens instead of the registry's
  * literals, and pointer physics run on motion values rather than React state.

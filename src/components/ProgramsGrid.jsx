@@ -45,10 +45,9 @@ const BADGE_LABEL = {
 }
 
 /**
- * PricingCardLink — wraps PricingCard so the CTA navigates with the SPA's
- * global anchor interception (internal paths) instead of opening a new tab.
- * The inclusion list comes from `includes` (membership/coaching/program) or
- * from `perfectFor` (single session).
+ * Feeds a service entry into PricingCard. The bullet list is `includes` on
+ * most services and `perfectFor` on the single session, which describes what
+ * the session suits rather than what it contains.
  */
 function PricingCardLink({ service, highlighted, className }) {
   return (

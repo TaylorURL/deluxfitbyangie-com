@@ -15,9 +15,9 @@ import {
 } from '../components/AdminPrimitives'
 
 /**
- * Every invite goes through the
- * `invite-user` edge function, which validates that the caller's profile has
- * role='staff' before sending the Supabase Auth invite email.
+ * Every invite goes through the `invite-user` edge function, which checks that
+ * the caller's profile carries role='staff' before sending the invite email.
+ * Nothing here decides who may invite; the function does.
  */
 export default function AdminStaff() {
   const [values, setValues] = useState({ email: '', fullName: '', role: 'client' })
