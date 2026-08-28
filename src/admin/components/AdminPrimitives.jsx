@@ -1,9 +1,9 @@
 /* eslint-disable react-refresh/only-export-components --
- * This is the admin primitives module: it intentionally co-locates a few tiny
- * formatters (fmtDate/fmtDateTime/clientLabel) and the useAsyncData hook with
- * the primitive components that use them. The react-refresh rule only affects
- * HMR ergonomics in dev, not correctness, and splitting four one-liners into a
- * separate module would hurt cohesion for no real benefit. */
+ * This module co-locates the admin formatters (clientLabel, fmtDate,
+ * fmtDateTime, mapById) and the useAsyncData hook with the primitive
+ * components that use them. The react-refresh rule only affects HMR
+ * ergonomics in dev, not correctness, and splitting the helpers into a
+ * separate module would trade cohesion for nothing. */
 import { useCallback, useEffect, useState } from 'react'
 import { Inbox, Loader2 } from 'lucide-react'
 import { Badge, Card, Select, cn } from '@deluxfit/ds'
@@ -140,10 +140,14 @@ export const fmtDateTime = formatDateTime
 export const mapById = items => new Map((items ?? []).map(item => [item.id, item]))
 
 /**
+ * Run `loader` on mount and whenever `deps` change, exposing the result
+ * alongside the loading and error state the admin pages render from.
+ *
  * @template T
  * @param {() => Promise<T>} loader
  * @param {unknown[]} deps
- * @param {T} initial
+ * @param {T} initial - the data value held while loading and after a failure
+ * @returns {{ data: T, loading: boolean, error: string|null, reload: () => Promise<void> }}
  */
 export function useAsyncData(loader, deps, initial = null) {
   const [state, setState] = useState({ data: initial, loading: true, error: null })

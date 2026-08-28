@@ -82,8 +82,8 @@
     scroll-behavior: smooth;
     /* `overflow-x: clip` contains horizontal overflow without establishing a
        new scroll container on `html`. `hidden` here breaks `position: fixed`
-       touch handling on iOS Safari once the page is scrolled, which is what
-       prevented the mobile nav from being tappable at non-zero scroll. */
+       touch handling on iOS Safari once the page is scrolled, which leaves the
+       mobile nav untappable at any non-zero scroll position. */
     overflow-x: clip;
     /* Offset anchor jumps so the sticky header never covers section tops. */
     scroll-padding-top: var(--df-header-height);

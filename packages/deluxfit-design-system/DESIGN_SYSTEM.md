@@ -63,7 +63,8 @@ All components are `cva`-based, composable, accessible, and theme-bound.
 - **Button**: `variant`: `primary` (solid red) · `secondary` (outline surface) · `outline` ·
   `ghost`; `size`: `sm` · `md` · `lg`; `block`; `asChild` for anchors.
 - **Badge**: eyebrow / status pill; `tone` × `variant` (`soft`/`solid`/`outline`).
-- **Card**: elevated charcoal surface; `variant`, `padded`, `interactive`.
+- **Card**: panel surface; `variant`: `surface` (default) · `elevated` (charcoal + shadow) ·
+  `glass` (blurred translucent); `padded`; `interactive` for a lift and glow on hover.
 - **PricingCard**: tier name, price, period, feature list with check icons, a highlighted
   "Most Popular" state (red glow + scale), and an anchor CTA — an internal path stays in the
   app, an absolute URL opens in a new tab with `rel="noopener noreferrer"`.
@@ -91,7 +92,7 @@ sequencing.
 
 | Entry | Purpose |
 | :---- | :------ |
-| `@deluxfit/ds` | Components, layout, `cn()`, and the token stylesheet side-effect |
+| `@deluxfit/ds` | Components, layout, `cn()`, the token readers (`useTokenColors`, `hexToUnitRgb`), and the token stylesheet side-effect |
 | `@deluxfit/ds/styles/tokens.css` | Raw `--df-*` token stylesheet |
 | `@deluxfit/ds/tailwind-preset` | Tailwind preset mapping tokens onto `df-*` utilities |
 

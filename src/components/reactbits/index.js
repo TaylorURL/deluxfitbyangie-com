@@ -5,12 +5,12 @@
  * https://reactbits.dev/r/<Name>-JS-TW.json and lands in-tree as source rather
  * than as an opaque npm dependency. These are the JS + Tailwind variants.
  *
- * The in-tree copies have diverged from upstream and have to be brought back to
- * that state on any re-pull: `motion/react` imports are rewritten to `framer-motion`
- * (the same library, already a dependency — a second animation runtime buys
- * nothing), colour defaults resolve to `--df-*` tokens instead of the registry's
- * literals, and pointer physics run on motion values rather than React state.
- * The WebGL backdrops (Aurora / Particles / Threads) additionally pull in `ogl`.
+ * The in-tree copies carry local modifications that a re-pull has to re-apply:
+ * `motion/react` imports become `framer-motion` (the same library, already a
+ * dependency — a second animation runtime buys nothing), colour defaults
+ * resolve to `--df-*` tokens instead of the registry's literals, and pointer
+ * physics run on motion values rather than React state. The WebGL backdrops
+ * (Aurora / Particles / Threads) additionally pull in `ogl`.
  *
  * Only what a page renders is kept. A registry component nothing imports is a
  * component nobody is holding to the rest of the system.

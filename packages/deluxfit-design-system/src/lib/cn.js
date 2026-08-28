@@ -4,10 +4,9 @@ import { extendTailwindMerge } from 'tailwind-merge'
 /*
  * The preset exposes weights as numeric aliases (`font-400` … `font-700`), and
  * tailwind-merge has no way to know that: `font-<anything>` that is not one of
- * its built-in weight words is read as a font-family, so `font-400` was
- * cancelling `font-display` and every heading composed through `cn` fell back
- * to the body face. Naming the aliases puts them in the weight group, where
- * they belong, and the two stop fighting.
+ * its built-in weight words is read as a font-family, so `font-400` cancels
+ * `font-display` and drops every heading composed through `cn` to the body
+ * face. Naming the aliases puts them in the weight group, where they belong.
  */
 const twMerge = extendTailwindMerge({
   extend: {

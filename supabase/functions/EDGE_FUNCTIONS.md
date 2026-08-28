@@ -30,9 +30,9 @@ standard `Deno.serve` handler that:
    `supabase.auth.getUser(jwt)` when auth is needed.
 
 Shared CORS headers and the `json()` response helper live in `_shared/cors.ts`. Shared auth
-helpers (`serviceClient`, `requireUser`, `requireStaff`) live in `_shared/auth.ts`; the
-coach/admin functions use `requireStaff` to enforce `profiles.role = 'staff'` server-side
-before any write.
+helpers (`serviceClient`, `requireUser`, `requireStaff`) live in `_shared/auth.ts`. Every
+coach/admin function enforces `profiles.role = 'staff'` server-side before any write: through
+`requireStaff`, or, in `invite-user`, through the same check written out in the handler.
 
 ## Functions
 
@@ -47,7 +47,7 @@ before any write.
 | `create-checkout` | optional | Create a Stripe Checkout Session (subscription for membership/coaching, payment for sessions). Returns `{ configured:false }` if Stripe env is unset, rather than faking a charge. |
 | `stripe-webhook` | Stripe sig | Verifies `Stripe-Signature` (Web Crypto HMAC-SHA256) and upserts `memberships` on `checkout.session.completed` / `customer.subscription.updated\|deleted`. Returns `{ configured:false }` if `STRIPE_WEBHOOK_SECRET` is unset. |
 
-### Coach / admin (all `requireStaff`)
+### Coach / admin (staff only)
 
 | Function | Purpose |
 | :------- | :------ |

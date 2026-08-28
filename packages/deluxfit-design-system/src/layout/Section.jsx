@@ -25,8 +25,9 @@ const TONE_THEME = { dark: 'dark', light: 'light', gray: 'gray' }
  * scoping the `--df-*` tokens to this element via `data-theme`. All children
  * resolve from semantic tokens, so the brand red, text, borders, and shadows
  * flip together with no per-section hardcoding, which is what lets a page
- * alternate tones panel by panel. When `tone` is set, the section also paints its `bg-df-bg` so the
- * panel is fully self-contained and hard-cuts cleanly against the neighbors.
+ * alternate tones panel by panel. A toned section also paints its own
+ * `bg-df-bg`, so the panel is self-contained and hard-cuts cleanly against its
+ * neighbours.
  *
  * @param {object} props
  * @param {'sm'|'md'|'lg'|'xl'} [props.space='lg']
@@ -36,6 +37,7 @@ const TONE_THEME = { dark: 'dark', light: 'light', gray: 'gray' }
  * @param {string} [props.accent] - phrase within `heading` to set in italic serif
  * @param {React.ReactNode} [props.subhead]
  * @param {'left'|'center'} [props.align='left']
+ * @param {'sm'|'md'|'lg'|'xl'|'full'} [props.containerSize='lg'] - inner Container width
  * @param {boolean} [props.bare] - skip the inner Container/header entirely
  * @param {'dark'|'light'|'gray'} [props.tone] - section surface context
  */
