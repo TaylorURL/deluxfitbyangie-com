@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Supabase-2563eb?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-  <img src="https://img.shields.io/badge/PostgreSQL-RLS-2563eb?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL RLS" />
-  <img src="https://img.shields.io/badge/project-wmqwcnpiewfujmxaivvy-2563eb?style=for-the-badge" alt="Project ref" />
+  <img src="https://img.shields.io/badge/Supabase-e11d2a?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/PostgreSQL-RLS-e11d2a?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL RLS" />
+  <img src="https://img.shields.io/badge/project-wmqwcnpiewfujmxaivvy-e11d2a?style=for-the-badge" alt="Project ref" />
 </p>
 
 <br />
@@ -24,8 +24,8 @@ reading another's rows. These files are the append-only record of that perimeter
 numbered and applied in order; **never edit an already-applied migration. Add a new
 `NNNN_*.sql` file instead.**
 
-> **Note**: the `.sql` files are gitignored (`*.sql` in the repo's `.gitignore`), so this
-> document is the version-controlled record of the migration set. The SQL itself lives beside
+> **Note**: the `.sql` files are gitignored (`migrations/*.sql` in the repo's `.gitignore`), so
+> this document is the version-controlled record of the migration set. The SQL itself lives in
 > this folder locally and is applied straight to Supabase (CLI, `psql`, or the dashboard SQL
 > editor); a fresh clone contains this document, not the files it describes.
 

@@ -95,7 +95,6 @@ export default function Home() {
 
   return (
     <>
-      {/* HERO — strongest brand moment, kept on the dark panel */}
       <section
         id="top"
         data-theme="dark"
@@ -105,7 +104,6 @@ export default function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_80%_5%,var(--df-accent-wash-soft),transparent_60%)]"
         />
-        {/* React Bits Aurora — a live crimson aurora drifts behind the wordmark. */}
         <AnimatedBackdrop variant="aurora" opacity={0.45} />
 
         <Container size="xl" className="pb-12 pt-20 sm:pb-16 sm:pt-28 lg:pb-20 lg:pt-32">
@@ -180,7 +178,6 @@ export default function Home() {
                 priority
               />
               <div className="absolute -bottom-4 left-2 rounded-df-md border border-df-glass-border bg-df-glass-fill px-4 py-3 backdrop-blur-xl sm:-bottom-5 sm:-left-5 sm:px-5 sm:py-3">
-                {/* React Bits GradientText — the headline stat glows in animated crimson. */}
                 <GradientText
                   colors={[
                     'var(--df-accent-bright)',
@@ -206,7 +203,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Light panel, hard-cut against the hero rather than blended into it */}
       <section data-theme="light" className="overflow-hidden bg-df-bg py-16 text-df-text sm:py-28">
         <Container size="lg">
           <div className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -250,10 +246,8 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* PROGRAMS — three services + coming-soon teaser */}
       <ProgramsGrid id="programs" highlightServiceId="coaching" />
 
-      {/* WHAT IT LOOKS LIKE — light value panel between dark programs + dark gallery */}
       <section
         data-theme="light"
         className="overflow-hidden border-t border-df-border bg-df-bg-elevated py-16 text-df-text sm:py-28"
@@ -312,12 +306,10 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* SHOOT GALLERY — dark panel so the photography reads cinematic */}
       <section
         data-theme="dark"
         className="relative isolate overflow-hidden bg-df-bg py-16 text-df-text sm:py-28"
       >
-        {/* React Bits Particles — a slow crimson particle field behind the shoot. */}
         <AnimatedBackdrop variant="particles" opacity={0.5} />
         <Container size="xl">
           <Reveal className="flex flex-col items-start">
@@ -349,7 +341,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* CLOSING CTA — light finale, then footer (dark) provides the brand bookend */}
       <section
         data-theme="light"
         className="relative isolate overflow-hidden border-y border-df-border bg-df-bg py-20 text-df-text sm:py-36"

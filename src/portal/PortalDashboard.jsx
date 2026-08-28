@@ -22,8 +22,8 @@ import MessagesPanel from './panels/MessagesPanel'
 import LibraryPanel from './panels/LibraryPanel'
 import NutritionPanel from './panels/NutritionPanel'
 
-/** The seven dashboard regions, in scroll order. Each maps a nav chip to an
- * anchored <section> rendered below — the panels keep their own data + actions. */
+/** The dashboard regions in scroll order. Each one becomes both a nav chip and
+ *  the anchored section it scrolls to. */
 const SECTIONS = [
   { id: 'overview', icon: LayoutDashboard, Panel: OverviewPanel },
   { id: 'plan', icon: ClipboardList, Panel: PlanPanel },
@@ -34,8 +34,8 @@ const SECTIONS = [
   { id: 'library', icon: LibraryIcon, Panel: LibraryPanel },
 ]
 
-/** PortalLoadingSkeleton — a considered loading state that mirrors the dashboard
- * silhouette (identity bar, hero bento, first region) instead of a bare spinner. */
+/** Blocks laid out where the identity bar, the hero grid and the first region
+ *  land, so what arrives replaces the placeholder rather than displacing it. */
 function PortalLoadingSkeleton({ label }) {
   return (
     <div role="status" aria-live="polite" className="animate-df-fade-up">
@@ -58,9 +58,6 @@ function PortalLoadingSkeleton({ label }) {
   )
 }
 
-/**
- * Each panel still owns its own data loading + mutations via the shared hook.
- */
 export default function PortalDashboard() {
   const { portal } = useContent()
   const { user } = useAuth()
@@ -68,7 +65,9 @@ export default function PortalDashboard() {
   const [activeId, setActiveId] = useState(SECTIONS[0].id)
   const sectionRefs = useRef({})
 
-  // Scrollspy — reflect the region nearest the top of the viewport in the nav.
+  // The nav chip follows the region the reader is actually looking at. The
+  // margins bias the observer to a band near the top of the viewport, so a tall
+  // region does not stay selected once the next one has come into view.
   useEffect(() => {
     if (data.loading) return undefined
     const observer = new IntersectionObserver(

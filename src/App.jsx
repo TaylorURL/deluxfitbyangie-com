@@ -42,7 +42,7 @@ function matchStandalone(pathname) {
  * `index.html` served for every path. Everything a crawler or a share service
  * reads about a route — its title, its description, the URL it considers
  * canonical, and the card it renders — has to be rewritten as the router moves,
- * or all eight routes present themselves as the same page.
+ * or every route presents itself as the same page.
  */
 function upsertMeta(attribute, name, content) {
   const head = document.head
@@ -138,9 +138,8 @@ function useDocumentMeta(content, pathname, locale) {
 }
 
 /**
- * useScrollToTopOnNavigate — when the SPA router lands on a new pathname (no
- * hash), reset scroll to the top so each page reads from its hero. Anchors
- * within a page handle their own scrolling via the Link component.
+ * Landing on a new pathname starts the page at its hero. A hash is left alone:
+ * the Link component scrolls to the anchor itself.
  */
 function useScrollToTopOnNavigate(pathname, hash) {
   useEffect(() => {
@@ -154,10 +153,9 @@ function useScrollToTopOnNavigate(pathname, hash) {
 }
 
 /**
- * useGlobalLinkInterception — Catches clicks on plain anchors with internal
- * paths (e.g. those rendered by the design-system PricingCard / CTAs that
- * don't go through the SPA <Link>) and routes them through the SPA history
- * API so the page transitions client-side instead of doing a full reload.
+ * Not every internal link goes through the SPA <Link> — the design system's
+ * PricingCard and CTAs render plain anchors. Catching the click at the document
+ * routes those through history instead of letting the browser reload the app.
  */
 function useGlobalLinkInterception(navigate) {
   useEffect(() => {

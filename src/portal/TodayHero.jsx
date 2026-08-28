@@ -19,8 +19,6 @@ const formatSlot = iso =>
     minute: '2-digit',
   })
 
-/** TileLabel — the small crimson-marked caption that opens every hero tile,
- * echoing the marketing eyebrow motif at panel scale. */
 function TileLabel({ icon: Icon, children }) {
   return (
     <p className="inline-flex items-center gap-2 text-[11px] font-700 uppercase tracking-[0.18em] text-df-text-muted">
@@ -30,7 +28,6 @@ function TileLabel({ icon: Icon, children }) {
   )
 }
 
-/** JumpLink — an in-page anchor to the matching deep section below the hero. */
 function JumpLink({ href, children }) {
   return (
     <a
@@ -43,8 +40,8 @@ function JumpLink({ href, children }) {
   )
 }
 
-/** Tile — shared hero cell shell so spacing/border rhythm stays consistent and
- * the dominant cell can opt into a heavier treatment. */
+/** One cell of the hero grid. `dominant` gives the cell a heavier surface and
+ *  border, which is how the grid names its primary action. */
 function Tile({ className, dominant = false, children }) {
   return (
     <div
@@ -96,7 +93,6 @@ export default function TodayHero({ bookings, plans, nutrition, progress, entitl
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
-        {/* Next session — the dominant cell; booking is the primary action. */}
         <Tile dominant className="sm:col-span-2 lg:col-span-2 lg:row-span-2">
           <div className="flex items-center justify-between gap-3">
             <TileLabel icon={Calendar}>{copy.nextSession}</TileLabel>
@@ -138,7 +134,6 @@ export default function TodayHero({ bookings, plans, nutrition, progress, entitl
           </div>
         </Tile>
 
-        {/* Current plan */}
         <Tile className="sm:col-span-2">
           <div className="flex items-center justify-between gap-3">
             <TileLabel icon={ClipboardList}>{copy.currentPlan}</TileLabel>
@@ -167,7 +162,6 @@ export default function TodayHero({ bookings, plans, nutrition, progress, entitl
           )}
         </Tile>
 
-        {/* Today's fuel — nutrition target */}
         <Tile>
           <TileLabel icon={Flame}>{copy.todaysFuel}</TileLabel>
           {nutrition ? (
@@ -206,7 +200,6 @@ export default function TodayHero({ bookings, plans, nutrition, progress, entitl
           )}
         </Tile>
 
-        {/* Latest progress */}
         <Tile>
           <TileLabel icon={LineChart}>{copy.latestWeight}</TileLabel>
           {latestWeight != null ? (

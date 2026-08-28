@@ -3,10 +3,6 @@ import { ChevronDown } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 import { cn } from '../lib/cn'
 
-/**
- * Children are the option list (use <option> nodes); pass a `placeholder`
- * to render a disabled-selected first option.
- */
 const selectVariants = cva(
   [
     'w-full appearance-none rounded-df-sm border bg-df-surface-2 pl-4 pr-10 text-df-text placeholder:text-df-text-faint',
@@ -26,6 +22,11 @@ const selectVariants = cva(
   }
 )
 
+/**
+ * Options come either from the `options` array or from `<option>` children.
+ * A `placeholder` adds a disabled first option and selects it, which is the
+ * only way a native select can show prompt text.
+ */
 export const Select = forwardRef(function Select(
   { className, size, invalid, placeholder, options, value, defaultValue, children, ...props },
   ref

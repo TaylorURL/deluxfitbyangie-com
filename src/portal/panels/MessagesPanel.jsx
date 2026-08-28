@@ -10,8 +10,8 @@ import { EmptyState, PanelHeading } from './PanelPrimitives'
 
 const isVideo = path => /\.(mp4|webm|mov)$/i.test(path || '')
 
-/** Attachment — resolves a message attachment's signed URL lazily. Coach video
- * feedback renders inline; everything else is a "View attachment" link. */
+/** Attachments live in a private bucket, so each one is signed when its
+ *  message renders. Video plays in place; anything else gets a link. */
 function Attachment({ message, label }) {
   const [url, setUrl] = useState(null)
   const path = message.attachment_path

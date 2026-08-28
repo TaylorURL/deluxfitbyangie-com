@@ -1,13 +1,6 @@
 import { Badge, Button } from '@deluxfit/ds'
 import { Link } from '@/router'
 
-/**
- * PanelHeading — the editorial title block shared by every dashboard panel.
- * Carries the brand's red-rule eyebrow (echoing the marketing SectionEyebrow),
- * the condensed display title with its signature crimson period, an optional
- * intro, and an optional `actions` slot for a panel-level control (kept inline
- * with the heading so each panel opens with one composed unit).
- */
 export function PanelHeading({ eyebrow, title, intro, actions }) {
   return (
     <header className="mb-8 border-b border-df-border pb-6">
@@ -33,7 +26,6 @@ export function PanelHeading({ eyebrow, title, intro, actions }) {
   )
 }
 
-/** EmptyState — a bordered placeholder with a crimson rule mark and optional CTA. */
 export function EmptyState({ title, body, ctaLabel, ctaHref }) {
   return (
     <div className="bg-df-surface/60 rounded-df-xl border border-dashed border-df-border-strong px-6 py-14 text-center sm:py-16">
@@ -55,7 +47,6 @@ export function EmptyState({ title, body, ctaLabel, ctaHref }) {
   )
 }
 
-/** StatusPill — active/inactive entitlement chip. */
 export function StatusPill({ active, activeLabel, inactiveLabel }) {
   return (
     <Badge tone={active ? 'positive' : 'neutral'} variant={active ? 'soft' : 'outline'} size="md">

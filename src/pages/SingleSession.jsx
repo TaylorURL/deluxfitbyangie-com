@@ -18,9 +18,6 @@ import BookingCalendar from '@/components/BookingCalendar'
 import AnimatedPrice from '@/components/AnimatedPrice'
 import { SpotlightCard } from '@/components/reactbits'
 
-/**
- * Hero + "perfect for" grid + session details + the live booking calendar.
- */
 export default function SingleSession() {
   const { session, services } = useContent()
   const service = services.singleSession

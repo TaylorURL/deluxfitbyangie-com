@@ -118,7 +118,8 @@ export default function AdminContent() {
     setSuccess(null)
 
     try {
-      // 1. Upload the chosen file first (if any) so we can persist its path.
+      // 1. The upload comes first: the item row stores the storage path, which
+      //    does not exist until the file has landed.
       let mediaPath
       if (pickedFile) {
         setStatus('uploading')

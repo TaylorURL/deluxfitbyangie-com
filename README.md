@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2026.35.1-e11d2a?style=for-the-badge" alt="Version 2026.35.1" />
+  <img src="https://img.shields.io/badge/version-2026.35.2-e11d2a?style=for-the-badge" alt="Version 2026.35.2" />
   <img src="https://img.shields.io/badge/React-19-e11d2a?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/Vite-7-e11d2a?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 7" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-3-e11d2a?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3" />
@@ -57,7 +57,7 @@ Most trainer sites sell a service and then hand the client off to a spreadsheet 
 | Backend | Supabase: Auth, Postgres + RLS, 14 Deno edge functions |
 | Payments | Stripe Checkout, driven entirely from the edge functions |
 | i18n | Custom English / Spanish content trees |
-| Analytics | First-party, cookieless Sunday Analyzer beacon |
+| Analytics | First-party and cookieless, from a shared tracker script |
 | Hosting | Vercel (SPA rewrites + security headers) |
 
 ## Getting started
@@ -115,6 +115,7 @@ flowchart TD
 - **The dashboard is the same data from the coach's side.** Staff author plans, nutrition, and library content, review progress, and manage bookings, memberships, and invites; every admin function re-checks staff status server-side.
 - **The design system is consumed from source.** `packages/deluxfit-design-system` is aliased as `@deluxfit/ds` with no build step; `--df-*` CSS variables are mirrored into Tailwind by `tailwind-preset.cjs`, and `data-theme` re-scopes them on any subtree.
 - **Migrations are append-only.** The schema, RLS policies, and storage buckets are numbered SQL files applied in order, plus a transaction-wrapped `verify_rls_isolation.sql` self-test. The `.sql` files themselves are gitignored, so a fresh clone carries [`migrations/MIGRATIONS.md`](migrations/MIGRATIONS.md), the version-controlled record of what each migration does, rather than the SQL.
+- **Nothing breaks quietly in a browser.** A small inline script in `index.html` catches uncaught errors, rejected promises, failed resource loads, and 5xx responses, and beacons them to the reporting collector. It caps itself at ten reports per page so a loop cannot flood the queue.
 
 ## Deeper docs
 

@@ -9,17 +9,6 @@ import { Button } from './Button'
  * internal path (starts with `/` or `#`) the link stays in the SPA and
  * navigates via the host's anchor handling. External URLs (Stripe Payment
  * Links, scheduling tools, etc.) open in a new tab with safe rel attributes.
- *
- * @param {object} props
- * @param {string} props.name
- * @param {string} props.price
- * @param {string} [props.period]
- * @param {string} [props.description]
- * @param {string[]} props.includes
- * @param {string} props.ctaLabel
- * @param {string} props.ctaHref
- * @param {boolean} [props.highlighted]
- * @param {string} [props.badgeLabel]
  */
 export const PricingCard = forwardRef(function PricingCard(
   {

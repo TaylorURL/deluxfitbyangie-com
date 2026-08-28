@@ -53,7 +53,6 @@ export default function About() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_85%_5%,var(--df-accent-wash-soft),transparent_60%)]"
         />
-        {/* React Bits Aurora — ambient crimson drift behind Angie's story. */}
         <AnimatedBackdrop variant="aurora" opacity={0.4} />
         <Container size="xl">
           <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
@@ -219,7 +218,6 @@ export default function About() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_50%_120%,var(--df-accent-wash-strong),transparent_70%)]"
         />
-        {/* React Bits Particles — a quiet crimson field under the closing CTA. */}
         <AnimatedBackdrop variant="particles" opacity={0.45} />
         <Container size="lg">
           <Reveal className="flex flex-col items-start">

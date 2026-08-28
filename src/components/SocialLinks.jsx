@@ -1,8 +1,8 @@
 import { useContent } from '@/i18n'
 
 /**
- * TikTokGlyph — lucide ships no TikTok icon, so this inline SVG stands in
- * with the same sizing/stroke contract as the surrounding social icons.
+ * lucide ships no TikTok icon, so this inline SVG stands in and takes the same
+ * sizing contract as the icons beside it.
  */
 function TikTokGlyph({ className }) {
   return (

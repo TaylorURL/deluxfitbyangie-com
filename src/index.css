@@ -127,8 +127,8 @@
     text-wrap: pretty;
   }
 
-  /* Eliminate the 300ms tap delay and let every interactive control respond
-     instantly on touch, including the mobile nav at any scroll position. */
+  /* Drop the 300ms double-tap-to-zoom wait so a touch on any control
+     registers as soon as the finger lifts. */
   a,
   button,
   [role='button'],
