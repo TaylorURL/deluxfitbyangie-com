@@ -279,7 +279,6 @@ const en = {
 
   services,
 
-  /* HOME */
   home: {
     hero: {
       badge: 'Now coaching new online clients',
@@ -362,7 +361,6 @@ const en = {
     },
   },
 
-  /* ABOUT */
   about: {
     hero: {
       eyebrow: 'About Angie',
@@ -823,7 +821,6 @@ const en = {
     ],
   },
 
-  /* TESTIMONIALS */
   testimonials: {
     hero: {
       eyebrow: 'Client stories',
@@ -853,7 +850,6 @@ const en = {
     },
   },
 
-  /* CONTACT */
   contact: {
     hero: {
       eyebrow: 'Contact',
