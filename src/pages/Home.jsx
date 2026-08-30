@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
@@ -124,18 +125,24 @@ export default function Home() {
             animate={prefersReducedMotion ? undefined : 'visible'}
           >
             {hero.headline.map((line, index) => (
-              <MotionSpan
-                key={line}
-                className={cn(
-                  'block',
-                  index === lastIndex &&
-                    'pb-[0.08em] font-accent text-[0.92em] normal-case italic text-df-accent-bright'
-                )}
-                variants={prefersReducedMotion ? undefined : LINE}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              >
-                {line}
-              </MotionSpan>
+              // Each line is its own block, so the rendered text runs the lines
+              // together for anything reading textContent. Whitespace between
+              // block-level children collapses to nothing on screen, which is
+              // what separates the words without moving the break.
+              <Fragment key={line}>
+                {index > 0 ? ' ' : null}
+                <MotionSpan
+                  className={cn(
+                    'block',
+                    index === lastIndex &&
+                      'pb-[0.08em] font-accent text-[0.92em] normal-case italic text-df-accent-bright'
+                  )}
+                  variants={prefersReducedMotion ? undefined : LINE}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {line}
+                </MotionSpan>
+              </Fragment>
             ))}
           </MotionH1>
 

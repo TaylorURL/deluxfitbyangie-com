@@ -1113,6 +1113,7 @@ const en = {
       intro: 'Your personalized calorie targets, meal structure, and resources from Angie.',
       empty:
         'No nutrition guidance has been written yet. Angie builds this around your goals once you start coaching.',
+      unavailable: 'Your nutrition plan could not be loaded. Refresh the page to try again.',
       gatedTitle: 'Nutrition guidance is part of coaching',
       gatedBody:
         'Your personalized nutrition plan appears here once you’re an active coaching client.',

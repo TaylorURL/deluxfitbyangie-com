@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
+import { framePump } from './framePump'
 
 const vertexShader = `
 attribute vec2 position;
@@ -126,7 +127,6 @@ const Threads = ({
   ...rest
 }) => {
   const containerRef = useRef(null)
-  const animationFrameId = useRef(0)
 
   // Keep the latest props in a ref so updating them mutates the live shader
   // uniforms instead of tearing down and rebuilding the whole WebGL context.
@@ -199,21 +199,7 @@ const Threads = ({
     container.addEventListener('mousemove', handleMouseMove)
     container.addEventListener('mouseleave', handleMouseLeave)
 
-    // Only animate while the canvas is on screen and the tab is visible, so the
-    // shader never burns GPU/CPU for something the user can't see.
-    let isVisible = true
-    const intersectionObserver = new IntersectionObserver(
-      entries => {
-        isVisible = entries[0].isIntersecting
-      },
-      { threshold: 0 }
-    )
-    intersectionObserver.observe(container)
-
-    function update(t) {
-      animationFrameId.current = requestAnimationFrame(update)
-      if (!isVisible || document.hidden) return
-
+    const stopPump = framePump(container, t => {
       const { color, amplitude, distance, enableMouseInteraction } = propsRef.current
 
       program.uniforms.uColor.value.set(...color)
@@ -233,13 +219,11 @@ const Threads = ({
       program.uniforms.iTime.value = t * 0.001
 
       renderer.render({ scene: mesh })
-    }
-    animationFrameId.current = requestAnimationFrame(update)
+    })
 
     return () => {
-      if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current)
+      stopPump()
       resizeObserver.disconnect()
-      intersectionObserver.disconnect()
       window.removeEventListener('resize', resize)
       container.removeEventListener('mousemove', handleMouseMove)
       container.removeEventListener('mouseleave', handleMouseLeave)

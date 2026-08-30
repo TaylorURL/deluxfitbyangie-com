@@ -1,5 +1,6 @@
 import { Renderer, Program, Mesh, Color, Triangle } from 'ogl'
 import { useEffect, useRef } from 'react'
+import { framePump } from './framePump'
 
 const VERT = `#version 300 es
 in vec2 position;
@@ -171,9 +172,7 @@ export default function Aurora(props) {
     const mesh = new Mesh(gl, { geometry, program })
     ctn.appendChild(gl.canvas)
 
-    let animateId = 0
-    const update = t => {
-      animateId = requestAnimationFrame(update)
+    const stopPump = framePump(ctn, t => {
       const { time = t * 0.01, speed = 1.0 } = propsRef.current
       program.uniforms.uTime.value = time * speed * 0.1
       program.uniforms.uAmplitude.value = propsRef.current.amplitude ?? 1.0
@@ -184,13 +183,12 @@ export default function Aurora(props) {
         return [c.r, c.g, c.b]
       })
       renderer.render({ scene: mesh })
-    }
-    animateId = requestAnimationFrame(update)
+    })
 
     resize()
 
     return () => {
-      cancelAnimationFrame(animateId)
+      stopPump()
       window.removeEventListener('resize', resize)
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas)

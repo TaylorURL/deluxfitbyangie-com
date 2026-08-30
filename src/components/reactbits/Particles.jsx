@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Camera, Geometry, Program, Mesh } from 'ogl'
+import { framePump } from './framePump'
 
 const defaultColors = ['var(--df-accent-bright)', 'var(--df-accent)', 'var(--df-text)']
 
@@ -180,12 +181,13 @@ const Particles = ({
 
     const particles = new Mesh(gl, { mode: gl.POINTS, geometry, program })
 
-    let animationFrameId
     let lastTime = performance.now()
     let elapsed = 0
 
-    const update = t => {
-      animationFrameId = requestAnimationFrame(update)
+    const stopPump = framePump(container, (t, resumed) => {
+      // A paused loop resumes with the whole gap in `t`; rebasing the clock is
+      // what keeps the field from lurching forward when it scrolls back in.
+      if (resumed) lastTime = t
       const delta = t - lastTime
       lastTime = t
       elapsed += delta * speed
@@ -207,16 +209,14 @@ const Particles = ({
       }
 
       renderer.render({ scene: particles, camera })
-    }
-
-    animationFrameId = requestAnimationFrame(update)
+    })
 
     return () => {
       window.removeEventListener('resize', resize)
       if (moveParticlesOnHover) {
         container.removeEventListener('mousemove', handleMouseMove)
       }
-      cancelAnimationFrame(animationFrameId)
+      stopPump()
       if (container.contains(gl.canvas)) {
         container.removeChild(gl.canvas)
       }

@@ -28,6 +28,7 @@ export function usePortalData() {
     messages: [],
     content: [],
     nutrition: null,
+    nutritionError: null,
   })
 
   const loadAll = useCallback(async () => {
@@ -52,7 +53,8 @@ export function usePortalData() {
       bookings,
       messages,
       content,
-      nutrition,
+      nutrition: nutrition.plan,
+      nutritionError: nutrition.error,
     })
   }, [userId, locale])
 

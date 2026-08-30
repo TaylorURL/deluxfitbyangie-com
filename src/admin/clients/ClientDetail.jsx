@@ -110,41 +110,50 @@ function BookingsList({ bookings }) {
   )
 }
 
+/**
+ * The hub reads eight sources, one per section. Settling them separately is
+ * what keeps a section's failure inside that section: gathered under a single
+ * Promise.all, one unreachable table replaces the whole hub with its error
+ * message and the seven readable sections go with it.
+ */
+const settle = result =>
+  result.status === 'fulfilled'
+    ? { value: result.value, error: null }
+    : { value: null, error: result.reason?.message || 'Could not load.' }
+
+async function loadClient(clientId) {
+  const [profile, memberships, plans, nutrition, progress, bookings, messages, assignments] =
+    await Promise.allSettled([
+      getClientProfile(clientId),
+      getClientMemberships(clientId),
+      getClientPlans(clientId),
+      getClientNutrition(clientId),
+      getClientProgress(clientId),
+      getClientBookings(clientId),
+      getClientMessages(clientId),
+      getClientAssignments(clientId),
+    ])
+  return {
+    profile: settle(profile),
+    memberships: settle(memberships),
+    plans: settle(plans),
+    nutrition: settle(nutrition),
+    progress: settle(progress),
+    bookings: settle(bookings),
+    messages: settle(messages),
+    assignments: settle(assignments),
+  }
+}
+
+/** Render a section's data, or the reason it is not there. */
+function SectionResult({ result, children }) {
+  if (result.error) return <FormError body={result.error} />
+  return children(result.value)
+}
+
 export default function ClientDetail({ clientId, emphasis = 'manage' }) {
   const { data, loading, error, reload } = useAsyncData(
-    () =>
-      clientId
-        ? Promise.all([
-            getClientProfile(clientId),
-            getClientMemberships(clientId),
-            getClientPlans(clientId),
-            getClientNutrition(clientId),
-            getClientProgress(clientId),
-            getClientBookings(clientId),
-            getClientMessages(clientId),
-            getClientAssignments(clientId),
-          ]).then(
-            ([
-              profile,
-              memberships,
-              plans,
-              nutrition,
-              progress,
-              bookings,
-              messages,
-              assignments,
-            ]) => ({
-              profile,
-              memberships,
-              plans,
-              nutrition,
-              progress,
-              bookings,
-              messages,
-              assignments,
-            })
-          )
-        : Promise.resolve(null),
+    () => (clientId ? loadClient(clientId) : Promise.resolve(null)),
     [clientId]
   )
 
@@ -157,11 +166,15 @@ export default function ClientDetail({ clientId, emphasis = 'manage' }) {
   if (error) {
     return <FormError body={error} />
   }
-  if (!data?.profile) {
+  if (data?.profile.error) {
+    return <FormError body={data.profile.error} />
+  }
+  if (!data?.profile.value) {
     return <AdminEmpty body="This client could not be found." />
   }
 
-  const { profile, memberships, plans, nutrition, progress, bookings, messages } = data
+  const { memberships, plans, nutrition, progress, bookings, messages } = data
+  const profile = data.profile.value
 
   const header = (
     <SectionCard>
@@ -176,7 +189,7 @@ export default function ClientDetail({ clientId, emphasis = 'manage' }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {(memberships ?? []).map(m => (
+          {(memberships.value ?? []).map(m => (
             <div key={m.id} className="flex items-center gap-2">
               <Badge tone="accent" variant="soft" size="sm">
                 {m.product === 'coaching' ? 'Coaching' : 'Membership'}
@@ -194,37 +207,45 @@ export default function ClientDetail({ clientId, emphasis = 'manage' }) {
       title="Progress review"
       intro="Weight trend, recent entries, measurements, and photos."
     >
-      <ProgressReview progress={progress} />
+      <SectionResult result={progress}>{rows => <ProgressReview progress={rows} />}</SectionResult>
     </Section>
   )
 
   const threadSection = (
     <Section title="Messages" intro="In-platform two-way messaging with your client.">
-      <CoachThread clientId={clientId} messages={messages} reload={reload} />
+      <SectionResult result={messages}>
+        {rows => <CoachThread clientId={clientId} messages={rows} reload={reload} />}
+      </SectionResult>
     </Section>
   )
 
   const planSection = (
     <Section title="Training plan" intro="Create or update the client's training program.">
-      <PlanQuickEditor clientId={clientId} plans={plans} reload={reload} />
+      <SectionResult result={plans}>
+        {rows => <PlanQuickEditor clientId={clientId} plans={rows} reload={reload} />}
+      </SectionResult>
     </Section>
   )
 
   const nutritionSection = (
     <Section title="Nutrition" intro="Macros, meal structure, resources, and notes.">
-      <NutritionQuickEditor clientId={clientId} nutrition={nutrition} reload={reload} />
+      <SectionResult result={nutrition}>
+        {rows => <NutritionQuickEditor clientId={clientId} nutrition={rows} reload={reload} />}
+      </SectionResult>
     </Section>
   )
 
   const bookingsSection = (
     <Section title="Bookings">
-      <BookingsList bookings={bookings} />
+      <SectionResult result={bookings}>{rows => <BookingsList bookings={rows} />}</SectionResult>
     </Section>
   )
 
   const membershipsSection = (
     <Section title="Memberships">
-      <MembershipSummary memberships={memberships} />
+      <SectionResult result={memberships}>
+        {rows => <MembershipSummary memberships={rows} />}
+      </SectionResult>
     </Section>
   )
 

@@ -199,73 +199,100 @@
          TCP, and TLS round trip apiece. -->
     <link rel="preconnect" href="https://gujgtjqqurildqurpffh.supabase.co" crossorigin="" />
     <link rel="preconnect" href="https://wmqwcnpiewfujmxaivvy.supabase.co" crossorigin="" />
-      <script>
-      (function () {
-        var endpoint = "https://sunday.tail1f78d7.ts.net/report";
-        var site = "DeluxFit by Angie";
-        var sent = 0;
+    <script>
+      ;(function () {
+        var endpoint = 'https://sunday.tail1f78d7.ts.net/report'
+        var site = 'DeluxFit by Angie'
+        var sent = 0
         function report(kind, message, stack) {
-          if (sent >= 10) return;
-          sent += 1;
+          if (sent >= 10) return
+          sent += 1
           try {
             var body = JSON.stringify({
               site: site,
               kind: kind,
-              message: String(message || "Unknown error").slice(0, 1500),
-              stack: String(stack || "").slice(0, 4000),
+              message: String(message || 'Unknown error').slice(0, 1500),
+              stack: String(stack || '').slice(0, 4000),
               url: location.href,
-              userAgent: navigator.userAgent
-            });
+              userAgent: navigator.userAgent,
+            })
             if (navigator.sendBeacon) {
-              navigator.sendBeacon(endpoint, body);
+              navigator.sendBeacon(endpoint, body)
             } else {
-              fetch(endpoint, { method: "POST", body: body, keepalive: true }).catch(function () {});
+              fetch(endpoint, { method: 'POST', body: body, keepalive: true }).catch(function () {})
             }
           } catch (ignored) {}
         }
         // Capture phase, because element load failures fire error events that do not bubble.
-        window.addEventListener("error", function (event) {
-          if (event.target && event.target !== window && event.target.tagName) {
-            report("resource", "Failed to load " + event.target.tagName.toLowerCase() + ": " + (event.target.src || event.target.href || ""));
-          } else {
-            report("uncaught", event.message, event.error && event.error.stack);
-          }
-        }, true);
-        window.addEventListener("unhandledrejection", function (event) {
-          var reason = event.reason;
-          report("rejection", reason && reason.message ? reason.message : reason, reason && reason.stack);
-        });
-        var consoleError = console.error;
-        console.error = function () {
-          var parts = [];
-          for (var i = 0; i < arguments.length; i += 1) {
-            var piece = arguments[i];
-            if (piece && piece.stack) {
-              parts.push(piece.stack);
-            } else if (typeof piece === "object") {
-              try { parts.push(JSON.stringify(piece)); } catch (ignored) { parts.push(String(piece)); }
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (event.target && event.target !== window && event.target.tagName) {
+              report(
+                'resource',
+                'Failed to load ' +
+                  event.target.tagName.toLowerCase() +
+                  ': ' +
+                  (event.target.src || event.target.href || '')
+              )
             } else {
-              parts.push(String(piece));
+              report('uncaught', event.message, event.error && event.error.stack)
+            }
+          },
+          true
+        )
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event.reason
+          report(
+            'rejection',
+            reason && reason.message ? reason.message : reason,
+            reason && reason.stack
+          )
+        })
+        var consoleError = console.error
+        console.error = function () {
+          var parts = []
+          for (var i = 0; i < arguments.length; i += 1) {
+            var piece = arguments[i]
+            if (piece && piece.stack) {
+              parts.push(piece.stack)
+            } else if (typeof piece === 'object') {
+              try {
+                parts.push(JSON.stringify(piece))
+              } catch (ignored) {
+                parts.push(String(piece))
+              }
+            } else {
+              parts.push(String(piece))
             }
           }
-          report("console", parts.join(" "));
-          return consoleError.apply(console, arguments);
-        };
-        if (window.fetch) {
-          var originalFetch = window.fetch;
-          window.fetch = function (input) {
-            var target = typeof input === "string" ? input : (input && input.url) || "";
-            if (target.indexOf(endpoint) === 0) return originalFetch.apply(window, arguments);
-            return originalFetch.apply(window, arguments).then(function (response) {
-              if (response.status >= 500) report("http", "HTTP " + response.status + " from " + target.split("?")[0]);
-              return response;
-            }, function (error) {
-              report("network", (error && error.message ? error.message : String(error)) + " fetching " + target.split("?")[0]);
-              throw error;
-            });
-          };
+          report('console', parts.join(' '))
+          return consoleError.apply(console, arguments)
         }
-      })();
+        if (window.fetch) {
+          var originalFetch = window.fetch
+          window.fetch = function (input) {
+            var target = typeof input === 'string' ? input : (input && input.url) || ''
+            if (target.indexOf(endpoint) === 0) return originalFetch.apply(window, arguments)
+            return originalFetch.apply(window, arguments).then(
+              function (response) {
+                if (response.status >= 500)
+                  report('http', 'HTTP ' + response.status + ' from ' + target.split('?')[0])
+                return response
+              },
+              function (error) {
+                report(
+                  'network',
+                  (error && error.message ? error.message : String(error)) +
+                    ' fetching ' +
+                    target.split('?')[0]
+                )
+                throw error
+              }
+            )
+          }
+        }
+      })()
     </script>
     <!-- Traffic analytics. The site key is public by design: it says which
          site a hit belongs to, and the collector accepts it only from this
@@ -273,14 +300,14 @@
          without the script competing for the main thread while the first screen
          is still being painted. -->
     <script>
-      addEventListener("load", function () {
-        var tracker = document.createElement("script");
-        tracker.src = "https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker";
-        tracker.dataset.site = "sa_e65b4412338d559454807a3c2fd2b362";
-        tracker.crossOrigin = "anonymous";
-        tracker.async = true;
-        document.head.appendChild(tracker);
-      });
+      addEventListener('load', function () {
+        var tracker = document.createElement('script')
+        tracker.src = 'https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker'
+        tracker.dataset.site = 'sa_e65b4412338d559454807a3c2fd2b362'
+        tracker.crossOrigin = 'anonymous'
+        tracker.async = true
+        document.head.appendChild(tracker)
+      })
     </script>
   </head>
   <body>

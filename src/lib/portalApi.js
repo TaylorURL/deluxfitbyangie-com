@@ -84,18 +84,27 @@ export const getContentItems = locale =>
       .order('sort', { ascending: true })
   ).then(rows => rows ?? [])
 
-/** The client's active personalized nutrition plan (newest active first). */
-export const getNutritionPlan = userId =>
-  safeSelect(
-    supabase
-      .from('nutrition_plans')
-      .select('*')
-      .eq('user_id', userId)
-      .eq('status', 'active')
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle()
-  )
+/**
+ * The client's active personalized nutrition plan (newest active first),
+ * returned as `{ plan, error }`.
+ *
+ * A plan nobody has written yet and a plan the read could not reach are the
+ * same `null` to a caller that only gets the row back, so the panel would tell
+ * an active coaching client "nothing written yet" for a read that failed. The
+ * reason travels with the result instead, and the panel says which one it is.
+ */
+export const getNutritionPlan = async userId => {
+  const { data, error } = await supabase
+    .from('nutrition_plans')
+    .select('*')
+    .eq('user_id', userId)
+    .eq('status', 'active')
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle()
+  if (error) return { plan: null, error: error.message || 'Could not load.' }
+  return { plan: data ?? null, error: null }
+}
 
 // Mutations — all routed through edge functions (never direct table writes)
 
