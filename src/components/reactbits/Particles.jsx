@@ -4,6 +4,16 @@ import { framePump } from './framePump'
 
 const defaultColors = ['var(--df-accent-bright)', 'var(--df-accent)', 'var(--df-text)']
 
+const hasWebGL = () => {
+  if (typeof document === 'undefined') return false
+  try {
+    const canvas = document.createElement('canvas')
+    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'))
+  } catch {
+    return false
+  }
+}
+
 const hexToRgb = hex => {
   hex = hex.replace(/^#/, '')
   if (hex.length === 3) {
@@ -105,13 +115,24 @@ const Particles = ({
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
+    // Bots (ShapBot etc), browsers with WebGL disabled, and busted GPU drivers
+    // hand ogl a null context and its Renderer constructor throws while
+    // wiring `gl.renderer = this`. Skip the effect entirely — the rest of
+    // the page still renders, the backdrop is just quiet.
+    if (!hasWebGL()) return
 
-    const renderer = new Renderer({
-      dpr: pixelRatio,
-      depth: false,
-      alpha: true,
-    })
+    let renderer
+    try {
+      renderer = new Renderer({
+        dpr: pixelRatio,
+        depth: false,
+        alpha: true,
+      })
+    } catch {
+      return
+    }
     const gl = renderer.gl
+    if (!gl || !gl.canvas) return
     container.appendChild(gl.canvas)
     gl.clearColor(0, 0, 0, 0)
 
