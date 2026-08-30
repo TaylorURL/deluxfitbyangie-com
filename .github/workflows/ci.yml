@@ -3,8 +3,12 @@ name: CI
 on:
   pull_request:
     branches: [develop, main]
+  # A pull request already runs against the merge result, and develop is
+  # strict, so the head contains the base by the time it lands. The push run
+  # that followed each merge re-tested a tree the pull request had just tested.
+  # Only main keeps one, as the record that production passed.
   push:
-    branches: [develop, main]
+    branches: [main]
   # A run that GitHub never scheduled cannot be re-fired by any push, close or
   # reopen, and a required context that never appears blocks a branch for good.
   # This is the one lever that does not depend on an event being delivered.
