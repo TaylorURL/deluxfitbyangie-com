@@ -8,14 +8,18 @@ import { ShinyText } from '@/components/reactbits'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-export default function Footer() {
+export default function Footer({ children }) {
   const { brand, footer, nav } = useContent()
   return (
     <footer className="overflow-hidden border-t border-df-border bg-df-bg pt-12 sm:pt-16">
       <Container size="xl">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm">
-            <Link href="/" aria-label={brand.fullName} className="inline-flex items-center">
+            <Link
+              href="/"
+              aria-label={brand.fullName}
+              className="-my-[6px] inline-flex min-h-[44px] items-center py-[6px]"
+            >
               <BrandLogo alt={brand.fullName} className="h-8 sm:h-10" />
             </Link>
             <p className="mt-4 text-[11px] font-700 uppercase tracking-[0.24em]">
@@ -72,7 +76,7 @@ export default function Footer() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-xs text-df-text-muted underline-offset-4 hover:text-df-text hover:underline"
+                  className="-my-[14px] inline-flex min-h-[44px] items-center py-[14px] text-xs text-df-text-muted underline-offset-4 hover:text-df-text hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -82,9 +86,10 @@ export default function Footer() {
               © {CURRENT_YEAR} {brand.fullName}. {footer.rightsReserved}
             </p>
           </div>
-          <LanguageSwitcher className="self-start sm:self-center" />
+          <LanguageSwitcher size="md" className="self-start sm:self-center" />
         </div>
       </Container>
+      {children}
     </footer>
   )
 }

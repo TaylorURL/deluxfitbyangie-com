@@ -1115,6 +1115,8 @@ const es = {
       intro: 'Tus objetivos de calorías, estructura de comidas y recursos personalizados de Angie.',
       empty:
         'Aún no se ha escrito una guía de nutrición. Angie la construye en torno a tus objetivos cuando empiezas el coaching.',
+      unavailable:
+        'Tu plan de nutrición no se pudo cargar. Actualiza la página para volver a intentarlo.',
       gatedTitle: 'La guía de nutrición es parte del coaching',
       gatedBody:
         'Tu plan de nutrición personalizado aparece aquí cuando eres clienta activa de coaching.',

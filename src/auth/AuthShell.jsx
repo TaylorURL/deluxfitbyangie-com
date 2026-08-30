@@ -1,5 +1,6 @@
 import { ArrowLeft } from 'lucide-react'
 import { Container } from '@deluxfit/ds'
+import SplitRail from '@taylorurl/split-rail'
 import { Link } from '@/router'
 import BrandLogo from '@/components/BrandLogo'
 
@@ -45,6 +46,7 @@ export default function AuthShell({ children }) {
             © {new Date().getFullYear()} DeluxFit by Angie · Train with intent.
           </p>
         </Container>
+        <SplitRail version={__BUILD_VERSION__} />
       </footer>
     </div>
   )

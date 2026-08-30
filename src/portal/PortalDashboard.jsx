@@ -90,6 +90,7 @@ export default function PortalDashboard() {
     plans: data.plans,
     progress: data.progress,
     nutrition: data.nutrition,
+    nutritionError: data.nutritionError,
     bookings: data.bookings,
     messages: data.messages,
     content: data.content,

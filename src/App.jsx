@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
 import SiteShell from './components/SiteShell'
-import TaylorURLBar from './components/TaylorURLBar'
 import RouteFallback from './components/RouteFallback'
 import { matchRoute, NOT_FOUND, normalizePath, useLocation } from './router'
 import { useContent, useLanguage } from './i18n'
@@ -216,12 +215,9 @@ export default function App() {
   if (standalone) {
     const Standalone = standalone.component
     return (
-      <>
-        <Suspense fallback={<RouteFallback />}>
-          <Standalone />
-        </Suspense>
-        <TaylorURLBar />
-      </>
+      <Suspense fallback={<RouteFallback />}>
+        <Standalone />
+      </Suspense>
     )
   }
 
@@ -229,13 +225,10 @@ export default function App() {
   const PageComponent = matched ? matched.component : NOT_FOUND
 
   return (
-    <>
-      <SiteShell>
-        <Suspense fallback={<RouteFallback />}>
-          <PageComponent />
-        </Suspense>
-      </SiteShell>
-      <TaylorURLBar />
-    </>
+    <SiteShell>
+      <Suspense fallback={<RouteFallback />}>
+        <PageComponent />
+      </Suspense>
+    </SiteShell>
   )
 }

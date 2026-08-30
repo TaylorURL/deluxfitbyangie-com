@@ -1,5 +1,6 @@
 import { ArrowLeft, LogOut, ShieldCheck } from 'lucide-react'
 import { Container } from '@deluxfit/ds'
+import SplitRail from '@taylorurl/split-rail'
 import { useContent } from '@/i18n'
 import BrandLogo from '@/components/BrandLogo'
 import { useAuth } from '@/auth/useAuth'
@@ -71,6 +72,7 @@ export default function PortalShell({ children }) {
             © {new Date().getFullYear()} {brand.fullName} · {brand.slogan}
           </p>
         </Container>
+        <SplitRail version={__BUILD_VERSION__} />
       </footer>
     </div>
   )

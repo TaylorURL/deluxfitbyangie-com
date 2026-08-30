@@ -1,5 +1,6 @@
 import { ArrowLeft, LogOut } from 'lucide-react'
 import { Container, cn } from '@deluxfit/ds'
+import SplitRail from '@taylorurl/split-rail'
 import { Link, useLocation } from '@/router'
 import { useAuth } from '@/auth/useAuth'
 import BrandLogo from '@/components/BrandLogo'
@@ -138,6 +139,10 @@ export default function AdminShell() {
           </main>
         </div>
       </Container>
+
+      <footer className="mt-auto">
+        <SplitRail version={__BUILD_VERSION__} />
+      </footer>
     </div>
   )
 }

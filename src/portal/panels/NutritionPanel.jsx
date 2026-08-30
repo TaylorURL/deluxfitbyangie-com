@@ -1,9 +1,10 @@
 import { ExternalLink } from 'lucide-react'
 import { Card } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
+import { FormError } from '@/components/forms/FormFeedback'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 
-export default function NutritionPanel({ nutrition, entitlements }) {
+export default function NutritionPanel({ nutrition, nutritionError, entitlements }) {
   const { portal } = useContent()
   const copy = portal.nutrition
 
@@ -17,6 +18,15 @@ export default function NutritionPanel({ nutrition, entitlements }) {
           ctaLabel={copy.gatedCta}
           ctaHref="/online-coaching#apply"
         />
+      </section>
+    )
+  }
+
+  if (nutritionError) {
+    return (
+      <section>
+        <PanelHeading eyebrow={portal.nav.nutrition} title={copy.title} />
+        <FormError body={copy.unavailable} />
       </section>
     )
   }

@@ -272,7 +272,7 @@ export default function Header() {
             <Link
               href="/"
               aria-label={brand.fullName}
-              className="group/logo relative inline-flex shrink-0 items-center rounded-df-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-4 focus-visible:ring-offset-df-bg"
+              className="group/logo relative inline-flex shrink-0 items-center rounded-df-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-df-accent-bright focus-visible:ring-offset-4 focus-visible:ring-offset-df-bg max-xl:-my-[8px] max-xl:min-h-[44px] max-xl:py-[8px]"
             >
               <span
                 aria-hidden="true"
