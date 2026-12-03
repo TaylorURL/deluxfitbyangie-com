@@ -1,19 +1,11 @@
 import { supabase } from '@/services/supabase/SupabaseService'
 
-/**
- * EDGE-FUNCTION HELPERS — the shared invoke + signed-URL plumbing behind the
- * portal and admin data layers. Every privileged write goes through a
- * service-role edge function; these wrap the two shapes those calls repeat.
- */
+// The shared call and signed-URL helpers behind the portal and coach dashboard data calls.
 
 /**
- * A request that never got an answer: the connection died before the function
- * could reply, or before the body finished going up. The server wrote nothing,
- * because it was never reached.
- *
- * The SDK reports this as a `FunctionsFetchError` reading "Failed to send a
- * request to the Edge Function", which is a sentence about our plumbing rather
- * than about the thing the person was doing, so it is replaced here.
+ * Error for a request that never reached the server, so nothing was written.
+ * It replaces the SDK's "Failed to send a request to the Edge Function", which
+ * means nothing to the person using the app.
  */
 export class ConnectionLostError extends Error {
   constructor() {
