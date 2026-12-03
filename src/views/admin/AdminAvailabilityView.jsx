@@ -9,12 +9,7 @@ import {
   saveStandingAvailability,
 } from '@/services/admin/AdminService'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import {
-  SectionCard,
-  SectionHeading,
-  AdminEmpty,
-  AdminLoading,
-} from '../../views/admin/parts/AdminPrimitives'
+import { SectionCard, SectionHeading, AdminEmpty, AdminLoading } from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const WEEKDAYS = [
