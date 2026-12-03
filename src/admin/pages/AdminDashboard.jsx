@@ -5,7 +5,7 @@ import { useAuth } from '@/auth/useAuth'
 import { listClients, listAllMemberships, listAllBookings } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
 import { SectionCard, AdminLoading, MetricTile, useAsyncData } from '../AdminPrimitives'
-import { ADMIN_ROUTES } from '../routes'
+import { ADMIN_ROUTES } from '../../constants/routes/AdminRouteConstants'
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000
 

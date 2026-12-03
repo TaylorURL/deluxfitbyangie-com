@@ -11,17 +11,17 @@ import {
   TicketPercent,
   ShieldCheck,
 } from 'lucide-react'
-import AdminDashboard from './pages/AdminDashboard'
-import AdminClients from './pages/AdminClients'
-import AdminReview from './pages/AdminReview'
-import AdminBookings from './pages/AdminBookings'
-import AdminAvailability from './pages/AdminAvailability'
-import AdminContent from './pages/AdminContent'
-import AdminPlans from './pages/AdminPlans'
-import AdminNutrition from './pages/AdminNutrition'
-import AdminMemberships from './pages/AdminMemberships'
-import AdminPromoCodes from './pages/AdminPromoCodes'
-import AdminStaff from './pages/AdminStaff'
+import AdminDashboard from '../../admin/pages/AdminDashboard'
+import AdminClients from '../../admin/pages/AdminClients'
+import AdminReview from '../../admin/pages/AdminReview'
+import AdminBookings from '../../admin/pages/AdminBookings'
+import AdminAvailability from '../../admin/pages/AdminAvailability'
+import AdminContent from '../../admin/pages/AdminContent'
+import AdminPlans from '../../admin/pages/AdminPlans'
+import AdminNutrition from '../../admin/pages/AdminNutrition'
+import AdminMemberships from '../../admin/pages/AdminMemberships'
+import AdminPromoCodes from '../../admin/pages/AdminPromoCodes'
+import AdminStaff from '../../admin/pages/AdminStaff'
 
 /**
  * ADMIN_ROUTES — the role-gated backend nav. Each entry maps a sidebar item to
