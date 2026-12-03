@@ -1,7 +1,6 @@
-// update-booking
-// POST { id, status }
-// Auth REQUIRED + staff only. Lets Angie confirm or cancel a booking from the
-// admin panel. status ∈ { 'pending', 'confirmed', 'canceled' }.
+// POST { id, status }, status: 'pending' | 'confirmed' | 'canceled'.
+// Staff only; needs a signed-in caller. Confirms or cancels a booking from the
+// coach dashboard.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
