@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { useLocation } from './useLocation'
+import { useLocation } from '../hooks/routing/useLocation'
 
 const EXTERNAL_PATTERN = /^([a-z][a-z0-9+.-]*:|\/\/|mailto:|tel:)/i
 
