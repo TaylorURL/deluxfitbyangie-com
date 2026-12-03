@@ -9,8 +9,11 @@ import {
   uploadMedia,
 } from '@/services/admin/AdminService'
 import { useConfirm } from '@/hooks/confirmations/useConfirm'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { AdminEmpty, AdminLoading, SectionCard, SectionHeading } from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
+import { EmptyState as AdminEmpty, PanelHeading as SectionHeading } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ContentRow from './parts/content/ContentRow'
 import ClientAssignList from './parts/content/ClientAssignList'

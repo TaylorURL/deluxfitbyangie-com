@@ -1,14 +1,11 @@
 import { useState } from 'react'
 import { Field } from '@deluxfit/ds'
 import { listClients } from '@/services/admin/AdminService'
-import { FormError } from '@/components/forms/FormFeedback'
-import {
-  AdminEmpty,
-  AdminLoading,
-  ClientSelect,
-  SectionCard,
-  SectionHeading,
-} from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { EmptyState as AdminEmpty, PanelHeading as SectionHeading } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { ClientSelect } from '@/views/admin/parts/ClientSelect'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ClientDetail from './parts/clients/ClientDetail'
 

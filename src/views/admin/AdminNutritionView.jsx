@@ -8,15 +8,13 @@ import {
   saveNutrition,
 } from '@/services/admin/AdminService'
 import { useConfirm } from '@/hooks/confirmations/useConfirm'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import {
-  AdminEmpty,
-  AdminLoading,
-  ClientSelect,
-  SectionCard,
-  SectionHeading,
-  clientLabel,
-} from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
+import { EmptyState as AdminEmpty, PanelHeading as SectionHeading } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { ClientSelect } from '@/views/admin/parts/ClientSelect'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { clientLabel } from '@/utils/clients/ClientUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import RepeatableSection from './parts/authoring/RepeatableSection'
 import NutritionRow from './parts/authoring/NutritionRow'

@@ -1,5 +1,5 @@
 import { Button, MicroLabel } from '@deluxfit/ds'
-import { clientLabel } from '../AdminPrimitives'
+import { clientLabel } from '@/utils/clients/ClientUtility'
 
 // Per-client assignment is independent of entitlement — a client picked here
 // can view the item regardless of what they've paid for.

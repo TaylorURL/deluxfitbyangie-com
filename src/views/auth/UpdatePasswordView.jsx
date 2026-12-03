@@ -7,7 +7,8 @@ import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'
 import { useLocation } from '@/hooks/routes/useLocation'
 import { roleLandingPath } from '@/utils/auth/RoleUtility'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 
 export default function UpdatePasswordView() {
   const { auth, forms } = useContent()

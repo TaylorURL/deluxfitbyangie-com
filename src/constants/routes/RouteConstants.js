@@ -9,13 +9,13 @@ import { ROUTE_PATHS } from './RoutePathConstants'
 // in the main bundle and skips a second request.
 const COMPONENTS = {
   '/': HomeView,
-  '/about': lazyChunk(() => import('../../views/company/AboutView')),
+  '/about': lazyChunk(() => import('../../views/companies/AboutView')),
   '/membership': lazyChunk(() => import('../../views/programs/MembershipView')),
   '/online-coaching': lazyChunk(() => import('../../views/programs/OnlineCoachingView')),
   '/single-session': lazyChunk(() => import('../../views/programs/SingleSessionView')),
   '/training': lazyChunk(() => import('../../views/programs/LiveTrainingProgramView')),
-  '/testimonials': lazyChunk(() => import('../../views/company/TestimonialsView')),
-  '/contact': lazyChunk(() => import('../../views/company/ContactView')),
+  '/testimonials': lazyChunk(() => import('../../views/companies/TestimonialsView')),
+  '/contact': lazyChunk(() => import('../../views/companies/ContactView')),
   '/privacy': lazyChunk(() => import('../../views/legal/PrivacyView')),
   '/terms': lazyChunk(() => import('../../views/legal/TermsView')),
 }

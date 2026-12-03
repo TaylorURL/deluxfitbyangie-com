@@ -2,17 +2,14 @@ import { useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button, Card, MicroLabel } from '@deluxfit/ds'
 import { listAllBookings, listClients, updateBookingStatus } from '@/services/admin/AdminService'
-import { FormError } from '@/components/forms/FormFeedback'
-import {
-  SectionCard,
-  SectionHeading,
-  AdminEmpty,
-  AdminLoading,
-  StatusBadge,
-  clientLabel,
-  fmtDateTime,
-  mapById,
-} from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { PanelHeading as SectionHeading, EmptyState as AdminEmpty } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { StatusBadge } from '@/views/admin/parts/StatusBadge'
+import { clientLabel } from '@/utils/clients/ClientUtility'
+import { formatDateTime as fmtDateTime } from '@/utils/dates/DateTimeUtility'
+import { mapById } from '@/utils/collections/CollectionUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const SERVICE_LABEL = {

@@ -13,7 +13,8 @@ import {
 } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import { useFormSubmission } from '../../hooks/forms/useFormSubmission'
-import { FormError, FormSuccess } from './FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 
 const INITIAL_VALUES = {
   name: '',

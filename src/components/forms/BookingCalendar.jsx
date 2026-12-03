@@ -11,7 +11,8 @@ import {
   getCandidateSlots,
   toDateKey,
 } from '@/services/bookings/BookingService'
-import { FormError, FormSuccess } from './FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 import { dayAfter, dayKey, instantAt, ZONE } from '@/utils/dates/TimeZoneUtility'
 
 const WEEKDAY = { timeZone: ZONE, weekday: 'short' }

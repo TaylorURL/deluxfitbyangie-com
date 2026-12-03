@@ -1,6 +1,7 @@
 import { Pencil, Trash2, Utensils } from 'lucide-react'
 import { Badge, Button, MicroLabel, cn } from '@deluxfit/ds'
-import { StatusBadge, fmtDate } from '../AdminPrimitives'
+import { StatusBadge } from '@/views/admin/parts/StatusBadge'
+import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
 
 export default function NutritionRow({ plan, onEdit, onDelete, busy }) {
   const isActive = plan.status === 'active'

@@ -3,7 +3,8 @@ import { ImageOff } from 'lucide-react'
 import { Badge, Card, MicroLabel, Skeleton } from '@deluxfit/ds'
 import { signedUrl } from '@/services/admin/AdminService'
 import Sparkline from '@/components/ui/Sparkline'
-import { AdminEmpty, fmtDate } from '../AdminPrimitives'
+import { EmptyState as AdminEmpty } from '@deluxfit/ds'
+import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
 
 // Each thumb resolves its own signed URL independently, so one slow or failed
 // photo never holds up the rest of the strip.

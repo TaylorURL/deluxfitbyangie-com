@@ -1,7 +1,7 @@
 import { Badge, Card, MicroLabel } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { EmptyState, PanelHeading } from '@deluxfit/ds'
 
 const SERVICE_LABEL = {
   single_session: 'Single Live Session',

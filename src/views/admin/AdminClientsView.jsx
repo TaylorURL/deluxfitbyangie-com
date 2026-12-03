@@ -2,15 +2,12 @@ import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Input, cn } from '@deluxfit/ds'
 import { listClients } from '@/services/admin/AdminService'
-import { FormError } from '@/components/forms/FormFeedback'
-import {
-  AdminEmpty,
-  AdminLoading,
-  SectionCard,
-  SectionHeading,
-  clientLabel,
-  fmtDate,
-} from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { EmptyState as AdminEmpty, PanelHeading as SectionHeading } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { clientLabel } from '@/utils/clients/ClientUtility'
+import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ClientDetail from './parts/clients/ClientDetail'
 

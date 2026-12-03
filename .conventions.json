@@ -1,10 +1,63 @@
 {
-  "src": ["src", "packages/deluxfit-design-system/src", "supabase/functions", "api"],
-  "entry": ["src/main.jsx", "src/App.jsx"],
-  "acronyms": ["SEO", "CORS", "API"],
-  "names": ["Trenton", "Trent", "Taylor", "Angie"],
-  "keep": ["api"],
+  "src": [
+    "src",
+    "packages/deluxfit-design-system/src",
+    "supabase/functions",
+    "api"
+  ],
+  "entry": [
+    "src/main.jsx",
+    "src/App.jsx"
+  ],
+  "acronyms": [
+    "SEO",
+    "CORS",
+    "API"
+  ],
+  "names": [
+    "Trenton",
+    "Trent",
+    "Taylor",
+    "Angie"
+  ],
+  "keep": [
+    "api",
+    "supabase/functions/_shared",
+    "supabase/functions/coach-message",
+    "supabase/functions/create-booking",
+    "supabase/functions/create-checkout",
+    "supabase/functions/invite-user",
+    "supabase/functions/log-progress",
+    "supabase/functions/promo-codes",
+    "supabase/functions/send-message",
+    "supabase/functions/signed-url",
+    "supabase/functions/stripe-webhook",
+    "supabase/functions/update-booking",
+    "supabase/functions/update-membership",
+    "supabase/functions/upload-media",
+    "supabase/functions/upsert-availability",
+    "supabase/functions/upsert-content",
+    "supabase/functions/upsert-nutrition",
+    "supabase/functions/upsert-plan"
+  ],
   "keepWhy": {
-    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo."
+    "api": "Vercel serves each file under api/ at the URL its path spells; /api/version is a public URL the host routes by that path, so the folder and file names are set by Vercel, not by this repo.",
+    "supabase/functions/_shared": "The standard names `_shared/` as the one place for code shared by backend functions; it has no index.ts, so it is not a deployed function, and the function imports reach it by this path.",
+    "supabase/functions/coach-message": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/create-booking": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/create-checkout": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/invite-user": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/log-progress": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/promo-codes": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/send-message": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/signed-url": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/stripe-webhook": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys. Stripe's dashboard also holds this URL, outside this repo.",
+    "supabase/functions/update-booking": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/update-membership": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/upload-media": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/upsert-availability": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/upsert-content": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/upsert-nutrition": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys.",
+    "supabase/functions/upsert-plan": "Supabase serves this function at /functions/v1/<folder name>, so the folder name is the live endpoint. Nothing in a merge deploys functions: .github/workflows/ci.yml only runs TaylorURL/.github ship (check.sh, live.sh, no supabase step), package.json has no deploy script, and vercel.json builds only the Vite site. Functions are deployed by hand with `supabase functions deploy`, so a rename would leave the live front end calling a name that does not exist until someone redeploys."
   }
 }

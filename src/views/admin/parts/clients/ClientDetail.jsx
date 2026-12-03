@@ -9,18 +9,14 @@ import {
   getClientProfile,
   getClientProgress,
 } from '@/services/admin/AdminService'
-import {
-  AdminEmpty,
-  AdminLoading,
-  SectionCard,
-  SectionHeading,
-  StatusBadge,
-  clientLabel,
-  fmtDate,
-  fmtDateTime,
-} from '../AdminPrimitives'
+import { EmptyState as AdminEmpty, PanelHeading as SectionHeading } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { StatusBadge } from '@/views/admin/parts/StatusBadge'
+import { clientLabel } from '@/utils/clients/ClientUtility'
+import { formatDate as fmtDate, formatDateTime as fmtDateTime } from '@/utils/dates/DateTimeUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import { FormError } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
 import ProgressReview from './ProgressReview'
 import CoachThread from './CoachThread'
 import PlanQuickEditor from './PlanQuickEditor'

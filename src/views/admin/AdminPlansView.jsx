@@ -3,18 +3,16 @@ import { Dumbbell, Loader2, Pencil, Plus, Save, Trash2, X } from 'lucide-react'
 import { Button, Field, Input, MicroLabel, Select, Textarea } from '@deluxfit/ds'
 import { deletePlan, getClientPlans, listClients, savePlan } from '@/services/admin/AdminService'
 import { useConfirm } from '@/hooks/confirmations/useConfirm'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 import { deleteProgramPrompt } from '../../constants/admin/ConfirmationConstants'
-import {
-  AdminEmpty,
-  AdminLoading,
-  ClientSelect,
-  SectionCard,
-  SectionHeading,
-  StatusBadge,
-  clientLabel,
-  fmtDate,
-} from './parts/AdminPrimitives'
+import { EmptyState as AdminEmpty, PanelHeading as SectionHeading } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { ClientSelect } from '@/views/admin/parts/ClientSelect'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { StatusBadge } from '@/views/admin/parts/StatusBadge'
+import { clientLabel } from '@/utils/clients/ClientUtility'
+import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 /** Writes go through the staff-only `upsert-plan` edge function. */

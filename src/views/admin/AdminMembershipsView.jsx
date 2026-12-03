@@ -8,19 +8,17 @@ import {
   removeMembership,
 } from '@/services/admin/AdminService'
 import { useConfirm } from '@/hooks/confirmations/useConfirm'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 import { removeMembershipPrompt } from '../../constants/admin/ConfirmationConstants'
-import {
-  SectionCard,
-  SectionHeading,
-  AdminEmpty,
-  AdminLoading,
-  StatusBadge,
-  ClientSelect,
-  clientLabel,
-  fmtDate,
-  mapById,
-} from './parts/AdminPrimitives'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { PanelHeading as SectionHeading, EmptyState as AdminEmpty } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { StatusBadge } from '@/views/admin/parts/StatusBadge'
+import { ClientSelect } from '@/views/admin/parts/ClientSelect'
+import { clientLabel } from '@/utils/clients/ClientUtility'
+import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
+import { mapById } from '@/utils/collections/CollectionUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const PRODUCTS = ['membership', 'coaching']

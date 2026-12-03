@@ -7,7 +7,7 @@ import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'
 import { nextIsAllowedForRole, roleLandingPath } from '@/utils/auth/RoleUtility'
 import { useLocation } from '@/hooks/routes/useLocation'
-import { FormError } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
 
 export default function LoginView() {
   const { auth, forms } = useContent()
