@@ -1,6 +1,6 @@
 import { Card, SplitHeading } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { EmptyState, PanelHeading } from '../../views/portal/parts/panels/PanelPrimitives'
 
 /**
  * A client with no coaching entitlement has no plan to show and never will
