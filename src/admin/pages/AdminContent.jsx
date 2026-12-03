@@ -18,7 +18,7 @@ import {
 } from '../../views/admin/parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ContentRow from '../content/ContentRow'
-import ClientAssignList from '../content/ClientAssignList'
+import ClientAssignList from '../../views/admin/parts/content/ClientAssignList'
 import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   ACCESS_LEVEL_OPTIONS,
