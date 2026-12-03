@@ -36,7 +36,7 @@ const COMPONENTS = {
   '/testimonials': lazyChunk(() => import('../../views/company/TestimonialsView')),
   '/contact': lazyChunk(() => import('../../views/company/ContactView')),
   '/privacy': lazyChunk(() => import('../../views/legal/PrivacyView')),
-  '/terms': lazyChunk(() => import('../../pages/legal/Terms')),
+  '/terms': lazyChunk(() => import('../../views/legal/TermsView')),
 }
 
 /*
