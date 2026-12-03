@@ -1,11 +1,8 @@
 import { supabase } from '@/services/supabase/SupabaseService'
 import { invokeOk, resolveSignedUrl } from '@/services/supabase/FunctionService'
 
-/**
- * Data calls for the client portal. Reads return `[]` or `null` instead of
- * throwing when a table is missing or unreachable, so the dashboard shows
- * empty states instead of crashing. Writes throw so the page can show an error.
- */
+// Reads return `[]` or `null` instead of throwing, so the dashboard shows empty states
+// instead of crashing. Writes throw so the page can show an error.
 
 const safeSelect = async query => {
   try {
@@ -72,21 +69,14 @@ export const getMessages = async userId => {
   ).then(rows => rows ?? [])
 }
 
-/**
- * Library items the user is entitled to or assigned (RLS does the filtering).
- * Not filtered by the site language: each file is uploaded once, in whatever
- * language the coach wrote it, so filtering by language would hide it.
- */
+// RLS limits this to what the user may see. Not filtered by site language: each file is
+// uploaded once, in the coach's language, so filtering would hide it.
 export const getContentItems = () =>
   safeSelect(supabase.from('content_items').select('*').order('sort', { ascending: true })).then(
     rows => rows ?? []
   )
 
-/**
- * The client's active nutrition plan (newest first), returned as
- * `{ plan, error }`, so the panel can tell "nothing written yet" apart from a
- * read that failed.
- */
+// Returns `{ plan, error }`, so the panel can tell "nothing written yet" apart from a failed read.
 export const getNutritionPlan = async userId => {
   const { data, error } = await supabase
     .from('nutrition_plans')
@@ -116,10 +106,7 @@ export async function sendMessage({ body, attachmentPath }) {
   return data?.message
 }
 
-/**
- * Upload a message attachment to storage and return its path. Best-effort:
- * throws on failure so the caller can fall back to a text-only message.
- */
+// Throws on failure so the caller can fall back to a text-only message.
 export async function uploadAttachment(userId, file) {
   const path = `${userId}/${Date.now()}-${file.name}`
   const { error } = await supabase.storage.from('message-attachments').upload(path, file)
@@ -138,10 +125,7 @@ export async function uploadProgressPhoto(userId, file) {
 /** Resolve a short-lived signed URL for a private storage object (shared broker with the admin panel). */
 export const getSignedUrl = resolveSignedUrl
 
-/**
- * Derive entitlement booleans from membership rows. Coaching implies access to
- * membership-level (general) content too.
- */
+// Coaching also unlocks everything a membership does.
 export function deriveEntitlements(memberships = []) {
   const active = memberships.filter(row => row.status === 'active')
   const hasCoaching = active.some(row => row.product === 'coaching')

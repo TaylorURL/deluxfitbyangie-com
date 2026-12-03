@@ -1,19 +1,7 @@
 import { supabase } from '@/services/supabase/SupabaseService'
 
-/**
- * The browser never talks to Stripe directly: an edge function holds the secret
- * key and price IDs. When Stripe isn't set up, the function returns
- * `{ configured: false }`, and the app reports that instead of faking a charge.
- *
- * @typedef {'membership'|'coaching'|'single_session'|'live_program'} CheckoutProduct
- */
-
-/**
- * @param {CheckoutProduct} product
- * @param {{ quantity?: number, bookingId?: string }} [options]
- * @returns {Promise<{ status: 'redirecting' } | { status: 'unconfigured', message: string }>}
- * @throws {Error} when the checkout call fails for a reason other than missing config
- */
+// Resolves to status 'redirecting', or 'unconfigured' when Stripe isn't set up, so the app says so
+// instead of faking a charge. Throws on any other failure.
 export async function startCheckout(product, { quantity, bookingId } = {}) {
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const { data, error } = await supabase.functions.invoke('create-checkout', {

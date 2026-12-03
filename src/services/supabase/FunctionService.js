@@ -1,12 +1,7 @@
 import { supabase } from '@/services/supabase/SupabaseService'
 
-// The shared call and signed-URL helpers behind the portal and coach dashboard data calls.
-
-/**
- * Error for a request that never reached the server, so nothing was written.
- * It replaces the SDK's "Failed to send a request to the Edge Function", which
- * means nothing to the person using the app.
- */
+// A request that never reached the server, so nothing was written. Replaces the SDK's
+// "Failed to send a request to the Edge Function", which means nothing to the user.
 export class ConnectionLostError extends Error {
   constructor() {
     super('The connection dropped before this finished sending. Nothing was saved — try again.')
@@ -19,11 +14,7 @@ export function isConnectionLost(error) {
   return error instanceof ConnectionLostError
 }
 
-/**
- * @param {string} name - the edge function name (e.g. 'log-progress')
- * @param {unknown} body - the request body (JSON or FormData)
- * @param {string} [fallbackMessage] - error text when the server sends none
- */
+// Returns the function's data, or throws its error message (`fallbackMessage` when it sends none).
 export async function invokeOk(name, body, fallbackMessage = `${name} failed`) {
   const { data, error } = await supabase.functions.invoke(name, { body })
   if (error) {
@@ -41,11 +32,8 @@ export async function invokeOk(name, body, fallbackMessage = `${name} failed`) {
   return data
 }
 
-/**
- * Resolve a short-lived signed URL for a private storage object via the
- * `signed-url` edge function, which authorizes the caller before signing.
- * Returns null on any failure so callers can degrade gracefully.
- */
+// The `signed-url` function checks the caller before signing. Returns null on any failure,
+// so callers can show the page without the file.
 export async function resolveSignedUrl(bucket, path) {
   if (!path) return null
   try {

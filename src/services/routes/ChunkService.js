@@ -1,10 +1,5 @@
-/*
- * Each deploy replaces the hashed chunk files, so a visitor still on the old
- * build can ask for a file that no longer exists. A failed `import()` inside
- * `lazy` unmounts the whole page. A retry covers a network blip; if the file
- * is really gone, reload once to get the current build. Only once, so a reload
- * that doesn't help can't loop.
- */
+// A deploy replaces the hashed chunk files, so a visitor on the old build can ask for a file that is gone.
+// A retry covers a network blip; if the file really is gone, reload once (only once, so it can't loop).
 
 import { lazy } from 'react'
 
@@ -16,34 +11,19 @@ const RELOAD_WINDOW_MS = 30000
 
 const RETRY_DELAY_MS = 600
 
-/*
- * The error each browser gives when a module request returns something that
- * isn't a module. The message is the only clue: it's a plain TypeError. Safari
- * names the MIME type, `text/html`, because missing paths are answered with
- * `index.html`.
- */
+// Each browser's message when a module request gets back something that isn't a module. The
+// message is the only clue, since it's a plain TypeError.
 const CHUNK_FAILURE =
   /dynamically imported module|importing a module script failed|valid javascript mime type|failed to load module script|failed to fetch/i
 
-/**
- * Whether an error is a module the browser could not load, rather than one the
- * module threw once it was running.
- *
- * @param {unknown} error
- * @returns {boolean}
- */
+// True for a module the browser couldn't load, not an error the module threw while running.
 export function isChunkLoadError(error) {
   const message = String((error && error.message) || error || '')
   return CHUNK_FAILURE.test(message)
 }
 
-/**
- * Reload the page, at most once per visit per window. Returns whether the
- * reload started. Without storage (some privacy modes) there is no record of
- * a past reload, so it doesn't reload at all, to avoid a loop.
- *
- * @returns {boolean}
- */
+// Returns whether the reload started. Without storage (some privacy modes) there is no record
+// of a past reload, so it never reloads, to avoid a loop.
 export function reloadForCurrentBuild() {
   if (typeof window === 'undefined') return false
   try {
@@ -57,15 +37,8 @@ export function reloadForCurrentBuild() {
   return true
 }
 
-/**
- * Load a chunk: retry once, then reload onto the current build. It wraps the
- * `import()` itself, so it also covers loaders that aren't components (the
- * Spanish content, the auth client), which would otherwise hang forever.
- *
- * @template T
- * @param {() => Promise<T>} load
- * @returns {Promise<T>}
- */
+// Wraps the `import()` itself, so it also covers loaders that aren't components
+// (the Spanish content, the auth client).
 export function importChunk(load) {
   return load().catch(error => {
     if (!isChunkLoadError(error)) throw error
@@ -78,12 +51,6 @@ export function importChunk(load) {
   })
 }
 
-/**
- * `React.lazy` over `importChunk`.
- *
- * @param {() => Promise<{ default: import('react').ComponentType }>} load
- * @returns {import('react').LazyExoticComponent<import('react').ComponentType>}
- */
 export function lazyChunk(load) {
   return lazy(() => importChunk(load))
 }

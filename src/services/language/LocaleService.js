@@ -1,9 +1,5 @@
-/*
- * The languages the site ships. To add one: write its content file, add it
- * here with a loader, and add a tab to LanguageSwitcher. Only the default
- * language is in the entry bundle; each other one is its own chunk, loaded when
- * a visitor picks it.
- */
+// To add a language: write its content file, add it here with a loader, and add a tab to
+// LanguageSwitcher. Only the default language is in the entry bundle; the rest load on demand.
 
 import en from '../../constants/language/EnglishContentConstants'
 
@@ -26,10 +22,7 @@ export function isSupportedLocale(code) {
   return Object.prototype.hasOwnProperty.call(LOCALES, code)
 }
 
-/**
- * A language's content if its chunk is already loaded, else null. Lets the
- * first screen render without waiting on a request.
- */
+// Null until the language's chunk has loaded. Lets the first screen render without waiting on a request.
 export function loadedContent(code) {
   return resolved[code] ?? null
 }

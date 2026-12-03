@@ -1,11 +1,8 @@
 import { supabase } from '@/services/supabase/SupabaseService'
 import { invokeOk, isConnectionLost, resolveSignedUrl } from '@/services/supabase/FunctionService'
 
-/**
- * Data calls for the coach dashboard. Reads go straight to the tables: the
- * `*_select_staff` RLS policies let staff read every client's rows. Every
- * write goes through a staff-only edge function that checks the role on the server.
- */
+// Reads go straight to the tables, where RLS lets staff read every client's rows. Every write
+// goes through a staff-only edge function that checks the role on the server.
 
 const rows = async query => {
   const { data, error } = await query
@@ -102,9 +99,8 @@ export const getClientAssignments = userId =>
     list.map(row => row.content_id)
   )
 
-// The whole library, in one language-independent list. The authoring form and
-// the portal have to agree on which rows exist, so neither one filters on the
-// `locale` stamp the row carries.
+// Not filtered by `locale`: the authoring form and the portal have to agree on
+// which rows exist, so neither one filters by language.
 export const listContent = () =>
   rows(supabase.from('content_items').select('*').order('sort', { ascending: true }))
 
@@ -140,10 +136,7 @@ export const turnOffPromoCode = id =>
 export const updateBookingStatus = (id, status) =>
   invoke('update-booking', { id, status }).then(d => d.booking)
 
-/**
- * The coach's normal week as `{ 0..6: number[] }`. Every weekday is present,
- * so the editor can draw an empty row for a day off.
- */
+// Every weekday is present, so the editor can draw an empty row for a day off.
 export const getStandingAvailability = async () => {
   const list = await rows(supabase.from('coach_availability').select('weekday, hour'))
   const standing = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }
@@ -171,9 +164,8 @@ export const saveAvailabilityOverride = override =>
 export const removeAvailabilityOverride = date =>
   invoke('upsert-availability', { deleteOverride: date })
 
-// Library files are training videos, so an upload can take minutes and a
-// dropped connection ends it. Retrying is safe only here: a request that never
-// arrived wrote nothing, and each upload gets a fresh id, so nothing lands twice.
+// Video uploads can take minutes, and a dropped connection ends them. Retrying is safe here
+// because each upload gets a fresh id, so nothing lands twice.
 const UPLOAD_ATTEMPTS = 3
 const RETRY_PAUSE_MS = 1500
 
@@ -182,11 +174,7 @@ const pause = ms =>
     setTimeout(resolve, ms)
   })
 
-/**
- * Upload coach media (library video/PDF, message feedback) to the private
- * `library-media` bucket via the staff-only `upload-media` function. Returns
- * { bucket, path }.
- */
+// Returns { bucket, path } in the private `library-media` bucket.
 export async function uploadMedia(file, prefix = 'library') {
   for (let attempt = 1; ; attempt += 1) {
     // The form is rebuilt each time: a body that has already been handed to
