@@ -22,7 +22,7 @@ import {
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import { FormError } from '@/components/forms/FormFeedback'
 import ProgressReview from '../../../../admin/clients/ProgressReview'
-import CoachThread from '../../../../admin/clients/CoachThread'
+import CoachThread from './CoachThread'
 import PlanQuickEditor from '../../../../admin/clients/PlanQuickEditor'
 import NutritionQuickEditor from '../../../../admin/clients/NutritionQuickEditor'
 
