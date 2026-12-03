@@ -1,12 +1,8 @@
 /**
- * DATE/TIME FORMATTING — formatters shared by the admin panel and the member
- * portal. Both guard null/empty input with an em dash so callers can pass raw
- * row values straight through. Pass an `options` object to vary the parts shown
- * (e.g. add a weekday).
- *
- * A stored timestamp is an instant, and the hour a person reads off it belongs
- * to the studio. Angie and a member in another zone otherwise read two
- * different times off one booking.
+ * Date and time formatters for the coach dashboard and the client portal. Both
+ * return an em dash for null or empty input, so callers can pass raw row
+ * values. Times are shown in the studio's time zone, so the coach and a client
+ * in another zone see the same time for one booking.
  */
 import { ZONE } from '@/utils/dates/TimeZoneUtility'
 
@@ -22,10 +18,8 @@ const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
 
 /**
  * A date like "Jan 5, 2026". Returns "—" for null/empty input.
- *
- * A bare `YYYY-MM-DD` is a square on a calendar rather than a moment, so it is
- * read and written out of UTC and lands on the square it came from. Moved into
- * a zone instead, it renders as the day before.
+ * A bare `YYYY-MM-DD` is read and written in UTC; converted to a local zone it
+ * would show as the day before.
  */
 export function formatDate(value, options = DATE_OPTIONS) {
   if (!value) return '—'
