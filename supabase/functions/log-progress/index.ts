@@ -1,7 +1,6 @@
-// log-progress
 // POST { entryDate, weight?, bodyFat?, notes?, photoPath?, measurements? }
-// Auth REQUIRED. Inserts a progress_entries row for the calling user.
-// `measurements` is a free-form { label: value } map (e.g. { waist: 30 }).
+// Needs a signed-in caller. Adds a progress_entries row for the caller.
+// `measurements` is any { label: value } map (e.g. { waist: 30 }).
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
@@ -20,7 +19,6 @@ Deno.serve(async req => {
     auth: { persistSession: false },
   })
 
-  // Auth required.
   const authHeader = req.headers.get('Authorization')
   if (!authHeader?.startsWith('Bearer ')) {
     return json({ ok: false, error: 'Unauthorized' }, 401)

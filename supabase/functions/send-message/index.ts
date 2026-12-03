@@ -1,7 +1,6 @@
-// send-message
 // POST { body, attachmentPath? }
-// Auth REQUIRED. Upserts the caller's conversation (one per user) then inserts a
-// message with sender='client'.
+// Needs a signed-in caller. Creates the caller's conversation if needed (one
+// per user), then adds a sender='client' message.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
@@ -20,7 +19,6 @@ Deno.serve(async req => {
     auth: { persistSession: false },
   })
 
-  // Auth required.
   const authHeader = req.headers.get('Authorization')
   if (!authHeader?.startsWith('Bearer ')) {
     return json({ ok: false, error: 'Unauthorized' }, 401)

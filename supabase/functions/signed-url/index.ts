@@ -1,13 +1,9 @@
-// signed-url
 // POST { bucket, path }
-// Auth REQUIRED. The single media-access broker for the portal. Returns a
-// short-lived signed URL for a private object ONLY when the caller is allowed
-// to see it:
-//   * staff  → any object in a known bucket.
-//   * client → their own upload (path under <uid>/), an attachment on a message
-//              in their conversation, or content media assigned/entitled to them.
-// This keeps the private buckets locked down while still letting clients view
-// exactly what belongs to them — the storage analogue of the table RLS.
+// Needs a signed-in caller. The only way the portal opens a private file.
+// Returns a short-lived signed URL only when the caller may see the file:
+//   * staff  -> any file in a known bucket.
+//   * client -> their own upload (under <uid>/), an attachment on a message in
+//               their conversation, or library media assigned or entitled to them.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireUser, serviceClient } from '../_shared/services/auth/AuthService.ts'

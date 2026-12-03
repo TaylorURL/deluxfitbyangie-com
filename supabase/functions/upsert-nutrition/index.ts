@@ -1,8 +1,7 @@
-// upsert-nutrition
 // POST { id?, userId, title?, calorieTarget?, proteinG?, carbsG?, fatG?,
 //        mealStructure?, resources?, notes?, status?, delete? }
-// Auth REQUIRED + staff only. Creates, updates, or deletes a client's
-// personalized nutrition plan (a `nutrition_plans` row).
+// Staff only; needs a signed-in caller. Creates, updates or deletes a client's
+// nutrition plan (a `nutrition_plans` row).
 //   mealStructure: array of { meal, suggestion }
 //   resources:     array of { label, url }
 

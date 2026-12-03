@@ -1,11 +1,10 @@
-// upsert-content
 // POST { id?, title, description?, category, mediaType, url?, mediaPath?,
 //        accessLevel?, locale?, sort?, program?, week?, day?,
 //        assignedUserIds?, delete? }
-// Auth REQUIRED + staff only. Creates / updates / deletes a library item and
-// syncs its per-client assignments. `mediaPath` is a key in the private
-// `library-media` bucket (uploaded via `upload-media`); `url` is an external
-// link. One of the two should be set.
+// Staff only; needs a signed-in caller. Creates, updates or deletes a library
+// item and updates which clients it is assigned to. Set one of `mediaPath`
+// (a file in the private `library-media` bucket, sent by `upload-media`) or
+// `url` (an outside link).
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
@@ -64,9 +63,8 @@ Deno.serve(async req => {
     ? payload.accessLevel
     : 'coaching'
 
-  // Program / week / day place an item inside a structured program; all three
-  // are optional, and an item without them is a standalone resource that the
-  // library lists on its own.
+  // Program, week and day place an item inside a program. All three are
+  // optional; an item without them is listed on its own.
   const toPosition = (value: unknown): number | null => {
     const n = Number(value)
     return Number.isInteger(n) && n > 0 ? n : null

@@ -1,9 +1,8 @@
-// upload-media
 // POST multipart/form-data { file, prefix? }
-// Auth REQUIRED + staff only. Uploads coach media (library videos, PDFs,
-// message video feedback) to the private `library-media` bucket and returns its
-// storage path. The path is then stored on a content_items.media_path or a
-// messages.attachment_path and served to clients via `signed-url`.
+// Staff only; needs a signed-in caller. Uploads coach media (library videos,
+// PDFs, video feedback) to the private `library-media` bucket and returns its
+// path. That path is saved on content_items.media_path or
+// messages.attachment_path, and clients open it through `signed-url`.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

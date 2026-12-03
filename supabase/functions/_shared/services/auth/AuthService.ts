@@ -1,9 +1,5 @@
-// Shared auth helpers for edge functions.
-//
-// Every privileged write runs with the service-role key (which bypasses RLS),
-// so the function itself MUST authenticate and authorize the caller. These
-// helpers centralise that check so each function stays a thin, declarative
-// handler.
+// The service-role key skips RLS, so every function must check who is calling
+// before it writes. These helpers make that check.
 
 import { createClient, type SupabaseClient } from 'jsr:@supabase/supabase-js@2'
 

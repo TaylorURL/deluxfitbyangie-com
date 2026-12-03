@@ -1,4 +1,3 @@
-// Shared CORS headers and JSON response helper for all edge functions.
 
 export const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -6,9 +5,7 @@ export const corsHeaders = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
-/**
- * Build a JSON Response with CORS headers applied.
- */
+/** A JSON Response with the CORS headers set. */
 export function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
