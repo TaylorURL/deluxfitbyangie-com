@@ -1,8 +1,4 @@
-/* eslint-disable react-refresh/only-export-components --
- * The hook and the provider are one thing: `useConfirm` is how a call site
- * asks the provider a question, and splitting them apart to satisfy an HMR
- * heuristic would put half a mechanism in each of two files. */
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AlertTriangle } from 'lucide-react'
 import { Button, Panel, cn } from '@deluxfit/ds'
@@ -21,13 +17,7 @@ import { Button, Panel, cn } from '@deluxfit/ds'
  * The safe answer holds focus when the dialog opens and Escape takes it, so
  * the fastest thing a hand can do is the thing that changes nothing.
  */
-const ConfirmContext = createContext(null)
-
-export function useConfirm() {
-  const confirm = useContext(ConfirmContext)
-  if (!confirm) throw new Error('useConfirm needs a ConfirmProvider above it')
-  return confirm
-}
+export const ConfirmContext = createContext(null)
 
 export function ConfirmProvider({ children }) {
   const [request, setRequest] = useState(null)
