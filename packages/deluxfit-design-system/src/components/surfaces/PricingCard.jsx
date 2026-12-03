@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { ArrowRight, Check } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { SplitHeading } from '../typography/SplitHeading'
 import { Badge } from '../typography/Badge'
 import { Button } from '../controls/Button'

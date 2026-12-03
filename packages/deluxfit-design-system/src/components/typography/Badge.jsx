@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 const badgeVariants = cva(
   'inline-flex items-center gap-1.5 whitespace-nowrap rounded-df-full font-700 uppercase tracking-[0.1em] leading-none',

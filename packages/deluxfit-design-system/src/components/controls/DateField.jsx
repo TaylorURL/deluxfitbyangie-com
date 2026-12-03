@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { FIELD_EDGE, FIELD_SURFACE } from '../../lib/field'
 
 /**

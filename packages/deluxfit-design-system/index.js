@@ -12,7 +12,7 @@
  */
 import './src/styles/tokens.css'
 
-export * from './src/lib/cn'
+export * from './src/utils/classes/ClassNameUtility'
 export * from './src/lib/tokens'
 export * from './src/components'
 export * from './src/components/layout'

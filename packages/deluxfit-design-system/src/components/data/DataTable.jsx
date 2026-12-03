@@ -1,5 +1,5 @@
 import { AlertCircle } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 import { Skeleton } from '../feedback/Skeleton'
 

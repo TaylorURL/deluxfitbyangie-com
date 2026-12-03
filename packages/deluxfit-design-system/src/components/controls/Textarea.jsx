@@ -1,6 +1,6 @@
 import { forwardRef, useCallback, useLayoutEffect, useRef } from 'react'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { FIELD_EDGE, FIELD_SURFACE } from '../../lib/field'
 
 const textareaVariants = cva([FIELD_SURFACE, 'px-3.5 py-3 leading-relaxed'].join(' '), {

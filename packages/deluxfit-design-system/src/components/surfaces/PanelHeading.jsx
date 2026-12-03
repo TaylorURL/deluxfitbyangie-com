@@ -1,5 +1,5 @@
 import { Badge } from '../typography/Badge'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { SplitHeading } from '../typography/SplitHeading'
 
 /**

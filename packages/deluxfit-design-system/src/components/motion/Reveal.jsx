@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
  * Content that arrives as it is scrolled to — and, with `onMount`, content

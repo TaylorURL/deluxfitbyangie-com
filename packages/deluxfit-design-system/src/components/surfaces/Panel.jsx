@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
  * The step above a card: a form, a calendar, a sheet of controls — something

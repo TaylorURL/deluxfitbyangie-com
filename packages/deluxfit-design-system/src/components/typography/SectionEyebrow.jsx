@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
  * The word above a section's headline, set as a chip: a hairline pill with a

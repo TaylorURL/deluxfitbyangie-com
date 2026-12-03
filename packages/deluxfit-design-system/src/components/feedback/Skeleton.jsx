@@ -1,4 +1,4 @@
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
  * The one placeholder in the system. Every loading state on the site is built

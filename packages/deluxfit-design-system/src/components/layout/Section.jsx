@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { Container } from './Container'
 import { SectionEyebrow } from '../typography/SectionEyebrow'
 import { SplitHeading } from '../typography/SplitHeading'

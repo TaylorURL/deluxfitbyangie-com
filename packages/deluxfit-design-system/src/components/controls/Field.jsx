@@ -1,6 +1,6 @@
 import { cloneElement, forwardRef, isValidElement, useId } from 'react'
 import { AlertCircle } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 
 /**

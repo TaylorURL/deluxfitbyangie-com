@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { Star } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { Card } from './Card'
 
 /**

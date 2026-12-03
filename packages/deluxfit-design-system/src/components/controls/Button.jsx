@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
  * Every key is a pill. The site's chrome is already round — the floating bar,

@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
  * Elevation is ring-first: the edge is the first thing in every shadow, so a

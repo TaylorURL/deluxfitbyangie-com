@@ -1,6 +1,6 @@
 import { Inbox } from 'lucide-react'
 import { Button } from '../controls/Button'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { SplitHeading } from '../typography/SplitHeading'
 
 /**
