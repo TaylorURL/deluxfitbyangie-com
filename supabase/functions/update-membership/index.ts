@@ -7,7 +7,7 @@
 //   status  ∈ { 'active', 'canceled', 'past_due', 'incomplete' }
 
 import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 const PRODUCTS = ['membership', 'coaching']
 const STATUSES = ['active', 'canceled', 'past_due', 'incomplete']

@@ -11,7 +11,7 @@
 // the only way either table changes.
 
 import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 

@@ -4,7 +4,7 @@
 // admin panel. status ∈ { 'pending', 'confirmed', 'canceled' }.
 
 import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 const STATUSES = ['pending', 'confirmed', 'canceled']
 

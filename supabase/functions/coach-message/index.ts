@@ -6,7 +6,7 @@
 // client reads them through `signed-url`.
 
 import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })

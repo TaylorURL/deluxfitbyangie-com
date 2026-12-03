@@ -10,7 +10,7 @@
 // exactly what belongs to them — the storage analogue of the table RLS.
 
 import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireUser, serviceClient } from '../_shared/auth.ts'
+import { requireUser, serviceClient } from '../_shared/AuthService.ts'
 
 const KNOWN_BUCKETS = ['progress-photos', 'message-attachments', 'library-media']
 const EXPIRES_SECONDS = 60 * 30
