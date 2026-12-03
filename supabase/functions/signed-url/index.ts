@@ -1,16 +1,8 @@
-// signed-url
-// POST { bucket, path }
-// Auth REQUIRED. The single media-access broker for the portal. Returns a
-// short-lived signed URL for a private object ONLY when the caller is allowed
-// to see it:
-//   * staff  → any object in a known bucket.
-//   * client → their own upload (path under <uid>/), an attachment on a message
-//              in their conversation, or content media assigned/entitled to them.
-// This keeps the private buckets locked down while still letting clients view
-// exactly what belongs to them — the storage analogue of the table RLS.
+// POST { bucket, path }, signed-in caller. The only way the portal opens a private file: it returns
+// a short-lived signed URL only when the caller may see the file.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireUser, serviceClient } from '../_shared/auth.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { requireUser, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const KNOWN_BUCKETS = ['progress-photos', 'message-attachments', 'library-media']
 const EXPIRES_SECONDS = 60 * 30
@@ -75,9 +67,8 @@ async function isAllowed(
     .maybeSingle()
   if (msg) return true
 
-  // Library media assigned to, or entitled by, the caller. content_items RLS
-  // already encodes "can this user see this item", so query it with the
-  // caller's identity rather than re-deriving entitlement here.
+  // content_items RLS already decides who may see an item, so query it as the
+  // caller instead of working out access again here.
   const { data: item } = await supabase
     .from('content_items')
     .select('id, access_level')

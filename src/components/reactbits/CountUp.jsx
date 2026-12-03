@@ -60,9 +60,7 @@ export default function CountUp({
     [maxDecimals, separator]
   )
 
-  // A reader who has asked for less motion wants the figure, not the journey
-  // to it, so the value is written once at its destination and the spring is
-  // never started.
+  // With reduced motion, show the final number right away and skip the animation.
   useEffect(() => {
     if (!ref.current) return
     ref.current.textContent = formatValue(

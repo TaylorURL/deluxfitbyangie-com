@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
-import { framePump } from './framePump'
-import { drawsInSoftware } from '@/lib/softwareRenderer'
+import { framePump } from '../../utils/frames/FramePumpUtility'
+import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const vertexShader = `
 attribute vec2 position;
@@ -169,10 +169,8 @@ const Threads = ({
 
     const mesh = new Mesh(gl, { geometry, program })
 
-    // The fragment shader is heavy (per-pixel Perlin noise across many lines), so
-    // its cost scales with the number of rendered pixels. Cap the internal render
-    // resolution to keep large / high-DPI screens smooth; the effect is soft
-    // enough that the downscale is imperceptible.
+    // The shader is heavy and its cost grows with pixel count, so the render size
+    // is capped. The effect is soft enough that the downscale isn't visible.
     const MAX_RENDER_DIM = 1920
     function resize() {
       const { clientWidth, clientHeight } = container
@@ -227,9 +225,7 @@ const Threads = ({
 
       renderer.render({ scene: mesh })
     }
-    // Threads a machine with no GPU would have to draw in software are drawn
-    // once and held: on one of those a frame costs more than the page paints
-    // in the same time.
+    // Without a GPU, draw one frame and stop: each frame would cost more than the page.
     const stopPump = software ? () => {} : framePump(container, draw)
     if (software) draw(0)
 

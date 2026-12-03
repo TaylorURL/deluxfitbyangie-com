@@ -35,7 +35,3 @@ desktop.ini
 
 # Supabase CLI scratch state (link ids, pooler URL)
 supabase/.temp
-
-# Migration SQL is applied straight to Supabase and stays out of the repo;
-# migrations/MIGRATIONS.md is the tracked record of it.
-migrations/*.sql

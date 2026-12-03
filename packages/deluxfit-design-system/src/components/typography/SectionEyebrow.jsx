@@ -1,18 +1,7 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * The word above a section's headline, set as a chip: a hairline pill with a
- * live red dot and the label in small caps.
- *
- * It used to be a rule and a word, which is the quietest possible way to
- * introduce a section and was quiet enough to miss. The chip gives the
- * introduction an object the eye lands on before the headline, and the dot
- * carries the brand red into a section without the headline having to.
- *
- * `tone="accent"` fills the chip for the one section on a page that is the
- * point of the page — the programs, the application.
- */
+// Use `tone="accent"` only for the one section a page is about.
 export const SectionEyebrow = forwardRef(function SectionEyebrow(
   { className, tone = 'neutral', children, ...props },
   ref

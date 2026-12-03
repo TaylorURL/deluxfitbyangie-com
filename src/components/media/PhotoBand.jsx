@@ -1,23 +1,8 @@
 import { cn } from '@deluxfit/ds'
-import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
+import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * A photograph run the full width of the page between two sections. It is
- * duotoned toward the brand: the colour is pulled most of the way out and a
- * crimson wash is laid back over the shadows, so a band from the gym shoot and
- * a band from the studio shoot read as one series rather than two lighting
- * setups. The scrim at each edge is what lets the section above end and the
- * section below begin on the same black.
- *
- * @param {object} props
- * @param {string} props.src - image source path
- * @param {string} props.alt - accessible image description
- * @param {string} [props.objectPosition] - tailwind object-position class (e.g. 'object-[50%_30%]')
- * @param {('short'|'tall')} [props.height]
- * @param {boolean} [props.priority] - set when the band is the first image on
- *   the route, so the largest paint is not waiting to be discovered
- * @param {string} [props.caption] - a short line set over the photograph
- */
+// Tinted toward the brand red so photos from different shoots match. Set `priority` when the
+// band is the page's first image, so the largest paint isn't delayed.
 export default function PhotoBand({
   src,
   alt,

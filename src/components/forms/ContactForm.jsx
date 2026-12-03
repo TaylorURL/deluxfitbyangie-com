@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { ArrowRight, Loader2, Mail, User } from 'lucide-react'
 import { Button, Field, Input, Panel, Select, Textarea } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
-import { useFormSubmission } from './useFormSubmission'
+import { useContent } from '@/hooks/language/useContent'
+import { useFormSubmission } from '../../hooks/forms/useFormSubmission'
 import { FormError, FormSuccess } from './FormFeedback'
 
 const INITIAL_VALUES = { name: '', email: '', topic: '', message: '' }
@@ -34,7 +34,7 @@ export default function ContactForm() {
     try {
       await submit(values)
     } catch {
-      /* surfaced via hook */
+      /* useFormSubmission shows the error. */
     }
   }
 

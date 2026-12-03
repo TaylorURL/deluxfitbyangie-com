@@ -1,22 +1,9 @@
 import { forwardRef } from 'react'
 import { Star } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { Card } from './Card'
 
-/**
- * A client's words, with the figure they earned set above them in the display
- * face. The quote takes the one serif on the site: a reader expects a
- * different voice from the person speaking, and the italic didone is that
- * voice.
- *
- * @param {object} props
- * @param {string} props.quote
- * @param {string} props.name
- * @param {string} [props.metric] - oversized headline result (e.g. "−28 lbs")
- * @param {string} [props.result] - the supporting outcome line under the name
- * @param {string} [props.avatar] - image URL
- * @param {number} [props.rating=5] - star count (1–5)
- */
+// The quote is the only text on the site set in the serif.
 export const Testimonial = forwardRef(function Testimonial(
   { className, quote, name, metric, result, avatar, rating = 5, ...props },
   ref

@@ -1,13 +1,8 @@
-// upsert-nutrition
-// POST { id?, userId, title?, calorieTarget?, proteinG?, carbsG?, fatG?,
-//        mealStructure?, resources?, notes?, status?, delete? }
-// Auth REQUIRED + staff only. Creates, updates, or deletes a client's
-// personalized nutrition plan (a `nutrition_plans` row).
-//   mealStructure: array of { meal, suggestion }
-//   resources:     array of { label, url }
+// POST a client's nutrition plan, staff only. `mealStructure` is an array of { meal, suggestion };
+// `resources` is an array of { label, url }.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const toInt = (value: unknown): number | null => {
   if (value === null || value === undefined || value === '') return null

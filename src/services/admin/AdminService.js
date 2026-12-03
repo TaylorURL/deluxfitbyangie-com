@@ -1,0 +1,196 @@
+import { supabase } from '@/services/supabase/SupabaseService'
+import { invokeOk, isConnectionLost, resolveSignedUrl } from '@/services/supabase/FunctionService'
+
+// Reads go straight to the tables, where RLS lets staff read every client's rows. Every write
+// goes through a staff-only edge function that checks the role on the server.
+
+const rows = async query => {
+  const { data, error } = await query
+  if (error) throw new Error(error.message)
+  return data ?? []
+}
+
+const one = async query => {
+  const { data, error } = await query
+  if (error) throw new Error(error.message)
+  return data ?? null
+}
+
+/** Invoke a staff edge function and unwrap the { ok, ... } envelope. */
+const invoke = (fn, body) => invokeOk(fn, body)
+
+export const listClients = () =>
+  rows(
+    supabase
+      .from('profiles')
+      .select('id, full_name, email, role, created_at')
+      .eq('role', 'client')
+      .order('created_at', { ascending: false })
+  )
+
+export const listStaff = () =>
+  rows(
+    supabase
+      .from('profiles')
+      .select('id, full_name, email, role, created_at')
+      .eq('role', 'staff')
+      .order('created_at', { ascending: false })
+  )
+
+export const getClientProfile = userId =>
+  one(supabase.from('profiles').select('*').eq('id', userId).maybeSingle())
+
+export const getClientPlans = userId =>
+  rows(
+    supabase
+      .from('plans')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+  )
+
+export const getClientProgress = userId =>
+  rows(
+    supabase
+      .from('progress_entries')
+      .select('*')
+      .eq('user_id', userId)
+      .order('entry_date', { ascending: false })
+  )
+
+export const getClientNutrition = userId =>
+  rows(
+    supabase
+      .from('nutrition_plans')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+  )
+
+export const getClientMemberships = userId =>
+  rows(supabase.from('memberships').select('*').eq('user_id', userId))
+
+export const getClientBookings = userId =>
+  rows(
+    supabase
+      .from('bookings')
+      .select('*')
+      .eq('user_id', userId)
+      .order('slot_start', { ascending: false })
+  )
+
+/** A client's full message thread (oldest first), resolving the conversation. */
+export const getClientMessages = async userId => {
+  const conversation = await one(
+    supabase.from('conversations').select('id').eq('user_id', userId).maybeSingle()
+  )
+  if (!conversation?.id) return []
+  return rows(
+    supabase
+      .from('messages')
+      .select('*')
+      .eq('conversation_id', conversation.id)
+      .order('created_at', { ascending: true })
+  )
+}
+
+export const getClientAssignments = userId =>
+  rows(supabase.from('content_assignments').select('content_id').eq('user_id', userId)).then(list =>
+    list.map(row => row.content_id)
+  )
+
+// Not filtered by `locale`: the authoring form and the portal have to agree on
+// which rows exist, so neither one filters by language.
+export const listContent = () =>
+  rows(supabase.from('content_items').select('*').order('sort', { ascending: true }))
+
+export const listAllBookings = () =>
+  rows(supabase.from('bookings').select('*').order('slot_start', { ascending: false }))
+
+export const listAllMemberships = () =>
+  rows(supabase.from('memberships').select('*').order('updated_at', { ascending: false }))
+
+export const savePlan = payload => invoke('upsert-plan', payload).then(d => d.plan)
+export const deletePlan = id => invoke('upsert-plan', { id, delete: true })
+
+export const saveNutrition = payload => invoke('upsert-nutrition', payload).then(d => d.plan)
+export const deleteNutrition = id => invoke('upsert-nutrition', { id, delete: true })
+
+export const saveContent = payload => invoke('upsert-content', payload).then(d => d.item)
+export const deleteContent = id => invoke('upsert-content', { id, delete: true })
+
+export const sendCoachMessage = payload => invoke('coach-message', payload).then(d => d.message)
+
+export const saveMembership = payload =>
+  invoke('update-membership', payload).then(d => d.membership)
+export const removeMembership = ({ userId, product }) =>
+  invoke('update-membership', { userId, product, delete: true })
+
+// Promo codes live in Stripe; the function reads and writes them there.
+export const listPromoCodes = () => invoke('promo-codes', { action: 'list' }).then(d => d.codes)
+export const createPromoCode = payload =>
+  invoke('promo-codes', { action: 'create', ...payload }).then(d => d.code)
+export const turnOffPromoCode = id =>
+  invoke('promo-codes', { action: 'turn-off', id }).then(d => d.code)
+
+export const updateBookingStatus = (id, status) =>
+  invoke('update-booking', { id, status }).then(d => d.booking)
+
+// Every weekday is present, so the editor can draw an empty row for a day off.
+export const getStandingAvailability = async () => {
+  const list = await rows(supabase.from('coach_availability').select('weekday, hour'))
+  const standing = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] }
+  for (const row of list) if (standing[row.weekday]) standing[row.weekday].push(row.hour)
+  for (const day of Object.keys(standing)) standing[day].sort((a, b) => a - b)
+  return standing
+}
+
+/** The dates that do something other than their weekday, today onward. */
+export const listAvailabilityOverrides = () =>
+  rows(
+    supabase
+      .from('coach_availability_overrides')
+      .select('*')
+      .gte('override_date', new Date().toISOString().slice(0, 10))
+      .order('override_date', { ascending: true })
+  )
+
+/** Replace the whole standing week. The payload is the grid, not a delta. */
+export const saveStandingAvailability = standing => invoke('upsert-availability', { standing })
+
+export const saveAvailabilityOverride = override =>
+  invoke('upsert-availability', { override }).then(d => d.override)
+
+export const removeAvailabilityOverride = date =>
+  invoke('upsert-availability', { deleteOverride: date })
+
+// Video uploads can take minutes, and a dropped connection ends them. Retrying is safe here
+// because each upload gets a fresh id, so nothing lands twice.
+const UPLOAD_ATTEMPTS = 3
+const RETRY_PAUSE_MS = 1500
+
+const pause = ms =>
+  new Promise(resolve => {
+    setTimeout(resolve, ms)
+  })
+
+// Returns { bucket, path } in the private `library-media` bucket.
+export async function uploadMedia(file, prefix = 'library') {
+  for (let attempt = 1; ; attempt += 1) {
+    // The form is rebuilt each time: a body that has already been handed to
+    // fetch cannot be sent a second time.
+    const form = new FormData()
+    form.append('file', file, file.name)
+    form.append('prefix', prefix)
+    try {
+      const data = await invokeOk('upload-media', form, 'Upload failed')
+      return { bucket: data.bucket, path: data.path }
+    } catch (error) {
+      if (attempt >= UPLOAD_ATTEMPTS || !isConnectionLost(error)) throw error
+      await pause(RETRY_PAUSE_MS * attempt)
+    }
+  }
+}
+
+/** Resolve a signed URL for a private object (shared broker with the portal). */
+export const signedUrl = resolveSignedUrl

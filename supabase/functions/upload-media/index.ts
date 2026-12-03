@@ -1,12 +1,8 @@
-// upload-media
-// POST multipart/form-data { file, prefix? }
-// Auth REQUIRED + staff only. Uploads coach media (library videos, PDFs,
-// message video feedback) to the private `library-media` bucket and returns its
-// storage path. The path is then stored on a content_items.media_path or a
-// messages.attachment_path and served to clients via `signed-url`.
+// POST multipart/form-data { file, prefix? }, staff only. Returns the file's path in the private
+// `library-media` bucket; clients open it through `signed-url`.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const BUCKET = 'library-media'
 const MAX_BYTES = 500 * 1024 * 1024

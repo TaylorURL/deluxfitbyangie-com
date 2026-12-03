@@ -1,20 +1,11 @@
-// stripe-webhook
-// POST (raw body). Verifies the Stripe-Signature header with Web Crypto
-// (constructEvent-style HMAC SHA256) and upserts memberships rows in response to:
-//   * checkout.session.completed
-//   * customer.subscription.updated
-//   * customer.subscription.deleted
-//
-// If STRIPE_WEBHOOK_SECRET is missing, returns { configured:false } (200).
+// Stripe calls this with the raw body; it checks the Stripe-Signature header before updating memberships.
+// Without STRIPE_WEBHOOK_SECRET it returns { configured:false } (200).
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
-// Fallback used only when the subscription carries no `product` metadata, so a
-// subscription created outside the checkout flow still resolves to a product.
-// Reads the same STRIPE_PRICE_* env vars create-checkout sends the customer to;
-// point either function at a different price and this mapping goes silently
-// null, which downstream reads as "not a membership".
+// For a subscription made outside checkout, with no `product` metadata. If these STRIPE_PRICE_*
+// variables differ from create-checkout's, it returns null and the subscription counts as no membership.
 function productFromPriceId(priceId?: string | null): string | null {
   if (!priceId) return null
   if (priceId === Deno.env.get('STRIPE_PRICE_MEMBERSHIP')) return 'membership'
@@ -22,7 +13,7 @@ function productFromPriceId(priceId?: string | null): string | null {
   return null
 }
 
-// Map a Stripe subscription status to our memberships.status enum.
+// Map a Stripe subscription status to the memberships.status values.
 function mapStatus(stripeStatus?: string): string {
   switch (stripeStatus) {
     case 'active':
@@ -54,10 +45,7 @@ function toHex(buf: ArrayBuffer): string {
     .join('')
 }
 
-/**
- * Verify a Stripe webhook signature (constructEvent-style) using Web Crypto.
- * Returns the parsed event on success, or null on failure.
- */
+// Stripe's constructEvent, done with Web Crypto. Returns the parsed event, or null if the signature fails.
 async function verifyAndParse(
   payload: string,
   sigHeader: string | null,
@@ -207,8 +195,8 @@ Deno.serve(async req => {
       }
     }
   } catch (e) {
-    // Log and still 200 so Stripe does not hammer retries on a transient error
-    // we have already recorded; surface the message for debugging.
+    // Log it and still return 200, so Stripe doesn't keep retrying an error that
+    // is already recorded.
     console.error('stripe-webhook handler error:', e)
     return json({ received: true, warning: String(e) }, 200)
   }

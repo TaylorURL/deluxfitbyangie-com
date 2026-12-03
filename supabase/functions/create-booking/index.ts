@@ -1,16 +1,13 @@
-// create-booking
-// POST { service, slotStart (ISO), trainingFocus, fitnessGoal, guestName?, guestEmail? }
-// Auth optional: if a valid bearer token is present, the booking is attached to
-// that user. Computes slot_end = slotStart + 60min. The bookings table has a
-// partial unique index preventing double-booking; a 23505 conflict -> 409.
+// POST { service, slotStart (ISO), trainingFocus, fitnessGoal, guestName?, guestEmail? }. Sign-in is
+// optional; a signed-in booking is tied to that user. A unique index stops double bookings.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
 const SLOT_MINUTES = 60
 
-// The confirmation mail is HTML, so every value read off the request body has to
-// be neutralised before it is interpolated. Resend renders what it is handed.
+// The confirmation email is HTML and Resend sends it as given, so every value
+// from the request is escaped before it goes in.
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -63,7 +60,6 @@ Deno.serve(async req => {
   }
   const end = new Date(start.getTime() + SLOT_MINUTES * 60 * 1000)
 
-  // Auth is optional — attach the user_id when a valid bearer is supplied.
   let userId: string | null = null
   const authHeader = req.headers.get('Authorization')
   if (authHeader?.startsWith('Bearer ')) {
@@ -99,8 +95,7 @@ Deno.serve(async req => {
     return json({ ok: false, error: error.message }, 400)
   }
 
-  // Confirmation mail is opt-in per environment: with no key the booking still
-  // succeeds and the guest simply gets no email.
+  // Without RESEND_API_KEY the booking still succeeds; the guest just gets no email.
   const resendKey = Deno.env.get('RESEND_API_KEY')
   if (resendKey) {
     const to = guestEmail ?? booking?.guest_email

@@ -1,12 +1,8 @@
-// invite-user
-// POST { email, fullName?, role }   role ∈ {'client','staff'}
-// Auth REQUIRED. The caller's profile must have role='staff'. Only staff may
-// grant role='staff'. Sends a Supabase Auth invite email (admin API) with
-// raw_user_meta_data.role pre-populated, so the handle_new_user() trigger
-// stamps the new profile with the correct role on first sign-in.
+// POST { email, fullName?, role }, staff only. The invite carries the role in its metadata, so the
+// handle_new_user() trigger gives the new profile that role on first sign-in.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
 type Payload = {
   email?: string
@@ -28,7 +24,6 @@ Deno.serve(async req => {
     auth: { persistSession: false },
   })
 
-  // Caller must be authenticated.
   const authHeader = req.headers.get('Authorization')
   if (!authHeader?.startsWith('Bearer ')) {
     return json({ ok: false, error: 'Unauthorized' }, 401)
@@ -40,7 +35,6 @@ Deno.serve(async req => {
   }
   const callerId = userData.user.id
 
-  // Caller must have role='staff' on their profile.
   const { data: callerProfile, error: callerProfileError } = await supabase
     .from('profiles')
     .select('role')
@@ -70,15 +64,13 @@ Deno.serve(async req => {
   if (role !== 'client' && role !== 'staff') {
     return json({ ok: false, error: "Role must be 'client' or 'staff'" }, 400)
   }
-  // (Currently redundant since callers are already staff, but kept explicit so
-  // tightening caller eligibility later doesn't accidentally allow non-staff
-  // to grant staff.)
+  // Callers are already staff, so this check can't fail today. It stays so that
+  // letting non-staff call this later can't let them create staff.
   if (role === 'staff' && callerProfile.role !== 'staff') {
     return json({ ok: false, error: "Only staff may grant the 'staff' role" }, 403)
   }
 
-  // Optional redirect target. Falls back to the request origin's reset page so
-  // the invitee lands on the password-set screen after clicking the email.
+  // The invite link opens this site's update-password page, where the invitee sets a password.
   const origin = req.headers.get('Origin') ?? new URL(req.url).origin
   const redirectTo = `${origin}/update-password`
 

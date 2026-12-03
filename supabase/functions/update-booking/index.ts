@@ -1,10 +1,7 @@
-// update-booking
-// POST { id, status }
-// Auth REQUIRED + staff only. Lets Angie confirm or cancel a booking from the
-// admin panel. status ∈ { 'pending', 'confirmed', 'canceled' }.
+// POST { id, status }, staff only; status is 'pending', 'confirmed' or 'canceled'.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const STATUSES = ['pending', 'confirmed', 'canceled']
 

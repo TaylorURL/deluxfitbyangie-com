@@ -1,10 +1,8 @@
-// upsert-plan
-// POST { id?, userId, title, summary?, status?, content?, delete? }
-// Auth REQUIRED + staff only. Creates, updates, or deletes a client's workout
-// program (a `plans` row). `content` is free-form JSON (e.g. { weeks: [...] }).
+// POST { id?, userId, title, summary?, status?, content?, delete? }, staff only.
+// `content` is any JSON, such as { weeks: [...] }.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })

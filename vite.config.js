@@ -1,21 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
-import { ROUTE_PATHS } from './src/router/paths.js'
+import { ROUTE_PATHS } from './src/constants/routes/RoutePathConstants.js'
 import { readFileSync } from 'node:fs'
 
 const { version } = JSON.parse(readFileSync('./package.json', 'utf8'))
 
 const SITE_URL = 'https://www.deluxfitbyangie.com'
 
-/**
- * Writes `sitemap.xml` from the router's own path list at build time.
- *
- * A hand-kept sitemap goes stale the first time a route is added and nobody
- * notices, because a stale sitemap looks exactly like a current one. Reading
- * the router means a page that is mounted is published and a page that is not
- * mounted is not — the file tree never gets a vote.
- */
+// Builds sitemap.xml from the route list, so every page the app serves is in it
+// and nothing else is.
 function sitemapPlugin() {
   return {
     name: 'deluxfit-sitemap',
@@ -47,41 +41,29 @@ function sitemapPlugin() {
 
 export default defineConfig({
   plugins: [react(), sitemapPlugin()],
-  /*
-   * The version the attribution rail prints. Reading package.json at config
-   * time keeps one number: a build cannot report a release the manifest does
-   * not carry.
-   */
+  /* The version the attribution rail prints, read from package.json so there is only one version number. */
   define: {
     __BUILD_VERSION__: JSON.stringify(version),
   },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),
-      // Centralized design system — aliased to source so the app consumes it
-      // with no separate build step, exactly as the published package would be.
+      // The design system is used from source, with no build step of its own.
       '@deluxfit/ds': path.resolve(__dirname, 'packages/deluxfit-design-system/index.js'),
     },
   },
   build: {
-    /*
-     * The floor the output is compiled to. Left undeclared the toolchain picks
-     * a baseline older than anything this site's visitors run, and ships the
-     * transforms and polyfills that baseline needs to browsers that have had
-     * the features natively for years.
-     */
+    // Without this, Vite targets much older browsers and ships code modern ones don't need.
     target: ['es2022', 'chrome111', 'edge111', 'firefox111', 'safari16.4'],
     rollupOptions: {
       output: {
         manualChunks: {
-          // Vendor code changes on its own schedule, so each library gets a
-          // chunk that survives an app deploy in the visitor's cache.
+          // Each library gets its own chunk, so it stays cached across app deploys.
           react: ['react', 'react-dom'],
           'framer-motion': ['framer-motion'],
           supabase: ['@supabase/supabase-js'],
-          // The React Bits WebGL backdrops (Aurora / Particles / Threads) pull
-          // in ogl; keep it in its own long-lived chunk so it caches apart from
-          // app code and doesn't bloat the main bundle.
+          // The WebGL backdrops need ogl; its own chunk keeps it cached apart from app
+          // code and out of the main bundle.
           ogl: ['ogl'],
         },
       },

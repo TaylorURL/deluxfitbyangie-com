@@ -15,8 +15,7 @@ export default {
     },
     extend: {
       fontWeight: {
-        // Weights are written numerically across the app (`font-700`), which
-        // Tailwind only accepts as a utility once the numbers are named here.
+        // The app writes weights as numbers (`font-700`); Tailwind needs them named here.
         500: '500',
         600: '600',
         700: '700',

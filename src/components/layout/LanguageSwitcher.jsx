@@ -1,5 +1,6 @@
 import { cn } from '@deluxfit/ds'
-import { useContent, useLanguage } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
+import { useLanguage } from '@/hooks/language/useLanguage'
 
 const SWITCHER_BASE =
   'group/lang inline-flex items-center rounded-df-sm border border-df-border-strong bg-df-surface p-1 transition-colors duration-df-base ease-df-out hover:border-df-border-hover'
@@ -7,11 +8,6 @@ const SWITCHER_BASE =
 const OPTION_BASE =
   'relative inline-flex min-w-[44px] items-center justify-center rounded-df-xs px-3 text-[11px] font-700 uppercase tracking-[0.14em] transition-colors duration-df-fast ease-df-out'
 
-/**
- * @param {object} props
- * @param {'sm'|'md'} [props.size='sm'] - control height
- * @param {boolean} [props.block=false] - stretch full width
- */
 export default function LanguageSwitcher({ size = 'sm', block = false, className }) {
   const { locale, setLocale, locales } = useLanguage()
   const { language } = useContent()

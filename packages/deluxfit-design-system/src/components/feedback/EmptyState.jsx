@@ -1,31 +1,10 @@
 import { Inbox } from 'lucide-react'
 import { Button } from '../controls/Button'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { SplitHeading } from '../typography/SplitHeading'
 
-/**
- * Nothing here yet, said as a state rather than as a blank.
- *
- * It carries the way out where there is one, because an empty panel with no
- * next step reads as a fault in the application rather than as a stage of the
- * work — and on this site an empty panel is usually a thing the reader can go
- * and buy or go and start.
- *
- * The dot grid is the one place on the site a surface shows its own ground:
- * it is what says the box is a place something will be rather than a thing
- * that is.
- *
- * The call to action is a plain anchor. The app intercepts internal clicks at
- * the document and routes them, so a component in the design system does not
- * have to know which router is above it.
- *
- * @param {object} props
- * @param {string} [props.title]
- * @param {string} props.body
- * @param {string} [props.ctaLabel]
- * @param {string} [props.ctaHref]
- * @param {React.ComponentType} [props.icon]
- */
+// The call to action is a plain anchor: the app routes internal clicks itself,
+// so this component doesn't need to know about routing.
 export function EmptyState({ title, body, ctaLabel, ctaHref, icon: Icon = Inbox, className }) {
   return (
     <div
@@ -44,9 +23,7 @@ export function EmptyState({ title, body, ctaLabel, ctaHref, icon: Icon = Inbox,
       >
         <Icon className="h-5 w-5" />
       </span>
-      {/* The stack's own gap spaces the three parts, so a state with no title
-          and a state with no call to action both close up rather than leaving
-          the hole a margin on the surviving part would keep. */}
+      {/* The stack's gap spaces the parts, so a missing title or call to action leaves no hole. */}
       <div className="relative mx-auto flex max-w-md flex-col items-center gap-3">
         {title && <SplitHeading as="p" size="sub" text={title} />}
         <p className="text-[15px] leading-relaxed text-df-text-muted">{body}</p>

@@ -1,17 +1,8 @@
 import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * The step above a card: a form, a calendar, a sheet of controls — something
- * the reader works inside rather than reads. It takes the largest corner in
- * the scale and the card's own ring-first light, so a page can hold both
- * without either being mistaken for the other.
- *
- * It exists so that the six forms on this site stop each describing their own
- * box. Where two files style the same kind of surface differently, one of them
- * is wrong even though both look fine alone.
- */
+// The surface for forms, calendars and controls; every form on the site uses it, so they all share one look.
 const panelVariants = cva('rounded-df-xl bg-df-surface bg-df-surface-gradient', {
   variants: {
     elevation: { flat: 'shadow-df-sm', raised: 'shadow-df-lg' },

@@ -1,14 +1,6 @@
 import { cn } from '@deluxfit/ds'
-import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
+import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * Renders an asymmetric, masonry-style layout that mixes tall portraits with
- * wider action stills, each framed with the same hairline border treatment as
- * FramedPhoto so the gallery feels native to the design system.
- *
- * @param {object} props
- * @param {Array<{src: string, alt: string, span?: ('regular'|'wide'|'tall'), objectPosition?: string}>} props.items
- */
 export default function PhotoGallery({ items, className }) {
   return (
     <div

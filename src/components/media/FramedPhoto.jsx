@@ -1,25 +1,7 @@
 import { cn } from '@deluxfit/ds'
-import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
+import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * A photograph in the site's frame: the image itself under a hairline, and a
- * second frame in the brand red set a step behind it and offset to one
- * corner. The offset frame is what makes a portrait on a black page read as
- * placed rather than dropped — it gives the photograph a shadow in the one
- * colour the site owns.
- *
- * @param {object} props
- * @param {string} props.src - image source path
- * @param {string} props.alt - accessible image description
- * @param {string} [props.aspect] - tailwind aspect-ratio class (e.g. 'aspect-[4/5]')
- * @param {boolean} [props.priority] - set on the frame a visitor sees first.
- *   Deferring the largest paint delays the metric it is measured by, which is
- *   the opposite of what lazy loading is for.
- * @param {string} [props.sizes] - the rendered width, for the candidate the
- *   browser picks before layout runs
- * @param {'left'|'right'} [props.offset='right'] - which way the red frame steps
- * @param {string} [props.caption] - a short label in the lower corner
- */
+// Set `priority` on the first photo a visitor sees, so lazy loading doesn't delay the largest paint.
 export default function FramedPhoto({
   src,
   alt,

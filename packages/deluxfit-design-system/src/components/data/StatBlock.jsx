@@ -1,5 +1,5 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 
 const VALUE_SIZE = {
@@ -7,14 +7,6 @@ const VALUE_SIZE = {
   giant: 'text-[clamp(2.75rem,7vw,6.5rem)]',
 }
 
-/**
- * @param {object} props
- * @param {string} props.value - the headline number (e.g. "500+")
- * @param {string} props.label - what the number measures
- * @param {boolean} [props.accent] - color the value in brand crimson
- * @param {'md'|'giant'} [props.size='md']
- * @param {'left'|'center'} [props.align='center']
- */
 export const StatBlock = forwardRef(function StatBlock(
   { className, value, label, accent = false, size = 'md', align = 'center', ...props },
   ref

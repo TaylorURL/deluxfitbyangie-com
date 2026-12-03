@@ -11,8 +11,8 @@ import {
   Switch,
   Textarea,
 } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
-import { useFormSubmission } from './useFormSubmission'
+import { useContent } from '@/hooks/language/useContent'
+import { useFormSubmission } from '../../hooks/forms/useFormSubmission'
 import { FormError, FormSuccess } from './FormFeedback'
 
 const INITIAL_VALUES = {
@@ -70,7 +70,7 @@ export default function OnlineCoachingApplicationForm() {
     try {
       await submit(values)
     } catch {
-      /* surfaced via hook */
+      /* useFormSubmission shows the error. */
     }
   }
 

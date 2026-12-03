@@ -1,21 +1,6 @@
 #!/usr/bin/env python3
-"""Resize every raster in `public` and write the table the components read.
-
-Run after adding or replacing a photo:
-
-    python3 scripts/images.py
-
-The source files are 1600px wide, which is the width a desktop hero needs and
-roughly four times what a phone does. Each one is resized to the widths
-in `PHOTO_WIDTHS` (or `LOGO_WIDTHS`) and written beside the original as `<name>-<width>.webp`, and
-the table in `src/lib/images.js` is rewritten from what is on disk, so a photo
-with no variants cannot be referenced as though it had them.
-
-The narrowest photo width is for a frame a phone draws at a few hundred points:
-the hero portrait is capped at 15rem, so a phone asks for a little over 400
-device pixels and was handed the 800px file — twice the picture the frame has
-anywhere to put, on the one download the largest paint waits for.
-"""
+"""Run after adding or replacing a photo. Saves smaller copies beside each source and rebuilds the size
+table in src/utils/images/ImageUtility.js from what is on disk, so no photo names a size it lacks."""
 
 from __future__ import annotations
 
@@ -29,48 +14,25 @@ except ImportError:  # pragma: no cover - the failure is the message
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-TABLE = ROOT / "src" / "lib" / "images.js"
+TABLE = ROOT / "src" / "utils" / "images" / "ImageUtility.js"
 PHOTO_WIDTHS = (480, 800, 1200)
 LOGO_WIDTHS = (320, 640)
 ALL_WIDTHS = PHOTO_WIDTHS + LOGO_WIDTHS
 QUALITY = {"photo": 76, "logo": 88}
 
-HEADER = '''/*
- * Every raster the site serves, with the box it occupies and the widths it
- * is offered at.
- *
- * The browser picks a file before layout runs, so the choice is made from
- * `srcset` and `sizes` and from nothing else. A single 1600px file means a
- * 390 point phone downloads the desktop image; the intrinsic dimensions in
- * the same record are what hold the box while it arrives.
- *
- * `scripts/images.py` writes the variants and this table together, so a
- * photo added to `public/brand` without a run of that script is a photo with
- * no small file behind it.
- */
+HEADER = '''// Every image the site serves, with its size and smaller widths, so `srcset` lets a phone download
+// a small file. Written by `scripts/images.py`; run it after adding a photo to `public/brand`.
 const SOURCES = {
 '''
 
 FOOTER = '''}
 
-/**
- * The intrinsic box of a source, so an `img` can declare it and hold its space.
- *
- * @param {string} src - a site-absolute path under `public`
- * @returns {{ width: number, height: number } | undefined}
- */
+// The width and height of a path under `public`, so an `img` can hold its space while it loads.
 export function imageBox(src) {
   return SOURCES[src]
 }
 
-/**
- * A `srcset` offering every variant that is smaller than the original, plus the
- * original itself at its own width.
- *
- * @param {string} src - a site-absolute path under `public`
- * @returns {string | undefined} undefined when the source has no variants, which
- *   leaves the `img` with its single `src` rather than a broken candidate list
- */
+// Undefined when the source has no smaller copies, which leaves the `img` with its single `src`.
 export function imageSrcSet(src) {
   const source = SOURCES[src]
   if (!source) return undefined

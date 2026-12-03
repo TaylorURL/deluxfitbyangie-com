@@ -1,12 +1,8 @@
-// coach-message
-// POST { userId, body?, attachmentPath?, attachmentBucket? }
-// Auth REQUIRED + staff only. Inserts a message with sender='coach' into the
-// target client's conversation (creating it if needed). Coach attachments live
-// in the private `library-media` bucket (uploaded via `upload-media`); the
-// client reads them through `signed-url`.
+// POST { userId, body?, attachmentPath?, attachmentBucket? }, staff only. Coach attachments sit in
+// the private `library-media` bucket (sent by `upload-media`); clients open them through `signed-url`.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
-import { requireStaff, serviceClient } from '../_shared/auth.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })

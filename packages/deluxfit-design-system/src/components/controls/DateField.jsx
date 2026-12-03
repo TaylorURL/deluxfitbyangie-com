@@ -1,16 +1,8 @@
 import { forwardRef } from 'react'
-import { cn } from '../../lib/cn'
-import { FIELD_EDGE, FIELD_SURFACE } from '../../lib/field'
+import { cn } from '../../utils/classes/ClassNameUtility'
+import { FIELD_EDGE, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
-/**
- * A date entered in a log is almost always today, and occasionally yesterday.
- * The picker is still there for the third case, but the two that account for
- * nearly everything are one tap above it rather than four inside it.
- *
- * The chips read as pressed when the field already holds the day they name,
- * so the row doubles as a statement of which day is being logged — which is
- * the question a reader looking at a half-filled form actually has.
- */
+// A logged date is nearly always today or yesterday, so those two are one-tap chips above the picker.
 const dayKey = date =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
     date.getDate()

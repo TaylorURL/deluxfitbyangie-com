@@ -1,20 +1,11 @@
 import { useId } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
 const MotionSpan = motion.span
 
-/**
- * A short, closed set of choices, shown all at once. Where a select hides
- * every option but the chosen one behind a tap, this spends the width to keep
- * them in view, which is the right trade whenever the reader is comparing
- * rather than picking from a list they already know.
- *
- * The selected ground is one element that travels between segments rather than
- * a class that turns on and off, so the eye follows the selection instead of
- * catching it having already moved. It travels on a shared layout id, which is
- * a transform, so the animation never touches layout.
- */
+// The selected background moves between segments on a shared layout id, which
+// animates with a transform and never changes layout.
 export function SegmentedControl({
   className,
   value,

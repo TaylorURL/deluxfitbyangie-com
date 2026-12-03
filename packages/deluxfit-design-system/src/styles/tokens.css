@@ -1,69 +1,18 @@
-/*
- * DeluxFit Design System — tokens & primitives
- *
- * The single, portable source of the DeluxFit visual language: a red/black
- * "gym-luxe" theme — true blacks and charcoals, an aggressive crimson accent,
- * off-white text, a heavy condensed display face for headlines, and a clean
- * sans for body copy.
- *
- * Craft layer
- *
- * Elevation is ring-first. Every raised thing carries a one-pixel edge before
- * it carries any shadow, and the shadow underneath is two soft drops rather
- * than one heavy one. That keeps a card's boundary exactly one pixel however
- * far the light beneath it spreads, and it is what stops a dark interface
- * reading as a stack of smudges. The alternative — a coloured bloom behind
- * every button — makes one control look important and a screen of them look
- * cheap, so the brand red is spent on the fill and the edge, never on a glow.
- *
- * Theming model
- *
- * Every color is a CSS custom property under the `--df-*` namespace. Wrap the
- * tree in an element with the `df-root` class (defaults to the dark theme).
- * The Tailwind preset maps these vars onto `df-*` utilities
- * (`bg-df-surface`, `text-df-text-muted`, `border-df-border-strong`, …) so the
- * tokens are the single source of truth for both CSS and Tailwind.
- *
- * Three surface contexts ship: `dark` (default), `light`, and `gray`. Setting
- * `data-theme` on any element re-scopes every `--df-*` var below it, so a
- * single page can stack alternating panels without rewiring
- * any consumer — they read the same semantic tokens regardless of tone. The
- * crimson brand red is the through-line: a deeper crimson on light surfaces
- * for AA contrast, the canonical vivid red on dark / gray.
- */
+/* `data-theme="dark|light|gray"` on any element changes every color below it. */
 
-/*
- * The `@font-face` rules for Anton, Bodoni Moda and Inter live in the host
- * app's stylesheet, which also owns the files they point at. A CSS `@import`
- * from here is discovered only once this stylesheet has been fetched and
- * parsed, which puts the font request a whole round trip behind the paint it
- * is holding up.
- */
+/* The @font-face rules live in the app's stylesheet: an @import from here would
+   start the font download one round trip later. */
 
-/* Global, theme-independent scales */
 :root {
   --df-font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Display — Anton: an ultra-condensed grotesque that carries the whole
-     "type specimen" identity at extreme scale. Accent — Bodoni Moda: the
-     didone the fashion press has set its mastheads in for a century. It is the
-     one serif on the page and it holds one job, the pull quote, where a reader
-     expects a different voice from the person speaking. It is never a
-     headline and never italicised inside one: emphasis in display type is
-     carried by the accent colour, which is a decision the eye reads faster
-     than a change of face. */
+  /* Anton for headlines. Bodoni Moda only for pull quotes, never inside a
+     headline: emphasis in a headline is the accent color. */
   --df-font-display: 'Anton', 'Oswald', system-ui, sans-serif;
   --df-font-accent: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
 
-  /*
-   * Radius — four steps and no more, plus the pill. A corner is a scale
-   * reading: the eye judges how large a thing is partly by how far its corner
-   * turns, so a card and the button inside it cannot share one value without
-   * the button looking swollen. Feature panels take `lg`, cards and tiles
-   * `md`, every control and chip `sm`, and a bar, a dot or a swatch `xs`. The
-   * two above them exist for a full-bleed sheet and are used by the drawer and
-   * the modal alone.
-   */
+  /* Feature panels `lg`, cards `md`, controls and chips `sm`, bars and dots `xs`.
+     The two larger steps are only for the drawer and the modal. */
   --df-radius-xs: 6px;
   --df-radius-sm: 10px;
   --df-radius-md: 14px;
@@ -72,96 +21,75 @@
   --df-radius-2xl: 36px;
   --df-radius-full: 9999px;
 
-  /*
-   * The ground's texture. A dark interface with nothing on it reads as a
-   * screen that has not loaded; a fine grain and a faint dot grid give the
-   * eye something to measure the type against. Both are drawn by the
-   * stylesheet alone, at an opacity the reader feels rather than sees.
-   */
+  /* A faint grain and dot grid, so a large dark area doesn't look unloaded. */
   --df-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --df-grid-size: 32px;
 
-  /* Control heights. One scale shared by input, select and button, so a field
-     and the key beside it line up without either being tuned to the other.
-     `md` is the floor a finger needs, which is why it is the default. */
+  /* One height scale for inputs, selects and buttons, so they line up. `md` is
+     the default because it is the smallest size a finger can hit easily. */
   --df-control-h-sm: 36px;
   --df-control-h-md: 44px;
   --df-control-h-lg: 52px;
 
-  /* Motion — durations + athletic easings. The slow step is the ceiling for a
-     state change: past about a third of a second the control stops reading as
-     responsive and starts reading as slow. */
+  /* The slow step is the most a state change should take; much past a third of
+     a second, a control feels slow. */
   --df-duration-fast: 120ms;
   --df-duration-base: 180ms;
   --df-duration-slow: 260ms;
   --df-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --df-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* The measure a column of prose is held to, set in ch so it follows the type
-     size rather than a pixel width that only ever suited one of them. */
+  /* The width of a column of text, in ch so it follows the font size. */
   --df-measure: 68ch;
 
-  /* The height of the fixed bar in each of its two states. Anchor scroll
-     padding and every sticky offset below it read these, so a bar that changes
-     height moves them with it instead of leaving them behind. */
-  /* The floating bar's own box: its top inset plus the pill it holds. Every
-     offset that has to clear the bar reads this rather than restating it. */
+  /* The fixed bar's height in each state. Scroll padding and sticky offsets read
+     these, so they follow if the bar's height changes. */
   --df-bar-inset: 0.75rem;
   --df-bar-height: 3.5rem;
   --df-header-height: calc(var(--df-bar-inset) + var(--df-bar-height));
 
-  /* The bar against the bottom edge on a phone, and the room a page leaves for
-     it. Guessed at in two files before, which is how a page ends up with its
-     last row under the bar on one surface and a gap under it on the other. */
+  /* The phone's bottom bar and the space a page leaves for it. Keep this the
+     only definition, or a page's last row ends up under the bar. */
   --df-tabbar-height: 4rem;
   --df-tabbar-clearance: calc(var(--df-tabbar-height) + 1.5rem);
   --df-header-height-scrolled: var(--df-header-height);
 
-  /* Layering. The scrim sits under the bar rather than over it: the bar is
-     what opened the panel, so it has to stay lit while the page behind it
-     dims. */
+  /* The scrim sits under the bar: the bar opened the panel, so it stays lit
+     while the page behind dims. */
   --df-z-scrim: 1050;
   --df-z-sticky: 1100;
   --df-z-overlay: 1200;
   --df-z-modal: 1300;
 }
 
-/* Dark theme (default) */
 .df-root,
 .df-root[data-theme='dark'],
 [data-theme='dark'] {
-  /* Native chrome the theme cannot reach any other way — the date picker's
-     indicator, a scrollbar, a spin button — is told which ground it is
-     standing on, and draws itself to match. */
+  /* Tells built-in browser controls (date picker icon, scrollbar, spin
+     buttons) which theme they're on, so they draw to match. */
   color-scheme: dark;
 
-  /* Surfaces — near-black up through elevated charcoal. The ground is off
-     black rather than #000: a true black gives a shadow nothing to fall on
-     and turns every hairline into the only edge in the picture. */
+  /* The page background is off-black, not #000, so shadows have something to
+     fall on. */
   --df-bg: #08080a;
   --df-bg-elevated: #0e0e11;
   --df-surface: #141418;
   --df-surface-2: #1b1b20;
   --df-surface-3: #26262c;
 
-  /* The ground a field stands on. A field the same colour as the panel behind
-     it is a label with a border; sinking it a step is what says "type here"
-     before the border has to. */
+  /* A field sits a step darker than its panel, so it looks like somewhere to type. */
   --df-field: #101014;
   --df-field-hover: #16161b;
 
-  /* Borders */
   --df-border: rgba(255, 255, 255, 0.09);
   --df-border-strong: rgba(255, 255, 255, 0.16);
   --df-border-input: rgba(255, 255, 255, 0.2);
   --df-border-hover: rgba(255, 255, 255, 0.28);
 
-  /* Text */
   --df-text: #f5f3f2;
   --df-text-muted: #a8a4a3;
   --df-text-faint: #86817f;
 
-  /* Brand red scale (50–950) */
   --df-red-50: #fff1f2;
   --df-red-100: #ffdfe1;
   --df-red-200: #ffc4c8;
@@ -174,7 +102,6 @@
   --df-red-900: #81151d;
   --df-red-950: #47070c;
 
-  /* Accent — the crimson voice of the brand */
   --df-accent: #e11d2a;
   --df-accent-bright: #fb5663;
   --df-accent-deep: #bd1521;
@@ -182,24 +109,19 @@
   --df-accent-softer: rgba(225, 29, 42, 0.09);
   --df-on-accent: #ffffff;
 
-  /* The red as a surface. A filled key, the recommended tier's header and the
-     focus card on the dashboard take the gradient rather than the flat fill:
-     it is the same crimson with a light on it, which is what makes a red
-     block read as a thing with a form rather than as a warning. */
+  /* Filled buttons and highlighted headers use this gradient instead of the flat red,
+     so the red looks like a lit surface, not a warning. */
   --df-accent-gradient: linear-gradient(135deg, #ff4d59 0%, #e11d2a 48%, #a8121c 100%);
   --df-accent-gradient-hover: linear-gradient(135deg, #ff5f6a 0%, #ec2431 48%, #b3141e 100%);
 
-  /* The light that falls on a raised surface: a one-pixel highlight along its
-     top edge, and a gradient that runs a shade lighter at the top than at the
-     bottom. Together they are what lets a card on a black ground read as lit
-     from above rather than cut out of paper. */
+  /* A raised surface gets a 1px highlight along its top and a slightly lighter
+     top, so it looks lit from above. */
   --df-edge-light: rgba(255, 255, 255, 0.07);
   --df-surface-gradient: linear-gradient(180deg, #1c1c21 0%, #141418 100%);
   --df-surface-gradient-elevated: linear-gradient(180deg, #232329 0%, #1a1a1f 100%);
   --df-grid-ink: rgba(255, 255, 255, 0.075);
   --df-grid: radial-gradient(circle at 1px 1px, var(--df-grid-ink) 1px, transparent 1.5px);
 
-  /* Semantic */
   --df-positive: #34d399;
   --df-positive-soft: rgba(52, 211, 153, 0.14);
   --df-warning: #fbbf24;
@@ -207,39 +129,34 @@
   --df-danger: #f43f5e;
   --df-danger-soft: rgba(244, 63, 94, 0.14);
 
-  /* Overlays + glass */
   --df-overlay: rgba(0, 0, 0, 0.72);
   --df-glass-fill: rgba(20, 20, 24, 0.76);
   --df-glass-border: rgba(255, 255, 255, 0.1);
 
-  /* Washes — the crimson bloom laid behind heroes, bands, and cards. Three
-     strengths, so a section picks a tier rather than inventing an alpha. */
+  /* Red glows behind heroes, bands and cards, in three strengths. Pick one
+     instead of inventing a new opacity. */
   --df-accent-wash-soft: rgba(225, 29, 42, 0.14);
   --df-accent-wash: rgba(225, 29, 42, 0.18);
   --df-accent-wash-strong: rgba(225, 29, 42, 0.22);
   --df-accent-wash-deep: rgba(189, 21, 33, 0.22);
 
-  /* Aurora — the three stops of the WebGL backdrop gradient. */
+  /* The three colors of the WebGL backdrop gradient. */
   --df-aurora-deep: #4a0910;
   --df-aurora-mid: #a81420;
   --df-aurora-black: #0d0204;
 
-  /* The furniture a drawn chart stands on: its grid, its baseline, and the
-     line that follows the pointer. */
+  /* A chart's grid, baseline and pointer line. */
   --df-chart-grid: rgba(255, 255, 255, 0.07);
   --df-chart-baseline: rgba(255, 255, 255, 0.22);
   --df-chart-cursor: rgba(225, 29, 42, 0.5);
 
-  /* Elevation. The ink a shadow is drawn in follows the ground it falls on, so
-     both weights are restated in every theme rather than cut once for black. */
+  /* Shadow colors depend on the background, so both are set again in every theme. */
   --df-shadow-ambient: rgba(0, 0, 0, 0.42);
   --df-shadow-key: rgba(0, 0, 0, 0.55);
 }
 
-/* Light theme */
-/* Used on alternating panels that hard-cut against their neighbours. The red
-   shifts a half-stop deeper so it stays AA-readable on a near-white surface
-   without losing its identity. */
+/* Light theme, for alternating panels. The red is a bit deeper so it passes
+   AA contrast on a near-white background. */
 [data-theme='light'] {
   color-scheme: light;
 
@@ -249,8 +166,7 @@
   --df-surface-2: #f5f1ec;
   --df-surface-3: #e8e3dc;
 
-  /* On paper the field goes up rather than down: white against the warm
-     ground is the step that reads as an opening. */
+  /* On a light background the field is lighter than the panel, not darker. */
   --df-field: #ffffff;
   --df-field-hover: #fffdfa;
 
@@ -275,10 +191,8 @@
   --df-red-900: #81151d;
   --df-red-950: #47070c;
 
-  /* Deeper red — accent stays brand red but moves toward red-700/800 so red
-     text on cream passes AA. `accent-bright` is the "text accent" token, so on
-     light it resolves to a more legible, slightly darker red, not a brighter
-     one (semantic role, not literal lightness). */
+  /* Deeper red, so red text on cream passes AA. `accent-bright` is the color
+     for red text, so here it is darker, not brighter. */
   --df-accent: #bd1521;
   --df-accent-bright: #9c141e;
   --df-accent-deep: #81151d;
@@ -305,8 +219,7 @@
   --df-glass-fill: rgba(255, 255, 255, 0.76);
   --df-glass-border: rgba(15, 15, 15, 0.1);
 
-  /* Washes sit lighter on cream: the same bloom at full strength turns the
-     surface pink rather than tinting it. */
+  /* Lighter glows on cream; full strength would turn the panel pink. */
   --df-accent-wash-soft: rgba(189, 21, 33, 0.07);
   --df-accent-wash: rgba(189, 21, 33, 0.1);
   --df-accent-wash-strong: rgba(189, 21, 33, 0.13);
@@ -320,16 +233,13 @@
   --df-chart-baseline: rgba(15, 15, 15, 0.3);
   --df-chart-cursor: rgba(189, 21, 33, 0.4);
 
-  /* Lift shadows so elevation reads against a light bg without smudging. A
-     shadow over paper carries far less black than one over a dark ground, or
-     it reads as dirt rather than as height. */
+  /* Shadows on a light background use much less black, or they look like dirt. */
   --df-shadow-ambient: rgba(15, 15, 15, 0.06);
   --df-shadow-key: rgba(15, 15, 15, 0.12);
 }
 
-/* Gray theme */
-/* Mid-tone neutral surface — useful for sections that want a quieter brand
-   moment than the true-black hero but more weight than a light panel. */
+/* Gray theme: a mid-tone section, quieter than the black hero and heavier
+   than a light panel. */
 [data-theme='gray'] {
   color-scheme: dark;
 
@@ -389,8 +299,8 @@
   --df-glass-fill: rgba(58, 58, 66, 0.76);
   --df-glass-border: rgba(255, 255, 255, 0.12);
 
-  /* A mid-tone ground swallows a low-alpha wash, so gray runs a stop hotter
-     than dark to land at the same visible strength. */
+  /* A mid-tone background hides faint glows, so gray uses stronger ones to look
+     the same as dark. */
   --df-accent-wash-soft: rgba(225, 29, 42, 0.16);
   --df-accent-wash: rgba(225, 29, 42, 0.2);
   --df-accent-wash-strong: rgba(225, 29, 42, 0.26);
@@ -408,20 +318,8 @@
   --df-shadow-key: rgba(0, 0, 0, 0.4);
 }
 
-/*
- * Elevation, stated once and resolved per theme through the two ink tokens
- * above. The ring is first in every one of them, so the edge stays exactly one
- * pixel however far the shadow beneath it spreads.
- *
- * `sm` is the edge alone, for something that needs a boundary and nothing
- * more. `md` is the card. `lg` is that card under the pointer, or a panel that
- * has to sit above its neighbours. `xl` belongs to the drawer and the modal,
- * which are the only two things on the site that leave the page behind.
- *
- * A key carries less than a card does: a button sits on the surface rather
- * than floating over it, so its light is a contact shadow rather than a cast
- * one. That is the whole of what replaced the red bloom.
- */
+/* Each shadow starts with a 1px ring, so the edge stays sharp however wide the shadow.
+   `xl` is only for the drawer and the modal. */
 :root,
 [data-theme] {
   --df-shadow-sm: 0 0 0 1px var(--df-border);
@@ -435,23 +333,20 @@
     inset 0 1px 0 var(--df-edge-light), 0 0 0 1px var(--df-border-strong),
     0 4px 10px var(--df-shadow-ambient), 0 40px 80px -28px var(--df-shadow-key);
 
-  /* What a key carries under it, and the softer step a ringed one takes. */
+  /* Under a button, and the softer version for a button with a ring. */
   --df-key-lift: 0 1px 1px var(--df-shadow-ambient), 0 2px 5px -1px var(--df-shadow-key);
   --df-key-lift-soft: 0 1px 2px var(--df-shadow-ambient);
 
-  /* The accent as elevation. It is the brand red drawn as an edge and a
-     contact shadow rather than as a halo, which is what lets a screen carry
-     more than one of them without any of them shouting. */
+  /* The red as an edge and a contact shadow, never a glow, so several can sit
+     on one screen. */
   --df-shadow-accent:
     inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px var(--df-accent),
     0 2px 4px var(--df-shadow-ambient), 0 20px 48px -18px var(--df-shadow-key),
     0 0 48px -12px var(--df-accent-soft);
   --df-shadow-glow-soft: 0 0 0 1px var(--df-accent-deep), var(--df-key-lift-soft);
 
-  /* The focus signature: a solid ring on the control's own edge and a soft
-     halo outside it, so focus reads at a glance on either ground without
-     needing an offset that the control's neighbours then have to make room
-     for. */
+  /* Focus: a solid ring on the control's edge plus a soft glow outside it. No
+     offset is needed, so neighbours don't have to make room. */
   --df-focus-halo: rgba(225, 29, 42, 0.28);
   --df-ring: 0 0 0 1px var(--df-accent), 0 0 0 4px var(--df-focus-halo);
 }
@@ -460,8 +355,8 @@
   --df-focus-halo: rgba(189, 21, 33, 0.22);
 }
 
-/* The bar grows once there is room for it. Both states move together, so the
-   scroll padding that clears the bar is right at every width. */
+/* The bar gets taller on wide screens. Both states change together, so the
+   scroll padding stays right. */
 @media (min-width: 640px) {
   :root {
     --df-bar-inset: 1rem;
@@ -469,19 +364,14 @@
   }
 }
 
-/* Base element resets bound to tokens */
 .df-root {
   background-color: var(--df-bg);
   color: var(--df-text);
   font-family: var(--df-font-sans);
 }
 
-/*
- * The two textures, as classes a section asks for rather than as something the
- * whole page wears. Grain sits on the heroes and the closing bands, where a
- * flat black would otherwise read as unloaded; the grid sits behind a panel of
- * figures, where it says the surface is measured.
- */
+/* The two textures, as classes: grain on heroes and closing bands, the dot
+   grid behind a panel of numbers. */
 .df-grain {
   position: relative;
 }
@@ -505,32 +395,21 @@
   background-size: var(--df-grid-size) var(--df-grid-size);
 }
 
-/* Display type drawn as an outline. It is the wordmark as a watermark and the
-   figure behind a figure: the same face at the same size with the ink taken
-   out, so it holds the composition without competing with the line set in
-   solid beside it. */
+/* Display type as an outline only, for large background words behind solid text. */
 .df-outline {
   color: transparent;
   -webkit-text-stroke: 1px var(--df-border-strong);
   paint-order: stroke fill;
 }
-.df-outline-accent {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--df-accent);
-  paint-order: stroke fill;
-}
 
-/* A native checkbox or radio paints its own tick in the browser's blue unless
-   it is told otherwise, which is one control on the whole site answering to a
-   palette that is not this one. Set here rather than per call site, because
-   the one that gets forgotten is the one a reader notices. */
+/* Native checkboxes and radios use the brand color, not the browser's blue. */
 input[type='checkbox'],
 input[type='radio'] {
   accent-color: var(--df-accent);
 }
 
-/* Reduced motion — honor the OS preference globally. The app also wraps the
-   tree in framer-motion's <MotionConfig reducedMotion="user" />. */
+/* Honor the system's reduced-motion setting everywhere. The app also wraps
+   everything in framer-motion's <MotionConfig reducedMotion="user" />. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

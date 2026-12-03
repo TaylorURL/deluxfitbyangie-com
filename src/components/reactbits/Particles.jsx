@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Camera, Geometry, Program, Mesh } from 'ogl'
-import { framePump } from './framePump'
-import { drawsInSoftware } from '@/lib/softwareRenderer'
+import { framePump } from '../../utils/frames/FramePumpUtility'
+import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const defaultColors = ['var(--df-accent-bright)', 'var(--df-accent)', 'var(--df-text)']
 
@@ -116,10 +116,8 @@ const Particles = ({
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
-    // Bots (ShapBot etc), browsers with WebGL disabled, and busted GPU drivers
-    // hand ogl a null context and its Renderer constructor throws while
-    // wiring `gl.renderer = this`. Skip the effect entirely — the rest of
-    // the page still renders, the backdrop is just quiet.
+    // Bots, browsers with WebGL off, and broken GPU drivers give ogl a null
+    // context, and its Renderer throws. Skip the effect; the page still renders.
     if (!hasWebGL()) return
 
     let renderer
@@ -143,10 +141,8 @@ const Particles = ({
 
     let program
 
-    // Every particle is a point sprite shaded per fragment, so the field costs
-    // what the drawing buffer is wide. Past this size the sprites are soft
-    // enough that rendering under 1:1 and scaling the canvas up reads the same;
-    // the base size follows the ratio so the points keep their on-screen width.
+    // Cost grows with canvas size. Past this size rendering smaller and scaling up
+    // looks the same; the point size follows the ratio so points keep their size.
     const MAX_RENDER_DIM = 1920
     const resize = () => {
       const width = container.clientWidth
@@ -219,8 +215,8 @@ const Particles = ({
     let elapsed = 0
 
     const draw = (t, resumed) => {
-      // A paused loop resumes with the whole gap in `t`; rebasing the clock is
-      // what keeps the field from lurching forward when it scrolls back in.
+      // After a pause, `t` jumps by the whole gap; resetting the clock stops the
+      // field from lurching forward when it scrolls back into view.
       if (resumed) lastTime = t
       const delta = t - lastTime
       lastTime = t
@@ -244,9 +240,7 @@ const Particles = ({
 
       renderer.render({ scene: particles, camera })
     }
-    // A field a machine with no GPU would have to draw in software is drawn
-    // once and held: on one of those a frame costs more than the page paints
-    // in the same time.
+    // Without a GPU, draw one frame and stop: each frame would cost more than the page.
     const stopPump = software ? () => {} : framePump(container, draw)
     if (software) draw(0, true)
 

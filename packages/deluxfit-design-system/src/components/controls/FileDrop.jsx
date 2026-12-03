@@ -1,18 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ImagePlus, X } from 'lucide-react'
-import { cn } from '../../lib/cn'
+import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * The file control the browser ships is a button whose label is the file name,
- * which tells the reader that something was chosen and nothing about what.
- * This one shows the picture. For a progress photograph that is the whole
- * check the person wanted: the right shot, taken in the right light, not the
- * one before it.
- *
- * A drop target is added for the desk, and the whole area stays a real
- * `<input type="file">` underneath, so the phone still opens the camera roll
- * and the keyboard still reaches it.
- */
+// A real `<input type="file">` stays underneath, so phones still open the camera roll
+// and the keyboard still reaches it.
 export function FileDrop({
   className,
   file,

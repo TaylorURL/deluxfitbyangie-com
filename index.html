@@ -3,14 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Whether this machine draws in software, asked before anything is
-         painted. Every gradient, shadow, blur and blend on the page is a
-         separate shader a software rasteriser has to build before it can draw
-         the first frame, and together they hold that frame for seconds on a
-         machine with no GPU, which is what PageSpeed measures on. The answer
-         lands on the root element ahead of the first frame and the stylesheet
-         paints flat off it. The pattern is the one src/lib/softwareRenderer.js
-         tests the backdrops with. -->
+    <!-- Flags a software renderer before the first frame so the stylesheet can paint flat;
+         every gradient, shadow and blur is a shader that stalls a GPU-less first frame. -->
     <script>
       ;(function () {
         try {
@@ -37,9 +31,8 @@
       content="Memberships and live one-on-one training with certified personal trainer Angie, with personalized online coaching coming soon. Discipline over excuses."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <!-- The shell is served for every path, so this canonical is the entry
-         point's own. App.jsx rewrites it, and the whole share card with it, as
-         the router moves. -->
+    <!-- The shell is served for every path; App.jsx rewrites this canonical and the
+         share card on each route change. -->
     <link rel="canonical" href="https://www.deluxfitbyangie.com/" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -67,9 +60,8 @@
     />
     <meta name="twitter:image" content="https://www.deluxfitbyangie.com/og.png" />
 
-    <!-- One island per statement rather than one @graph holding all of them.
-         A parser that chokes on a single node drops the whole document it came
-         in, so the publisher, the site, and the catalogue are read separately. -->
+    <!-- One script per statement, not one @graph: a parser that chokes on one node
+         drops the whole script it came in. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -192,20 +184,8 @@
       }
     </script>
 
-    <!-- The home hero photograph. It is the largest paint on the entry route
-         and lives inside a lazy chunk, so without this the browser cannot start
-         it until the bundle has downloaded, parsed and run. `imagesrcset` and
-         `imagesizes` are the ones the element declares, so a phone preloads the
-         phone-sized file and the element asks for the file that arrived. It is
-         requested ahead of the faces below: they are the same priority, so the
-         order they are written in is the order they are asked for, and text set
-         in a fallback is on screen while the metric waits on this.
-
-         The href waits on a `data-` attribute because this document is served
-         for every route, and a preload the route has no element for is a
-         high-priority download of a photograph nobody is shown, taken out of
-         the budget of the images they are. `scripts/first-screen.js` writes the
-         script that hands the attributes back on the one page the hero is on. -->
+    <!-- Preloads the hero photo, which sits in a lazy chunk, ahead of the fonts. The href waits
+         in data- attributes so other routes skip it; scripts/first-screen.js restores them on the hero page. -->
     <link
       rel="preload"
       as="image"
@@ -214,10 +194,7 @@
       data-df-imagesrcset="/brand/studio-portrait-dumbbells-480.webp 480w, /brand/studio-portrait-dumbbells-800.webp 800w, /brand/studio-portrait-dumbbells-1200.webp 1200w, /brand/studio-portrait-dumbbells.webp 1600w"
       data-df-imagesizes="(min-width: 1024px) 28rem, (min-width: 640px) 22rem, 16rem"
     />
-    <!-- The two faces the first screen sets most of its type in. They are
-         same-origin, so the connection is already open; requesting them here
-         starts the download beside the bundle instead of after the stylesheet
-         has been parsed. -->
+    <!-- Starts the two first-screen fonts beside the bundle instead of after the stylesheet. -->
     <link
       rel="preload"
       as="font"
@@ -232,9 +209,8 @@
       href="/fonts/inter-latin-variable.woff2"
       crossorigin=""
     />
-    <!-- The analytics collector and the Supabase project the portal talks to
-         are both cold origins on first paint; opening them early saves a DNS,
-         TCP, and TLS round trip apiece. -->
+    <!-- The analytics collector and the portal's Supabase project are cold on first paint;
+         opening them early saves a DNS, TCP and TLS round trip each. -->
     <link rel="preconnect" href="https://gujgtjqqurildqurpffh.supabase.co" crossorigin="" />
     <link rel="preconnect" href="https://wmqwcnpiewfujmxaivvy.supabase.co" crossorigin="" />
     <script>
@@ -242,10 +218,7 @@
         var endpoint = 'https://sunday.tail1f78d7.ts.net/report'
         var site = 'DeluxFit by Angie'
         var sent = 0
-        // Nothing the page can intercept reaches the visitor's console. Each
-        // error is reported first and swallowed second, so the report is made
-        // whether or not the suppression holds. What survives is written by the
-        // browser's own network layer, which no page script can reach.
+        // Each error is reported first and swallowed second, so the report goes out even if suppression fails.
         var loud = false
         var held = []
         try {
@@ -255,10 +228,7 @@
             localStorage.removeItem('reporter-console')
           loud = localStorage.getItem('reporter-console') === '1'
         } catch (ignored) {}
-        // An extension injects its scripts into the page, so a rejection thrown
-        // inside one arrives at this handler with nothing of the site in its
-        // stack. A stack naming only extension scripts describes the visitor's
-        // browser; one carrying a single site frame is the site's.
+        // A stack naming only extension scripts is the visitor's browser, not the site.
         function extensionOnly(stack) {
           var schemes = String(stack || '').match(/[a-z][a-z0-9+.-]*:\/\//gi)
           if (!schemes) return false
@@ -268,36 +238,8 @@
           }
           return true
         }
-        // The same fault where the stack test above cannot reach it. An
-        // in-app browser injects its bridge into the page rather than loading
-        // it from a URL, and WebKit files an injected script's frames under
-        // the document's own address — so the stack names this site on every
-        // line and `extensionOnly` correctly answers that nothing in it is an
-        // extension. The frames are foreign all the same.
-        //
-        // What answers it without a scheme to read is the message. iOS hands a
-        // web page no native bridge of its own: `window.webkit` exists only
-        // where a WKWebView host put it there, `messageHandlers` only where
-        // that host also installed a handler to receive on, and in Safari the
-        // whole path is undefined. Nothing this site serves reaches for it —
-        // the site is a web page, it has no native host to talk to, and it
-        // would have nothing to say to one if it did.
-        //
-        // So a throw evaluating that path is the host's own bridge failing to
-        // find the handler it was written against. An iPhone opening the home
-        // page from an Instagram ad is the one that arrives: the app injects a
-        // `sendDataToNative` bridge, calls it from `sendPageHideMessage` as the
-        // page goes away, and the handler is not there. The giveaway is the
-        // coordinate it files under — `:1:1325`, where line 1 of this document
-        // is `<!doctype html>` and has no column 1325. None of that code is on
-        // the site, none of it is reachable from the site, and it fails the
-        // same way on every page that app opens. Nothing a visitor sees is
-        // touched: the bridge is called on the way out, after the page is done.
-        //
-        // Both halves are required, the same as the extension test above. The
-        // stack must name no script this site serves, so a frame from the
-        // bundle means the site's own code is in the call chain and the report
-        // stands.
+        // In-app browsers inject a webkit.messageHandlers bridge whose frames carry this page's URL,
+        // so that throw with no other script in the stack is the host's bug, not the site's.
         var nativeBridge = /\bwebkit\.messageHandlers\b/
         function nativeBridgeOnly(message, stack) {
           if (!nativeBridge.test(String(message || ''))) return false
@@ -309,10 +251,7 @@
           }
           return true
         }
-        // A request the page makes writes its own failure to the console when it
-        // fails, and a collector that cannot be reached would then be the loudest
-        // thing on the page. The same request issued inside a worker writes
-        // nothing, so reports travel that way while the page is alive.
+        // A failed fetch from a worker writes nothing to the console, so reports use one while the page is alive.
         var unloading = false
         var worker = null
         var workerFailed = false
@@ -397,14 +336,7 @@
           }
           return parts.join(' ')
         }
-        // A script this document loads from another origin without
-        // `crossorigin` is one the browser will not let the page read, so an
-        // exception escaping it arrives stripped of everything. Every script
-        // here is either same-origin or carries `crossorigin="anonymous"`
-        // against an origin that sends the matching header, so today this
-        // returns nothing — but it is checked at the moment it matters rather
-        // than assumed, because the day a tag goes in without the attribute is
-        // the day the assumption stops being true and the site goes blind.
+        // Checked when an error fires rather than assumed: a cross-origin script without crossorigin hides its errors.
         function opaqueOrigins() {
           var found = []
           try {
@@ -420,16 +352,8 @@
           } catch (ignored) {}
           return found
         }
-        // The browser withholds the detail of a cross-origin exception on
-        // purpose: no error object, no file, no line, and `Script error.` in
-        // place of the message. Nothing in that event names anything, so a
-        // report of it can only ever be a ticket against an unknown line of an
-        // unknown file. Because none of this page's own scripts can produce
-        // one, the thrower is code put into the page from outside it — an
-        // in-app browser's injected bridge, or an extension — which is not the
-        // site's to fix. It is still held for the page's own console, and it
-        // is still reported, naming the script, whenever the page really is
-        // carrying one the browser cannot read.
+        // A muted "Script error." names nothing and none of this page's scripts can cause one, so it is held,
+        // and reported only when a script without crossorigin is on the page.
         function muted(event) {
           return !event.error && !event.filename && !event.lineno && !event.colno
         }
@@ -439,14 +363,7 @@
           function (event) {
             try {
               if (event.target && event.target !== window && event.target.tagName) {
-                // A preload is a hint the browser is allowed to drop. Googlebot's
-                // renderer cancels ones it does not need in time, and iOS Safari
-                // drops preloads for images whose imagesrcset picks a candidate
-                // that is not the href. Neither is a failure the visitor sees:
-                // the stylesheet still asks for the font it needs, and an image
-                // that the picture element renders fires its own error event if
-                // that fetch fails. Reporting a hint the browser chose not to use
-                // files a ticket for behaviour that is by design.
+                // A preload is a hint the browser may drop by design; the real request reports its own failure.
                 var rel = (event.target.rel || '').toLowerCase()
                 var tag = event.target.tagName.toLowerCase()
                 if (
@@ -455,46 +372,14 @@
                 ) {
                   return
                 }
-                // An element the document no longer holds was taken out from
-                // under its own fetch — the app mounting over markup that was
-                // there to be replaced, or a component unmounting. The browser
-                // reports the abort as an error, but nothing was ever going to
-                // be drawn from it and there is nothing behind it to fix.
+                // An element gone from the document had its fetch aborted by an unmount; there is nothing to fix.
                 if (event.target.isConnected === false) {
                   return
                 }
-                // `src` is what the markup asked for; `currentSrc` is the
-                // candidate the browser chose out of `srcset` and actually
-                // went and fetched. Naming the first files a ticket against a
-                // file that may never have been requested, and leaves the one
-                // that failed unnamed.
+                // currentSrc is the srcset candidate actually fetched; src may never have been requested.
                 var where = event.target.currentSrc || event.target.src || event.target.href || ''
-                // A photograph this site serves is asked for again when its
-                // fetch fails, and the ask that works leaves the reader with
-                // the picture and nothing to be told about. So WHAT IS
-                // REPORTED IS THE OUTCOME, NOT THE ASK - the rule
-                // src/lib/images.js was written to and the one the deferred
-                // stylesheet below already follows. It was honoured here only
-                // from the second ask onward, because the mark it was read off
-                // is written by the recovery and the recovery had not run yet;
-                // the first ask of every failure was filed regardless, which
-                // is a fault filed for a picture the reader got.
-                //
-                // One interruption of a page load is enough to lose every
-                // image in flight at that instant, and each of them then files
-                // its own report: a connection away for under a second fills
-                // the queue with one fault per photograph on the page, every
-                // one of them already answered by the time anybody reads it,
-                // and a real failure is somewhere in among them.
-                //
-                // The recovery claims an element as it takes it on, and it
-                // runs on the element's own error handler, which is dispatched
-                // after this one. So the decision waits a task: an image
-                // nothing has claimed by then is an image nothing is going to
-                // ask for again, and that is the one that is filed. An image
-                // whose recovery runs out is reported by src/lib/images.js,
-                // naming the asks and the span - which is the outcome the
-                // reader actually got and the thing worth knowing.
+                // Report the outcome, not the ask: ImageUtility's retry claims the image in its own handler,
+                // which runs after this one, so only an image still unclaimed a task later is filed.
                 if (tag === 'img' && event.target.dataset) {
                   var image = event.target
                   var asked = 'Failed to load img: ' + where
@@ -506,17 +391,8 @@
                   }, 0)
                   return
                 }
-                // The deferred stylesheet is covered the same way, and from the
-                // first ask rather than the second. `scripts/first-screen.js`
-                // writes an `onerror` onto it that asks again and then fetches
-                // the current document, and it marks the element as one that
-                // recovers. One ask lost on the wire is answered by the next
-                // one in six hundred milliseconds, with nothing on screen to
-                // show it happened — the sheet switches on and the reader has
-                // the whole page. That handler says so out loud when the asking
-                // is over and the sheet is still not there, which is the case
-                // where the reader is left with the raw document; until then
-                // this is held for the page's own console and nothing is filed.
+                // The deferred stylesheet retries in its own onerror (scripts/first-screen.js) and reports only
+                // when that runs out, so a single failed ask is held, not filed.
                 var recovers =
                   tag === 'link' &&
                   rel === 'stylesheet' &&
@@ -540,9 +416,7 @@
                   hold('uncaught', event.message, '')
                 }
               } else {
-                // An exception with no error object behind it still knows where
-                // it happened. Sending the message alone threw that away and
-                // left the report naming no file and no line.
+                // Without an error object, the filename and line still say where it happened.
                 var where = event.filename
                   ? 'at ' + event.filename + ':' + (event.lineno || 0) + ':' + (event.colno || 0)
                   : ''
@@ -566,9 +440,7 @@
             if (!loud) event.preventDefault()
           }
         })
-        // A library writing to these is addressing whoever maintains the site
-        // rather than whoever is reading the page, so the message travels to the
-        // Pi instead of to the visitor's console.
+        // Library console output is meant for the maintainer, so it goes to the collector, not the visitor.
         ;['error', 'warn', 'trace'].forEach(function (level) {
           var original = console[level]
           console[level] = function () {
@@ -609,11 +481,8 @@
         }
       })()
     </script>
-    <!-- Traffic analytics. The site key is public by design: it says which
-         site a hit belongs to, and the collector accepts it only from this
-         site's own origins. It is appended after `load`, so the hit is recorded
-         without the script competing for the main thread while the first screen
-         is still being painted. -->
+    <!-- The site key is public by design; the collector accepts it only from this site's origins.
+         Appended after load so it does not compete with the first paint. -->
     <script>
       addEventListener('load', function () {
         var tracker = document.createElement('script')
