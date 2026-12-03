@@ -5,7 +5,7 @@ import { Link } from '@/router'
 import BrandLogo from './BrandLogo'
 import LanguageSwitcher from './LanguageSwitcher'
 import SocialLinks from './SocialLinks'
-import { studioYear } from '@/lib/timezone'
+import { studioYear } from '@/utils/dates/TimeZoneUtility'
 
 const CURRENT_YEAR = studioYear()
 

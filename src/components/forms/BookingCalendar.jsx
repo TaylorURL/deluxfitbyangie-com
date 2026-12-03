@@ -12,7 +12,7 @@ import {
   toDateKey,
 } from '@/services/bookings/BookingService'
 import { FormError, FormSuccess } from './FormFeedback'
-import { dayAfter, dayKey, instantAt, ZONE } from '@/lib/timezone'
+import { dayAfter, dayKey, instantAt, ZONE } from '@/utils/dates/TimeZoneUtility'
 
 const WEEKDAY = { timeZone: ZONE, weekday: 'short' }
 const MONTH_DAY = { timeZone: ZONE, month: 'short', day: 'numeric' }

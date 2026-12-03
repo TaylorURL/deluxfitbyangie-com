@@ -1,5 +1,5 @@
 import { supabase } from '@/services/supabase/SupabaseService'
-import { dayAfter, dayKey, instantAt, weekdayOf, ZONE } from '@/lib/timezone'
+import { dayAfter, dayKey, instantAt, weekdayOf, ZONE } from '@/utils/dates/TimeZoneUtility'
 
 /**
  * Candidate slots are generated client-side from Angie's standing business

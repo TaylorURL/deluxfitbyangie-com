@@ -4,7 +4,7 @@ import { Button, DateField, Field, Input, MicroLabel, Select, Switch } from '@de
 import { createPromoCode, listPromoCodes, turnOffPromoCode } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { dayKey } from '@/lib/timezone'
+import { dayKey } from '@/utils/dates/TimeZoneUtility'
 import { turnOffPromoCodePrompt } from '../confirmations'
 import {
   SectionCard,

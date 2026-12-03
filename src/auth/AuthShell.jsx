@@ -5,7 +5,7 @@ import { useContent } from '@/i18n'
 import { Link } from '@/router'
 import BrandLogo from '@/components/layout/BrandLogo'
 import ShellAction from '@/components/layout/ShellAction'
-import { studioYear } from '@/lib/timezone'
+import { studioYear } from '@/utils/dates/TimeZoneUtility'
 import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
 
 const PANEL_PHOTO = '/brand/studio-red-mat-seated.webp'

@@ -8,7 +8,7 @@
  * to the studio. Angie and a member in another zone otherwise read two
  * different times off one booking.
  */
-import { ZONE } from '@/lib/timezone'
+import { ZONE } from '@/utils/dates/TimeZoneUtility'
 
 const DATE_OPTIONS = { timeZone: ZONE, year: 'numeric', month: 'short', day: 'numeric' }
 const DATE_TIME_OPTIONS = {
