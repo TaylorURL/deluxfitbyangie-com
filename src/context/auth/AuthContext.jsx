@@ -4,14 +4,9 @@ import { importChunk } from '@/services/routes/ChunkService'
 export const AuthContext = createContext(null)
 
 /*
- * The client is fetched rather than imported.
- *
- * This provider wraps the whole app, so a static import puts the Supabase SDK
- * (57KB compressed) in the first-load bundle of a marketing page that has no
- * account to read. Fetching it from an effect leaves it in its own chunk, which
- * a visitor downloads when the app asks who they are rather than before the
- * first screen has painted. The promise is cached, so every caller after the
- * first gets the same client without a second request.
+ * The Supabase client is loaded on demand, not imported, so its 57KB SDK stays
+ * out of the first-load bundle of pages with no account. The promise is cached
+ * and shared by every caller.
  */
 let clientPromise = null
 const clientWaiters = []
@@ -21,12 +16,8 @@ function client() {
     clientPromise = importChunk(() => import('@/services/supabase/SupabaseService'))
       .then(m => m.supabase)
       .catch(error => {
-        // The cache is what makes every caller after the first free, and it is
-        // the wrong thing to keep when what it holds is a failure: a chunk the
-        // deploy took away would be handed to every later caller for the rest
-        // of the visit, long after a reload has put a build on the page that
-        // has the file. Forgetting it costs one more request and lets the next
-        // ask actually succeed.
+        // Don't cache a failure: a chunk missing after a deploy would fail every
+        // later call too. Dropping it lets the next call try again.
         clientPromise = null
         throw error
       })
@@ -36,9 +27,8 @@ function client() {
 }
 
 /*
- * Every auth event on this site starts with one of the calls below asking for
- * the client, so a subscriber that is in place by the time the client is first
- * requested cannot miss one.
+ * Every auth event starts with a call below asking for the client, so a
+ * listener added before that first call can't miss one.
  */
 function onClientRequested(notify) {
   if (clientPromise) {
@@ -55,14 +45,9 @@ function onClientRequested(notify) {
 const AUTH_STORAGE_KEY = 'deluxfit:auth'
 
 /*
- * Whether this visit has an account to resolve at all. A stored session is one
- * signal; the other is a link the auth server sent the visitor back on, which
- * arrives as a token in the fragment or a code in the query and has to be
- * exchanged before anything else happens on the page.
- *
- * A visit with neither is a reader on a sales page, and signed out is the
- * answer without asking: the SDK is left on the shelf until something on the
- * page actually needs an account.
+ * Whether this visit has an account to check: a stored session, or a token or
+ * code in the URL from an auth email. Without either, the visitor is signed
+ * out, and the SDK isn't loaded until something needs it.
  */
 function hasAccountToResolve() {
   if (typeof window === 'undefined') return true
@@ -78,20 +63,11 @@ function hasAccountToResolve() {
 }
 
 /**
- * Session lifecycle:
- *   * Identity is hydrated on mount, and again on every auth event, from
- *     getUser(). That call asks the auth server who the token belongs to.
- *     getSession() reads the copy in browser storage and reports whatever it
- *     says, so nothing that decides access is taken from it.
- *   * The session is kept for the access token the data client sends;
- *     identity comes from the verified account beside it.
- *   * Profile (id, role, full_name, email) is loaded whenever the verified
- *     account id changes, and cleared on sign-out.
- *
- * The profile is read under `profiles_select_own`, so the role behind
- * `isStaff` is a decision the database made rather than one the browser
- * announced. Role and privilege changes never go through this provider; they
- * live in the `invite-user` edge function.
+ * Identity comes from getUser(), which asks the auth server, on mount and on
+ * every auth event. getSession() only reads browser storage, so nothing about
+ * access is taken from it. The profile (id, role, full_name, email) loads when
+ * the user id changes, under `profiles_select_own`, so the database decides the
+ * role. Role changes go through the `invite-user` edge function, never here.
  */
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
@@ -135,13 +111,9 @@ export function AuthProvider({ children }) {
           }).data
         })
         .catch(() => {
-          // The SDK could not be fetched, so there is no way to ask who this
-          // visitor is. Leaving `loading` set would hold every surface that waits
-          // on it — the header, the portal — spinning for the rest of the visit,
-          // and the rejection would escape into the page on top of that. Signed
-          // out is the only answer available and it is better than no answer:
-          // nothing here grants access, so a reader who is really signed in sees
-          // the signed-out header and gets their session back on the next load.
+          // The SDK couldn't load, so treat the visitor as signed out. Leaving `loading`
+          // set would keep the header and portal spinning for the whole visit. Nothing
+          // here grants access, and a signed-in user gets their session back on reload.
           if (!active) return
           setSession(null)
           setUser(null)
@@ -157,9 +129,8 @@ export function AuthProvider({ children }) {
       }
     }
 
-    // Signed out is already the answer, so the app settles on it now and the
-    // listener that catches a later sign-in goes up the moment anything asks
-    // for the client.
+    // Settle on signed out now; the listener for a later sign-in is added as soon
+    // as anything asks for the client.
     setLoading(false)
     const stopWatching = onClientRequested(hydrate)
 
@@ -200,9 +171,8 @@ export function AuthProvider({ children }) {
         setProfileLoading(false)
       })
       .catch(() => {
-        // Same as the hydrate above: no client means no profile, and the flag
-        // has to come down either way or every surface reading it waits out the
-        // visit.
+        // No client means no profile. Clear the loading flag either way, or anything
+        // waiting on it waits forever.
         if (!active) return
         setProfile(null)
         setProfileLoading(false)
@@ -219,10 +189,9 @@ export function AuthProvider({ children }) {
   }, [])
 
   /**
-   * Public client signup — only ever creates a `client`. The `role` column
-   * defaults to `'client'` in the DB and the `handle_new_user()` trigger
-   * coerces unknown metadata roles to `'client'`, so callers cannot
-   * self-promote. Staff creation goes through the `invite-user` edge function.
+   * Public signup only ever creates a `client`: the `role` column defaults to
+   * `'client'` and the `handle_new_user()` trigger turns unknown roles into
+   * `'client'`. Staff are created through the `invite-user` edge function.
    */
   const signUp = useCallback(async ({ email, password, fullName }) => {
     const supabase = await client()
@@ -241,9 +210,8 @@ export function AuthProvider({ children }) {
   }, [])
 
   /**
-   * Send a password-reset email. The reset link lands the user on
-   * `/update-password` where they can set a new password using the recovery
-   * session Supabase creates for them.
+   * Send a password-reset email. Its link opens `/update-password`, where the
+   * user sets a new password.
    */
   const requestPasswordReset = useCallback(async ({ email }) => {
     const origin = typeof window !== 'undefined' ? window.location.origin : ''
@@ -254,10 +222,7 @@ export function AuthProvider({ children }) {
     if (error) throw error
   }, [])
 
-  /**
-   * Set a new password for the currently-authenticated session. Used by
-   * `/update-password` after the user clicks a recovery or invite email link.
-   */
+  /** Set a new password for the signed-in session; used by `/update-password` after a recovery or invite link. */
   const updatePassword = useCallback(async ({ password }) => {
     const supabase = await client()
     const { error } = await supabase.auth.updateUser({ password })

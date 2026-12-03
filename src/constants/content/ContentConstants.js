@@ -65,9 +65,8 @@ export const draftFromItem = item => ({
 })
 
 /**
- * Order a library list the way it is trained: by program, then week, then day,
- * then the manual sort within a day. Standalone items (no program) sort after
- * the programs, because they are resources rather than a sequence.
+ * Sort the library in training order: program, week, day, then the manual sort.
+ * Items with no program go after the programs.
  */
 export const byProgramOrder = (a, b) => {
   const programA = a.program ?? ''

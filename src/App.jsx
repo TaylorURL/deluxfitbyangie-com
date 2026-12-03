@@ -9,15 +9,9 @@ import { useLanguage } from '@/hooks/language/useLanguage'
 import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
 
 /**
- * Standalone routes — these render outside the SiteShell because they own
- * their own chrome (header + footer treatment).
- *
- * `/admin` matches by prefix (the matcher uses startsWith) so every
- * `/admin/*` sub-route lands inside AdminView, which gates access on
- * `profiles.role = 'staff'` via ProtectedRoute, and again in the database
- * through row level security. The auth pages (/login, /signup,
- * /reset-password, /update-password) carry their own AuthShell: same
- * back-to-site treatment, no SiteShell chrome.
+ * Routes with their own header and footer, drawn without SiteShell. `/admin`
+ * matches by prefix, so every `/admin/*` page lands in AdminView, which checks
+ * for staff with ProtectedRoute (and the database checks again with RLS).
  */
 const STANDALONE_ROUTES = [
   { path: '/portal', component: lazyChunk(() => import('./views/portal/PortalView')) },
@@ -43,11 +37,8 @@ function matchStandalone(pathname) {
 }
 
 /**
- * The head is written from JavaScript because the shell is one static
- * `index.html` served for every path. Everything a crawler or a share service
- * reads about a route — its title, its description, the URL it considers
- * canonical, and the card it renders — has to be rewritten as the router moves,
- * or every route presents itself as the same page.
+ * One static `index.html` serves every path, so the title, description,
+ * canonical URL and share card are rewritten in JavaScript on each route change.
  */
 function upsertMeta(attribute, name, content) {
   const head = document.head
@@ -71,11 +62,7 @@ function upsertLink(rel, href) {
   tag.setAttribute('href', href)
 }
 
-/**
- * Structured data is written as its own island rather than merged into the
- * shell's, so a route's breadcrumb goes away with the route instead of
- * outliving it.
- */
+/** Structured data gets its own script tag, so a route's breadcrumb leaves with the route. */
 function upsertJsonLd(id, data) {
   const head = document.head
   let tag = head.querySelector(`script[data-jsonld="${id}"]`)
@@ -151,16 +138,15 @@ function useScrollToTopOnNavigate(pathname, hash) {
     if (typeof window === 'undefined') return
     if (hash) return
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
-    // Scroll alone moves the page but not the reading position, which strands a
-    // screen reader wherever the previous route left it.
+    // Scrolling alone leaves a screen reader where the last page was, so focus moves too.
     document.getElementById('main')?.focus({ preventScroll: true })
   }, [pathname, hash])
 }
 
 /**
- * Not every internal link goes through the SPA <Link> — the design system's
- * PricingCard and CTAs render plain anchors. Catching the click at the document
- * routes those through history instead of letting the browser reload the app.
+ * Some internal links are plain anchors (PricingCard and other design system
+ * CTAs). Catching clicks on the document routes them in the app instead of
+ * reloading the page.
  */
 function useGlobalLinkInterception(navigate) {
   useEffect(() => {
@@ -204,9 +190,9 @@ function useGlobalLinkInterception(navigate) {
 }
 
 /**
- * Resolves the current pathname in three passes: a standalone route first (it
- * owns its own chrome and renders bare), then a SPA route from
- * `src/constants/routes/RouteConstants.js`, then a branded 404 — the last two inside SiteShell.
+ * Picks the page for the current path: a standalone route first (drawn bare),
+ * then a route from `RouteConstants.js`, then the 404 page. The last two render
+ * inside SiteShell.
  */
 export default function App() {
   const content = useContent()

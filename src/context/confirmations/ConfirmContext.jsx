@@ -4,18 +4,10 @@ import { AlertTriangle } from 'lucide-react'
 import { Button, Panel, cn } from '@deluxfit/ds'
 
 /**
- * The question the app asks before it destroys something, asked in the app's
- * own voice.
- *
- * Four delete buttons handed this to `window.confirm`, which draws the
- * operating system's dialog: a different typeface, a different button order on
- * every platform, no way to name the destructive action as destructive, and
- * nothing to say which of the two buttons is the safe one. Two more deleted
- * without asking at all. One dialog, and every destructive action goes through
- * it.
- *
- * The safe answer holds focus when the dialog opens and Escape takes it, so
- * the fastest thing a hand can do is the thing that changes nothing.
+ * The app's own confirm dialog for destructive actions, used instead of
+ * `window.confirm` so the dangerous button is labelled clearly. The safe
+ * button has focus when it opens and Escape picks it, so the quickest
+ * response changes nothing.
  */
 export const ConfirmContext = createContext(null)
 

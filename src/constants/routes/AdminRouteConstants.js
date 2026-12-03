@@ -24,9 +24,8 @@ import AdminPromoCodesView from '../../views/admin/AdminPromoCodesView'
 import AdminStaffView from '../../views/admin/AdminStaffView'
 
 /**
- * ADMIN_ROUTES — the role-gated backend nav. Each entry maps a sidebar item to
- * its management page under `/admin`. The shell renders the matching component
- * in the main slot and highlights the matching sidebar item.
+ * The dashboard's navigation. Each entry links a sidebar item to its page under
+ * `/admin`; the shell shows that page and highlights the item.
  */
 export const ADMIN_ROUTES = [
   {
@@ -110,9 +109,9 @@ export const ADMIN_ROUTES = [
 ]
 
 /**
- * Match an admin sub-route against the current pathname. Exact entries (the
- * dashboard) only match an identical path; the rest match by prefix so future
- * detail pages (e.g. /admin/clients/:id) inherit the parent nav highlight.
+ * Match an admin route against the current path. The dashboard matches only
+ * its exact path; the others match by prefix, so a detail page under them
+ * keeps its parent highlighted.
  */
 export function matchAdminRoute(pathname) {
   const normalized = (pathname || '/admin').replace(/\/+$/, '').toLowerCase() || '/admin'

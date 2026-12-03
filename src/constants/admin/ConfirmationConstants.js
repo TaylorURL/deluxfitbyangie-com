@@ -1,14 +1,7 @@
 /*
- * What the coach is asked before a destructive admin write.
- *
- * Two of these prompts are reached from two places each — a program and a
- * nutrition plan can be deleted from the client's own page or from the list
- * that spans every client — and the wording was written out at both. The
- * warning is the only thing standing between a click and a row the client
- * loses, so it is worth one definition rather than two that can drift.
- *
- * Each builder returns the argument `confirm()` takes, so a call site reads
- * `await confirm(deleteProgramPrompt(plan))`.
+ * The questions the coach is asked before a delete or other destructive change.
+ * Some are asked from two pages, so each is defined once. Each returns what
+ * `confirm()` takes: `await confirm(deleteProgramPrompt(plan))`.
  */
 
 /** Deleting a training program, with every week inside it. */

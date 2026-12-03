@@ -1,10 +1,7 @@
 /**
- * The canonical origin the site is served from.
- *
- * Canonical links, `og:url`, share images and structured data are all read away
- * from the page that carried them, so every URL they hold has to be absolute
- * and has to name one host. Without that, the www and bare-domain variants of
- * a route compete with each other for the same ranking.
+ * The site's one canonical origin. Canonical links, `og:url`, share images and
+ * structured data need absolute URLs on a single host, or the www and bare
+ * domain versions compete in search.
  */
 const SITE_URL = 'https://www.deluxfitbyangie.com'
 

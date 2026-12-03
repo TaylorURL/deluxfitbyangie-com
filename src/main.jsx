@@ -9,9 +9,8 @@ import AppErrorBoundary from '@/components/layout/AppErrorBoundary'
 import ClickSparkLayer from '@/components/effects/ClickSparkLayer'
 
 /*
- * The boundary is outermost, above the language provider rather than under it.
- * A provider resolving its own content chunk is one of the things that can
- * throw, and a boundary mounted underneath it never gets the chance to render.
+ * The error boundary sits above the language provider, because loading
+ * language content can throw, and a boundary below it couldn't render.
  */
 createRoot(document.getElementById('root')).render(
   <StrictMode>

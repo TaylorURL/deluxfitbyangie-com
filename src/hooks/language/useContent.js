@@ -1,10 +1,6 @@
 import { useLanguage } from './useLanguage'
 
-/**
- * useContent — the active locale's full content tree. Components import this
- * instead of reading hardcoded copy, so switching the language re-renders every
- * surface with the right translation.
- */
+/** The current language's content. Read page text from this, not hardcoded strings. */
 export function useContent() {
   return useLanguage().content
 }

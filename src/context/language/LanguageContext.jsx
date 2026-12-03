@@ -11,9 +11,8 @@ import {
 const STORAGE_KEY = 'deluxfit:locale'
 
 /**
- * Resolve the initial locale: persisted choice wins, browser preference is the
- * next signal, and English is the safe default. SSR-safe (returns the default
- * when window/navigator are unavailable).
+ * The starting language: the saved choice, then the browser's language, then
+ * English. Returns the default when window or navigator is missing.
  */
 function detectInitialLocale() {
   if (typeof window === 'undefined') return DEFAULT_LOCALE
@@ -40,12 +39,9 @@ function detectInitialLocale() {
 
 const INITIAL_LOCALE = detectInitialLocale()
 
-// The request for a non-default tree goes out as this module evaluates rather
-// than when the provider mounts, so it overlaps the rest of the boot instead of
-// queueing behind the first render. Nothing is waiting on it here — it is the
-// effect below that renders off the tree and the effect that asks again if this
-// one came back empty handed, so a failure is swallowed rather than left to
-// reject into a page that has not been drawn yet.
+// Start loading a non-default language as soon as this file runs, not when the
+// provider mounts, so it loads alongside the rest of startup. The effects below
+// handle the result, so a failure here is ignored.
 if (INITIAL_LOCALE !== DEFAULT_LOCALE) loadContent(INITIAL_LOCALE).catch(() => {})
 
 export const LanguageContext = createContext(null)
@@ -55,37 +51,24 @@ export function LanguageProvider({ children }) {
   const [content, setContent] = useState(() => loadedContent(locale))
 
   /*
-   * A locale and the copy it renders move together. Switching sets both only
-   * once the tree is in hand, so no surface is ever caught showing one
-   * language under the label of another.
+   * The language and its content change together, only once the content has
+   * loaded, so no page shows one language labelled as another.
    */
   useEffect(() => {
     if (content) return
     let active = true
-    // A tree that is not the default one is a chunk, and a chunk the current
-    // build no longer has would leave this provider holding `null` forever —
-    // which renders as nothing at all, since there is no copy to draw a page
-    // with. `importChunk` retries it and, failing that, reloads onto the build
-    // that does have the file.
+    // `importChunk` retries a missing chunk and then reloads onto the current
+    // build; without content the provider would render nothing.
     importChunk(() => loadContent(locale))
       .then(next => {
         if (active) setContent(next)
       })
       .catch(() => {
         /*
-         * The reload is allowed once per visit, so the second time through it
-         * declines and the retry is the end of the road. Left there this
-         * provider goes on holding `null` and the reader sits in front of an
-         * empty document — and because the failure arrives as a rejected
-         * promise rather than a throw during render, the boundary above never
-         * hears about it and nothing draws in its place.
-         *
-         * The default tree rides in the entry bundle and so is always already
-         * in hand. Falling back to it costs the reader the language they asked
-         * for and keeps them the page, which is the better half of that trade.
-         * The locale moves with the copy so no surface is left labelled as a
-         * language it is not, and their choice is persisted again the moment
-         * they use the switcher — by then on a build that has the chunk.
+         * The reload happens only once per visit, so after that the content can stay
+         * missing and the page blank. Errors from a rejected promise don't reach the
+         * error boundary. So fall back to English, which is always loaded, and switch
+         * the language with it so nothing is mislabelled.
          */
         if (!active) return
         setContent(loadedContent(DEFAULT_LOCALE))
@@ -123,10 +106,7 @@ export function LanguageProvider({ children }) {
         setLocaleState(code)
       })
       .catch(() => {
-        // The language the reader asked for cannot be fetched. They stay on the
-        // one they were already reading, which is drawn and correct, rather
-        // than the rejection escaping into the page. Their click goes nowhere,
-        // and that is the whole of the damage.
+        // The language couldn't load: stay on the current one instead of letting the error reach the page.
       })
   }, [])
 

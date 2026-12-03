@@ -1,16 +1,8 @@
 /*
- * The public site map. Vercel rewrites every URL to `index.html`, so the client
- * picks the page off the path. `matchRoute` compares normalized paths for exact
- * equality — there is no pattern or prefix matching here, so entry order does
- * not affect which route wins.
- *
- * Anything that renders its own root-level shell instead of SiteShell lives in
- * `App.jsx` under STANDALONE_ROUTES, not here.
- *
- * The paths come from `./paths.js`, which the build also reads to write
- * `sitemap.xml`. A route mounted here is therefore published, and one that is
- * not mounted is not — which is the point of taking the list from the router
- * rather than from the file tree.
+ * The public pages. Vercel sends every URL to `index.html`, and `matchRoute`
+ * picks the page by exact path, so order doesn't matter. Pages with their own
+ * shell live in `App.jsx` under STANDALONE_ROUTES. Paths come from
+ * `RoutePathConstants.js`, which the build also uses for `sitemap.xml`.
  */
 
 import HomeView from '../../views/home/HomeView'
@@ -18,13 +10,9 @@ import { lazyChunk } from '../../services/routes/ChunkService'
 import { ROUTE_PATHS } from './RoutePathConstants'
 
 /*
- * Each page is its own chunk. A visitor reading the membership page has no use
- * for the contact form's validation or the testimonials gallery, and one
- * bundle holding them all makes the first page wait for every other one.
- *
- * The home page is the exception and rides with the bundle. It is where most
- * visits begin, and a chunk of its own is a second round trip between the app
- * arriving and the first screen being drawn.
+ * Each page is its own chunk, so the first page doesn't wait for the rest.
+ * The home page is the exception: most visits start there, so it ships in the
+ * main bundle and skips a second request.
  */
 const COMPONENTS = {
   '/': HomeView,
@@ -40,11 +28,9 @@ const COMPONENTS = {
 }
 
 /*
- * Which shape the route's hero is, so the placeholder standing in for the chunk
- * can be drawn in it. A hero with a price tile beside it bottom-aligns its text
- * column to that tile, which puts the headline a few hundred pixels lower than
- * a hero that runs full width — and a placeholder that ignores the difference
- * moves the headline the moment the chunk lands.
+ * The shape of each route's hero, so the loading placeholder matches it. A hero
+ * with a price tile sits its headline lower, and a mismatched placeholder would
+ * make the headline jump when the page loads.
  */
 const HERO_SHAPE = {
   '/membership': 'aside',

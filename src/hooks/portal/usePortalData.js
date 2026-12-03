@@ -80,9 +80,8 @@ export function usePortalData({ previewLevel = null } = {}) {
     setState(prev => ({ ...prev, messages }))
   }, [userId])
 
-  // Staff read every library row, so the preview has to put the client's gate
-  // back in front of them: the entitlements that level carries, over the rows
-  // that level can read.
+  // Staff can read every library row, so the preview applies the chosen level's
+  // entitlements and filters the rows to what that level can read.
   const preview = isStaff ? previewEntitlements(previewLevel) : null
 
   return {

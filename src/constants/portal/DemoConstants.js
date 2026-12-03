@@ -1,12 +1,7 @@
 /*
- * A filled-in account for the dashboard, for the development server alone.
- *
- * The portal reads everything it shows out of a signed-in account, so there is
- * no way to look at the design of it without one. This is the account the
- * design is looked at with: a coaching client three weeks into a plan, with a
- * session booked, a weight trend, targets set and a conversation open. It is
- * reached at `/portal?demo=1`, it is compiled out of a production build, and
- * nothing in it reaches the network.
+ * A sample account for checking the portal's design on the dev server, at
+ * `/portal?demo=1`: a coaching client three weeks into a plan. It is left out of
+ * the production build and makes no network calls.
  */
 
 const DAY = 86400000
