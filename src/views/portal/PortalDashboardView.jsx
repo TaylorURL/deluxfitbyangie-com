@@ -26,7 +26,7 @@ import ProgressPanel from '../../portal/panels/ProgressPanel'
 import BookingsPanel from './parts/panels/BookingsPanel'
 import MessagesPanel from './parts/panels/MessagesPanel'
 import LibraryPanel from './parts/panels/LibraryPanel'
-import NutritionPanel from '../../portal/panels/NutritionPanel'
+import NutritionPanel from './parts/panels/NutritionPanel'
 
 const MotionDiv = motion.div
 
