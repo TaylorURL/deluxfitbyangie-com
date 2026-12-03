@@ -3,7 +3,7 @@ import { BookOpen, ExternalLink, FileText, Loader2, PlayCircle } from 'lucide-re
 import { Badge, Button, Card, MicroLabel, SegmentedControl, SplitHeading } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
 import { getSignedUrl } from '@/services/portal/PortalService'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { EmptyState, PanelHeading } from '../../../../portal/panels/PanelPrimitives'
 
 const MEDIA_ICON = { video: PlayCircle, article: BookOpen, pdf: FileText }
 
