@@ -3,20 +3,8 @@ import { AlertCircle } from 'lucide-react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 
-/**
- * Label, control, message. The label is always shown, because a placeholder
- * used as a label disappears once there is content. An error shows a marker and
- * a sentence, not just a red edge, since the site's accent is already red.
- *
- * @param {object} props
- * @param {string} props.label
- * @param {string} [props.helper]
- * @param {string} [props.error] - when set, overrides helper and marks invalid
- * @param {boolean} [props.optional] - marks the field as safe to leave empty
- * @param {string} [props.optionalLabel] - the word that marking is set in
- * @param {React.ReactNode} [props.action] - a control aligned with the label
- * @param {React.ReactElement} props.children - the control (e.g. <Input />)
- */
+// The label always shows, because a placeholder used as a label disappears once there is content.
+// An error shows a marker and a sentence, not just a red edge, since the accent is already red.
 export const Field = forwardRef(function Field(
   {
     className,
@@ -66,10 +54,7 @@ export const Field = forwardRef(function Field(
   )
 })
 
-/**
- * The line under a control: helper text or an error. Exported for controls
- * that sit outside a Field, like a group of radios or a bare Switch.
- */
+// Exported for controls that sit outside a Field, like a group of radios or a bare Switch.
 export function FieldMessage({ id, error, text, className }) {
   return (
     <p

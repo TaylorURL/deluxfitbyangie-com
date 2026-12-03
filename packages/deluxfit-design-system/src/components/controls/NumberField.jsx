@@ -3,13 +3,8 @@ import { Minus, Plus } from 'lucide-react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 import { FIELD_EDGE, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
-/**
- * Plus and minus buttons sit either side of the value, because a measurement
- * usually changes a little from last time. Holding a button repeats it, using
- * timers because a touch screen sends no key repeat. The buttons are left out of
- * the tab order since the arrow keys do the same. `startFrom` is where a nudge
- * on an empty field begins, usually the last logged value.
- */
+// Holding a button repeats it with timers, because a touch screen sends no key repeat. The buttons
+// are left out of the tab order since the arrow keys do the same. Milliseconds.
 const HOLD_DELAY = 420
 const HOLD_INTERVAL = 70
 
@@ -112,9 +107,8 @@ export const NumberField = forwardRef(function NumberField(
         disabled={disabled}
         onChange={event => {
           const raw = event.target.value
-          // Anything that is not a number on its way to being one is dropped
-          // at the keystroke, so the field never holds a value it would have
-          // to reject on submit.
+          // Drops any keystroke that can't become a number, so the field never holds
+          // a value it would have to reject on submit.
           if (raw === '' || /^-?\d*\.?\d*$/.test(raw)) onValueChange(raw)
         }}
         onKeyDown={event => {

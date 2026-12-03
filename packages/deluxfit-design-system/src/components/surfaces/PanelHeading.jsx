@@ -2,17 +2,8 @@ import { Badge } from '../typography/Badge'
 import { cn } from '../../utils/classes/ClassNameUtility'
 import { SplitHeading } from '../typography/SplitHeading'
 
-/**
- * The one header for every panel in the portal and the coach dashboard: title,
- * then count, then actions. The accent period sets a panel title apart from the
- * page title.
- *
- * @param {object} props
- * @param {string} props.title
- * @param {number} [props.count] - the figure that qualifies the title
- * @param {string} [props.intro]
- * @param {React.ReactNode} [props.actions]
- */
+// The one header for every panel in the portal and the coach dashboard. The accent period
+// sets a panel title apart from the page title.
 export function PanelHeading({ title, count, intro, actions, className }) {
   return (
     <header className={cn('mb-7 flex flex-col gap-3', className)}>

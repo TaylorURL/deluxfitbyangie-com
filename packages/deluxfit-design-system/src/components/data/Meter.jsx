@@ -1,9 +1,6 @@
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * Progress toward a target, drawn as a bar. It uses role `meter` so screen
- * readers read the value. The fill scales on the x axis so it animates cheaply.
- */
+// The fill scales on the x axis so it animates cheaply.
 export function Meter({ className, value, max = 100, label, tone = 'accent', children }) {
   const share = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0
   const fill = {

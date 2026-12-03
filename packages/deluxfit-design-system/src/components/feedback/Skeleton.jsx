@@ -1,11 +1,7 @@
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * The only loading placeholder; every loading state uses it. The shimmer moves
- * with `transform` so it stays off the busy main thread, and is skipped under
- * reduced motion. Each placeholder is `aria-hidden`; the region announces
- * "loading" once.
- */
+// The shimmer moves with `transform` so it stays off the busy main thread. Each placeholder
+// is `aria-hidden` so the surrounding region announces "loading" only once.
 export function Skeleton({ className, radius = 'sm', ...props }) {
   const corner = {
     xs: 'rounded-df-xs',

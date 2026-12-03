@@ -1,10 +1,4 @@
-/**
- * Converts a `#rgb` or `#rrggbb` colour to the three 0..1 channel floats a
- * shader uniform takes.
- *
- * @param {string} hex
- * @returns {[number, number, number]}
- */
+// Takes `#rgb` or `#rrggbb`; returns the three 0..1 floats a shader uniform takes, or black if unreadable.
 export function hexToUnitRgb(hex) {
   const value = hex.replace('#', '')
   const full =

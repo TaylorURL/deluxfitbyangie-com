@@ -2,10 +2,7 @@ import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 import { FIELD_EDGE, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
-/**
- * A logged date is nearly always today or yesterday, so those two are one-tap
- * chips above the picker. A chip shows as pressed when the field holds its day.
- */
+// A logged date is nearly always today or yesterday, so those two are one-tap chips above the picker.
 const dayKey = date =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(
     date.getDate()

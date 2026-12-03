@@ -11,10 +11,7 @@ const textareaVariants = cva([FIELD_SURFACE, 'px-3.5 py-3 leading-relaxed'].join
   defaultVariants: { invalid: false, autoGrow: false },
 })
 
-/**
- * `autoGrow`: the box starts at `rows` and grows with its content up to
- * `maxRows`, then scrolls.
- */
+// `autoGrow`: the box starts at `rows` and grows with its content up to `maxRows`, then scrolls.
 export const Textarea = forwardRef(function Textarea(
   { className, rows = 4, maxRows = 14, invalid, autoGrow = false, onChange, ...props },
   ref

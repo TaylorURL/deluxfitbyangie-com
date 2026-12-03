@@ -2,11 +2,8 @@ import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 
-/**
- * A number and how it changed. The change shows an arrow as well as a color,
- * since color alone doesn't reach everyone. `goodDirection` says which way is
- * green, because a falling weight and a rising streak are both progress.
- */
+// The change shows an arrow as well as a color, since color alone doesn't reach everyone.
+// `goodDirection` says which way is green, because a falling weight and a rising streak are both progress.
 export function Stat({
   className,
   label,

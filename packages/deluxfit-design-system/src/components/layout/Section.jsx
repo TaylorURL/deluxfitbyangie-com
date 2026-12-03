@@ -14,26 +14,8 @@ const SPACE = {
 
 const TONE_THEME = { dark: 'dark', light: 'light', gray: 'gray' }
 
-/**
- * With `heading` or `eyebrow`, renders a left-aligned header: the eyebrow, a
- * large headline with one phrase in the accent color, and a subhead. Pass `bare`
- * for fully custom content. `tone` sets `data-theme` on the section, so its
- * colors switch together and the section paints its own background.
- *
- * @param {object} props
- * @param {'sm'|'md'|'lg'|'xl'} [props.space='lg']
- * @param {string} [props.eyebrow]
- * @param {React.ReactNode} [props.heading]
- * @param {string} [props.accent] - phrase within `heading` to set in the accent colour
- * @param {React.ReactNode} [props.subhead]
- * @param {'left'|'center'} [props.align='left']
- * @param {'sm'|'md'|'lg'|'xl'|'full'} [props.containerSize='lg'] - inner Container width
- * @param {boolean} [props.bare] - skip the inner Container/header entirely
- * @param {'dark'|'light'|'gray'} [props.tone] - section surface context
- * @param {'stack'|'split'} [props.layout='stack'] - `stack` puts the header above
- *   the content; `split` puts it in its own column on wide screens and keeps it
- *   in view while the content beside it scrolls
- */
+// `tone` sets `data-theme` on the section, so its colors switch together and it paints its own
+// background. `layout="split"` keeps the header in view beside the content on wide screens.
 export const Section = forwardRef(function Section(
   {
     className,

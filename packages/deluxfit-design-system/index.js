@@ -1,8 +1,5 @@
-/**
- * @deluxfit/ds: tokens, theme, components and layout. Importing it also loads
- * the token stylesheet. The app uses it from source through an alias in
- * vite.config.js and jsconfig.json.
- */
+// Importing this also loads the token stylesheet. The app uses it from source
+// through an alias in vite.config.js and jsconfig.json.
 import './src/styles/tokens.css'
 
 export * from './src/utils/classes/ClassNameUtility'

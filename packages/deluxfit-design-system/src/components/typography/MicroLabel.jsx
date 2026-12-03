@@ -1,12 +1,7 @@
 import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * The smallest label: the word above a number, a legend, a column header.
- * `SectionEyebrow` is the larger label for a page section. `size="xs"` is for
- * dense menus and is the only size with wider letter-spacing, since at 10px the
- * normal spacing runs the letters together.
- */
+// `xs` gets wider letter-spacing, since at 10px the normal spacing runs the letters together.
 const SIZE = {
   md: 'text-[11px] tracking-[0.14em]',
   xs: 'text-[10px] tracking-[0.2em]',

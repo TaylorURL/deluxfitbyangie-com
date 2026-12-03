@@ -3,19 +3,8 @@ import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 import { Skeleton } from '../feedback/Skeleton'
 
-/**
- * Rows shown as a real `<table>` on wider screens and as cards on phones, where
- * five columns don't fit. On a card the `primary` column is the heading and the
- * rest become label and value pairs. Loading, empty and error each look different.
- *
- * @param {object} props
- * @param {string} props.caption - what the table is, for a screen reader
- * @param {{key: string, header: string, numeric?: boolean, primary?: boolean,
- *   align?: 'left'|'right', width?: string, render?: (row: object) => any,
- *   hideOnCard?: boolean}[]} props.columns
- * @param {object[]} props.rows
- * @param {(row: object) => string} props.getRowKey
- */
+// A real `<table>` on wider screens and cards on phones, where five columns don't fit. On a card
+// the `primary` column is the heading and the rest become label and value pairs.
 export function DataTable({
   className,
   caption,

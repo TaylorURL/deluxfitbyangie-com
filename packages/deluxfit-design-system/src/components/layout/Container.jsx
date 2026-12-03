@@ -9,10 +9,6 @@ const WIDTH = {
   full: 'max-w-none',
 }
 
-/**
- * @param {object} props
- * @param {'sm'|'md'|'lg'|'xl'|'full'} [props.size='lg']
- */
 export const Container = forwardRef(function Container(
   { className, size = 'lg', as: Component = 'div', ...props },
   ref

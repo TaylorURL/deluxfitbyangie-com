@@ -1,9 +1,5 @@
-/**
- * The shared look of every field. Two values matter: the field background
- * (`--df-field`) differs from the panel behind it so the field reads as
- * somewhere to type, and the text is 16px at every size because iOS zooms the
- * page on focus below that.
- */
+// The text is 16px at every size because iOS zooms the page on focus below that. The field
+// background differs from the panel behind it so the field reads as somewhere to type.
 export const FIELD_SURFACE = [
   'w-full rounded-df-sm border bg-df-field text-[16px] text-df-text',
   'placeholder:text-df-text-muted',

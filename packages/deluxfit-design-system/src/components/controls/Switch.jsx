@@ -1,10 +1,8 @@
 import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * A checkbox drawn as a switch. The input stays the real control, so the
- * label, keyboard, form value and screen reader all work as normal.
- */
+// A checkbox drawn as a switch, so the label, keyboard, form value and screen reader
+// all work as normal.
 export const Switch = forwardRef(function Switch(
   { className, label, description, id, ...props },
   ref

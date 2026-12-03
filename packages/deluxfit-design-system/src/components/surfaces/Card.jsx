@@ -2,12 +2,8 @@ import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * A card has a ring and no border, because the ring is the edge of every shadow
- * and a border would double it. `inset` is a row inside a Panel: a darker
- * background and no drop shadow. `interactive` is for a card that is a link or
- * button; on hover its ring darkens instead of lifting the card.
- */
+// No border, because the shadow's ring is already the edge and a border would double it.
+// `inset` is a row inside a Panel.
 const cardVariants = cva(
   'rounded-df-lg transition-[box-shadow,background-color] duration-df-base ease-df-out',
   {

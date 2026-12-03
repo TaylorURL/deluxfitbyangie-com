@@ -13,11 +13,8 @@ const inputVariants = cva(FIELD_SURFACE, {
   defaultVariants: { size: 'md', invalid: false, hasLeading: false, hasTrailing: false },
 })
 
-/**
- * `icon` sits inside the left edge and `suffix` (a unit) inside the right.
- * Neither can be clicked, so a tap anywhere on the field focuses it, and the
- * icon is hidden from screen readers because the label already says it.
- */
+// The icon and suffix ignore clicks, so a tap anywhere on the field focuses it. The icon is
+// hidden from screen readers because the label already says it.
 export const Input = forwardRef(function Input(
   { className, type = 'text', size, invalid, icon: Icon, suffix, ...props },
   ref

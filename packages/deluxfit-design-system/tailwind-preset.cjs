@@ -1,10 +1,5 @@
-/**
- * Tailwind preset for the design system: the `df-*` colors, the `red-*` and
- * `brand-*` crimson scale, the fonts, radius, shadow and motion scales.
- * Colors point at CSS variables in `src/styles/tokens.css`, so Tailwind's
- * `/opacity` modifier doesn't work on them; use the `*-soft` and `*-softer`
- * tokens for transparency.
- */
+// Colors point at CSS variables in src/styles/tokens.css, so Tailwind's `/opacity` modifier
+// doesn't work on them; use the `*-soft` and `*-softer` tokens for transparency.
 
 const dfColor = name => `var(--df-${name})`
 
@@ -139,9 +134,8 @@ module.exports = {
           from: { transform: 'translateX(-100%)' },
           to: { transform: 'translateX(100%)' },
         },
-        /* The first screen's entrance. It never goes transparent, so the headline
-           still counts as the largest paint, and as a CSS animation it still runs in
-           a throttled tab. */
+        /* The first screen's entrance. It never goes transparent, so the headline still
+           counts as the largest paint, and as CSS it still runs in a throttled tab. */
         'df-rise': {
           from: { transform: 'translateY(24px)' },
           to: { transform: 'translateY(0)' },

@@ -3,12 +3,8 @@ import { Slot } from '@radix-ui/react-slot'
 import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * Every button is a pill. The filled button darkens on hover; lightening a
- * solid color looks like it is fading out. Heights come from the shared control
- * tokens, so a button lines up with the field beside it. `asChild` styles an
- * anchor (e.g. a Stripe checkout link) as a Button.
- */
+// The filled button darkens on hover, since lightening a solid color looks like it is fading out.
+// Heights come from the shared control tokens, so a button lines up with the field beside it.
 const buttonVariants = cva(
   [
     'group relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-df-full text-center font-700 uppercase tracking-[0.08em]',

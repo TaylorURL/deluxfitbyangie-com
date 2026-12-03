@@ -1,10 +1,7 @@
 import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * The label above a section's headline, drawn as a pill with a red dot.
- * `tone="accent"` fills it; use that only for the one section a page is about.
- */
+// Use `tone="accent"` only for the one section a page is about.
 export const SectionEyebrow = forwardRef(function SectionEyebrow(
   { className, tone = 'neutral', children, ...props },
   ref

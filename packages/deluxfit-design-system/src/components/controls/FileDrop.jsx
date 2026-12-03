@@ -2,11 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { ImagePlus, X } from 'lucide-react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * Shows a preview of the chosen picture, not just its file name. It stays a
- * real `<input type="file">` underneath, so phones still open the camera roll
- * and the keyboard still reaches it.
- */
+// A real `<input type="file">` stays underneath, so phones still open the camera roll
+// and the keyboard still reaches it.
 export function FileDrop({
   className,
   file,

@@ -1,14 +1,7 @@
-/*
- * DeluxFit design tokens. Every color is a `--df-*` variable; wrap the app in
- * `.df-root` (dark by default). `data-theme="dark|light|gray"` on any element
- * changes every color below it. The Tailwind preset maps these variables to
- * `df-*` classes.
- */
+/* `data-theme="dark|light|gray"` on any element changes every color below it. */
 
-/*
- * The @font-face rules live in the app's stylesheet. An @import from here would
- * start the font download one round trip later.
- */
+/* The @font-face rules live in the app's stylesheet: an @import from here would
+   start the font download one round trip later. */
 
 :root {
   --df-font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -18,9 +11,8 @@
   --df-font-display: 'Anton', 'Oswald', system-ui, sans-serif;
   --df-font-accent: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
 
-  /* Radius: four steps plus the pill. Feature panels `lg`, cards `md`, controls
-     and chips `sm`, bars and dots `xs`. The two larger steps are only for the
-     drawer and the modal. */
+  /* Feature panels `lg`, cards `md`, controls and chips `sm`, bars and dots `xs`.
+     The two larger steps are only for the drawer and the modal. */
   --df-radius-xs: 6px;
   --df-radius-sm: 10px;
   --df-radius-md: 14px;
@@ -117,9 +109,8 @@
   --df-accent-softer: rgba(225, 29, 42, 0.09);
   --df-on-accent: #ffffff;
 
-  /* A filled button, the recommended tier's header and the dashboard's focus
-     card use this gradient instead of the flat red, so the red looks like a
-     lit surface, not a warning. */
+  /* Filled buttons and highlighted headers use this gradient instead of the flat red,
+     so the red looks like a lit surface, not a warning. */
   --df-accent-gradient: linear-gradient(135deg, #ff4d59 0%, #e11d2a 48%, #a8121c 100%);
   --df-accent-gradient-hover: linear-gradient(135deg, #ff5f6a 0%, #ec2431 48%, #b3141e 100%);
 
@@ -327,13 +318,8 @@
   --df-shadow-key: rgba(0, 0, 0, 0.4);
 }
 
-/*
- * Shadows, set once and colored per theme by the two shadow-color tokens.
- * Each starts with a 1px ring, so the edge stays sharp however wide the shadow.
- * `sm` is the ring alone, `md` a card, `lg` a hovered card or a panel above its
- * neighbours, and `xl` only the drawer and the modal. Buttons get a tight
- * contact shadow, never a colored glow.
- */
+/* Each shadow starts with a 1px ring, so the edge stays sharp however wide the shadow.
+   `xl` is only for the drawer and the modal. */
 :root,
 [data-theme] {
   --df-shadow-sm: 0 0 0 1px var(--df-border);

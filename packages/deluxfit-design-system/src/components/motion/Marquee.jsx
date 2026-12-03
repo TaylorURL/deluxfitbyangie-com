@@ -1,16 +1,8 @@
 import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * Labels scrolling sideways in a seamless loop: the list is drawn twice and
- * the track moves one list's width. The copy is `aria-hidden` so screen
- * readers hear the labels once. It uses a CSS keyframe, so hover can pause it,
- * and it doesn't move under reduced motion. `tone="accent"` is a full red band.
- *
- * @param {object} props
- * @param {React.ReactNode[]} props.items
- * @param {'neutral'|'accent'} [props.tone='neutral']
- */
+// The list is drawn twice and the track moves one list's width, so the loop has no seam.
+// The copy is `aria-hidden` so screen readers hear the labels once.
 export const Marquee = forwardRef(function Marquee(
   { className, items = [], tone = 'neutral', ...props },
   ref

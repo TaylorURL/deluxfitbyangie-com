@@ -5,12 +5,7 @@ import { SplitHeading } from '../typography/SplitHeading'
 import { Badge } from '../typography/Badge'
 import { Button } from '../controls/Button'
 
-/**
- * One program and its price. The recommended tier gets a red band, not a
- * bigger card, because scaling a card blurs its text. `ctaHref` starting with
- * `/` or `#` stays in the app; any other URL opens in a new tab with safe rel
- * attributes.
- */
+// The recommended tier gets a red band, not a bigger card, because scaling a card blurs its text.
 export const PricingCard = forwardRef(function PricingCard(
   {
     className,

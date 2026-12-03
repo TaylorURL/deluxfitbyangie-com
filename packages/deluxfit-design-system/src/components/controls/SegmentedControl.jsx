@@ -4,11 +4,8 @@ import { cn } from '../../utils/classes/ClassNameUtility'
 
 const MotionSpan = motion.span
 
-/**
- * A short set of choices, all shown at once so they can be compared. The
- * selected background moves between segments on a shared layout id, which
- * animates with a transform and never changes layout.
- */
+// The selected background moves between segments on a shared layout id, which
+// animates with a transform and never changes layout.
 export function SegmentedControl({
   className,
   value,

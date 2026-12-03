@@ -1,13 +1,7 @@
 import { useEffect, useState } from 'react'
 
-/**
- * Reads the computed values of `--df-*` variables, for canvas and WebGL,
- * which can't use `var()`. Reads after mount; until then it returns an empty
- * list, which tells callers there is nothing to paint yet.
- *
- * @param {string[]} names - custom property names, including the leading `--`
- * @returns {string[]} resolved values, in the order asked for
- */
+// For canvas and WebGL, which can't use `var()`. Takes names with the leading `--`; returns an
+// empty list until after mount, which tells callers there is nothing to paint yet.
 export function useTokenColors(names) {
   const key = names.join(' ')
   const [colors, setColors] = useState([])

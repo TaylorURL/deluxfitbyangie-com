@@ -3,18 +3,8 @@ import { Button } from '../controls/Button'
 import { cn } from '../../utils/classes/ClassNameUtility'
 import { SplitHeading } from '../typography/SplitHeading'
 
-/**
- * Shown when there's nothing yet, with a way forward where there is one. The
- * call to action is a plain anchor: the app routes internal clicks itself, so
- * this component doesn't need to know about routing.
- *
- * @param {object} props
- * @param {string} [props.title]
- * @param {string} props.body
- * @param {string} [props.ctaLabel]
- * @param {string} [props.ctaHref]
- * @param {React.ComponentType} [props.icon]
- */
+// The call to action is a plain anchor: the app routes internal clicks itself,
+// so this component doesn't need to know about routing.
 export function EmptyState({ title, body, ctaLabel, ctaHref, icon: Icon = Inbox, className }) {
   return (
     <div

@@ -2,17 +2,8 @@ import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
-/**
- * A display headline with one phrase in the brand red: same font, same size,
- * never an italic serif swap. Pick from the five sizes and don't add a sixth.
- * `hero` is only for the home page's first screen; `card` is for a card in a grid.
- *
- * @param {object} props
- * @param {string} props.text - the full heading copy
- * @param {string} [props.accent] - the substring to set in the accent colour
- * @param {'hero'|'page'|'section'|'sub'|'card'} [props.size='section']
- * @param {string} [props.as='h2'] - heading element
- */
+// The `accent` phrase stays in the same font and size, only red, never an italic serif swap.
+// `hero` is only for the home page's first screen.
 const headingVariants = cva('font-400 font-display uppercase text-df-text', {
   variants: {
     size: {
