@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'node:path'
-import { ROUTE_PATHS } from './src/router/paths.js'
+import { ROUTE_PATHS } from './src/constants/routes/RoutePathConstants.js'
 import { readFileSync } from 'node:fs'
 
 const { version } = JSON.parse(readFileSync('./package.json', 'utf8'))

@@ -15,7 +15,7 @@
 
 import Home from '../pages/Home'
 import { lazyChunk } from '../services/routes/ChunkService'
-import { ROUTE_PATHS } from './paths'
+import { ROUTE_PATHS } from '../constants/routes/RoutePathConstants'
 
 /*
  * Each page is its own chunk. A visitor reading the membership page has no use
