@@ -59,7 +59,7 @@ const ROUTES = ROUTE_PATHS.map(({ path }) => ({
   hero: HERO_SHAPE[path] ?? 'wide',
 }))
 
-export const NOT_FOUND = lazyChunk(() => import('../../pages/NotFound'))
+export const NOT_FOUND = lazyChunk(() => import('../../views/errors/NotFoundView'))
 
 /**
  * Normalize a pathname by stripping trailing slashes (except root) and
