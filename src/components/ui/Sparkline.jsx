@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { buildSparkline } from '@/lib/sparkline'
+import { buildSparkline } from '@/utils/charts/SparklineUtility'
 
 /**
  * One drawing of a figure over time, for both sides of the application.
