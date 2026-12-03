@@ -10,15 +10,10 @@ import {
 } from '@/services/admin/AdminService'
 import { useConfirm } from '@/hooks/confirmations/useConfirm'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import {
-  AdminEmpty,
-  AdminLoading,
-  SectionCard,
-  SectionHeading,
-} from '../../views/admin/parts/AdminPrimitives'
+import { AdminEmpty, AdminLoading, SectionCard, SectionHeading } from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import ContentRow from '../../views/admin/parts/content/ContentRow'
-import ClientAssignList from '../../views/admin/parts/content/ClientAssignList'
+import ContentRow from './parts/content/ContentRow'
+import ClientAssignList from './parts/content/ClientAssignList'
 import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   ACCESS_LEVEL_OPTIONS,
