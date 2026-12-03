@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { LanguageContext } from '../../i18n/context'
+import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
 import { importChunk } from '../../services/routes/ChunkService'
 import {
   DEFAULT_LOCALE,
@@ -49,7 +48,9 @@ const INITIAL_LOCALE = detectInitialLocale()
 // reject into a page that has not been drawn yet.
 if (INITIAL_LOCALE !== DEFAULT_LOCALE) loadContent(INITIAL_LOCALE).catch(() => {})
 
-export default function LanguageProvider({ children }) {
+export const LanguageContext = createContext(null)
+
+export function LanguageProvider({ children }) {
   const [locale, setLocaleState] = useState(INITIAL_LOCALE)
   const [content, setContent] = useState(() => loadedContent(locale))
 

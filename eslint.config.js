@@ -65,6 +65,14 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
+  // A Context file holds its context and the provider that fills it, so it
+  // exports a component beside a value.
+  {
+    files: ['src/context/**/*.{js,jsx}'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
   // Vendored React Bits components (reactbits.dev): library source that lives
   // in-tree rather than being hand-maintained here. Exempt from
   // HMR-only-component, and from the no-unused-vars false positive on `motion.*`
