@@ -16,7 +16,7 @@ import { useContent, useLanguage } from '@/i18n'
 import { Link } from '@/router'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import CountUp from '@/components/reactbits/CountUp'
-import { EmptyState } from './panels/PanelPrimitives'
+import { EmptyState } from '../../portal/panels/PanelPrimitives'
 import Sparkline from '@/components/ui/Sparkline'
 
 const SERVICE_LABEL = {
