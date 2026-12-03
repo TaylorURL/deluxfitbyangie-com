@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
-import { FIELD_EDGE, FIELD_HEIGHT, FIELD_SURFACE } from '../../lib/field'
+import { FIELD_EDGE, FIELD_HEIGHT, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
 const inputVariants = cva(FIELD_SURFACE, {
   variants: {

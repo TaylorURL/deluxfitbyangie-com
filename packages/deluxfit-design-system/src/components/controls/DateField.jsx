@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
-import { FIELD_EDGE, FIELD_SURFACE } from '../../lib/field'
+import { FIELD_EDGE, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
 /**
  * A date entered in a log is almost always today, and occasionally yesterday.

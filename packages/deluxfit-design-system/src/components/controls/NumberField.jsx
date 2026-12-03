@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useRef } from 'react'
 import { Minus, Plus } from 'lucide-react'
 import { cn } from '../../utils/classes/ClassNameUtility'
-import { FIELD_EDGE, FIELD_SURFACE } from '../../lib/field'
+import { FIELD_EDGE, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
 /**
  * A measurement is entered far more often as a nudge than as a fresh number:

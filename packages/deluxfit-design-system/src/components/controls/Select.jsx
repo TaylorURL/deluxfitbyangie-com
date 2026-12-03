@@ -2,7 +2,7 @@ import { forwardRef } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
-import { FIELD_EDGE, FIELD_HEIGHT, FIELD_SURFACE } from '../../lib/field'
+import { FIELD_EDGE, FIELD_HEIGHT, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
 /**
  * The native control with its OS chrome removed and this system's chevron put
