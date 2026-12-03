@@ -23,7 +23,7 @@ import { previewHref, readPreviewLevel } from '../../utils/portal/PreviewUtility
 import TodayView from './TodayView'
 import PlanPanel from '../../portal/panels/PlanPanel'
 import ProgressPanel from '../../portal/panels/ProgressPanel'
-import BookingsPanel from '../../portal/panels/BookingsPanel'
+import BookingsPanel from './parts/panels/BookingsPanel'
 import MessagesPanel from '../../portal/panels/MessagesPanel'
 import LibraryPanel from '../../portal/panels/LibraryPanel'
 import NutritionPanel from '../../portal/panels/NutritionPanel'
