@@ -10,9 +10,9 @@ import {
   SectionHeading,
   clientLabel,
   fmtDate,
-} from '../../views/admin/parts/AdminPrimitives'
+} from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import ClientDetail from '../../views/admin/parts/clients/ClientDetail'
+import ClientDetail from './parts/clients/ClientDetail'
 
 export default function AdminClients() {
   const { data: clients, loading, error } = useAsyncData(listClients, [], [])

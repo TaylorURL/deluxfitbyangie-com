@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import AdminDashboard from '../../admin/pages/AdminDashboard'
-import AdminClients from '../../admin/pages/AdminClients'
+import AdminClients from '../../views/admin/AdminClientsView'
 import AdminReview from '../../admin/pages/AdminReview'
 import AdminBookings from '../../views/admin/AdminBookingsView'
 import AdminAvailability from '../../views/admin/AdminAvailabilityView'
