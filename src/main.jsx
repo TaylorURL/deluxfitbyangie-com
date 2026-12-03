@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { MotionConfig } from 'framer-motion'
-import './index.css'
+import './styles/index.css'
 import App from './App'
 import { LanguageProvider } from './i18n'
 import AuthProvider from './auth/AuthProvider'
