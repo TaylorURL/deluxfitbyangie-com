@@ -12,7 +12,7 @@ import {
   Textarea,
 } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
-import { useFormSubmission } from './useFormSubmission'
+import { useFormSubmission } from '../../hooks/forms/useFormSubmission'
 import { FormError, FormSuccess } from './FormFeedback'
 
 const INITIAL_VALUES = {
