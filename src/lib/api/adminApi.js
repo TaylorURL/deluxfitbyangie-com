@@ -1,5 +1,5 @@
 import { supabase } from '@/services/supabase/SupabaseService'
-import { invokeOk, isConnectionLost, resolveSignedUrl } from '@/lib/api/functions'
+import { invokeOk, isConnectionLost, resolveSignedUrl } from '@/services/supabase/FunctionService'
 
 /**
  * ADMIN API — the coach/staff data layer.

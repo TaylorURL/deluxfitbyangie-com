@@ -1,4 +1,4 @@
-import { invokeOk } from '@/lib/api/functions'
+import { invokeOk } from '@/services/supabase/FunctionService'
 
 /**
  * Invite a user to DeluxFit via the staff-only `invite-user` edge function.

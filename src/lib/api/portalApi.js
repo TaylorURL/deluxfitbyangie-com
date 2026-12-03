@@ -1,5 +1,5 @@
 import { supabase } from '@/services/supabase/SupabaseService'
-import { invokeOk, resolveSignedUrl } from '@/lib/api/functions'
+import { invokeOk, resolveSignedUrl } from '@/services/supabase/FunctionService'
 
 /**
  * PORTAL API — RLS-scoped reads + edge-function-backed writes for the member
