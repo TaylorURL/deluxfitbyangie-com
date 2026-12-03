@@ -8,7 +8,7 @@
 // link. One of the two should be set.
 
 import { corsHeaders, json } from '../_shared/CORSUtility.ts'
-import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const CATEGORIES = ['workout', 'nutrition', 'education']
 const MEDIA_TYPES = ['video', 'article', 'pdf']

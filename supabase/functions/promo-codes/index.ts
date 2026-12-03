@@ -27,7 +27,7 @@
 // it keeps the discount it was given.
 
 import { corsHeaders, json } from '../_shared/CORSUtility.ts'
-import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 // Pinned so the shape of a promotion code (its `coupon`, its `restrictions`)
 // does not move under this function when the account's default version does.

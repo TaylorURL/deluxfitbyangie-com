@@ -6,7 +6,7 @@
 // messages.attachment_path and served to clients via `signed-url`.
 
 import { corsHeaders, json } from '../_shared/CORSUtility.ts'
-import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
+import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const BUCKET = 'library-media'
 const MAX_BYTES = 500 * 1024 * 1024
