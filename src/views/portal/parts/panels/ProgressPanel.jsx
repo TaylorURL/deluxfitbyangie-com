@@ -18,7 +18,7 @@ import { useAuth } from '@/hooks/auth/useAuth'
 import { getSignedUrl, logProgress, uploadProgressPhoto } from '@/services/portal/PortalService'
 import { toDateKey } from '@/services/bookings/BookingService'
 import { FormError } from '@/components/forms/FormFeedback'
-import { EmptyState, PanelHeading } from '../../views/portal/parts/panels/PanelPrimitives'
+import { EmptyState, PanelHeading } from './PanelPrimitives'
 import Sparkline from '@/components/ui/Sparkline'
 
 const MotionDiv = motion.div
