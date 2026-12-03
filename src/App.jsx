@@ -19,7 +19,7 @@ import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
  */
 const STANDALONE_ROUTES = [
   { path: '/portal', component: lazyChunk(() => import('./portal/ClientPortal')) },
-  { path: '/admin', component: lazyChunk(() => import('./admin/AdminApp')) },
+  { path: '/admin', component: lazyChunk(() => import('./views/admin/AdminView')) },
   { path: '/login', component: lazyChunk(() => import('./pages/auth/Login')) },
   { path: '/signup', component: lazyChunk(() => import('./pages/auth/Signup')) },
   { path: '/reset-password', component: lazyChunk(() => import('./pages/auth/ResetPassword')) },
