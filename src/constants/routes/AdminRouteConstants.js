@@ -19,7 +19,7 @@ import AdminAvailability from '../../views/admin/AdminAvailabilityView'
 import AdminContent from '../../views/admin/AdminContentView'
 import AdminPlans from '../../admin/pages/AdminPlans'
 import AdminNutrition from '../../admin/pages/AdminNutrition'
-import AdminMemberships from '../../admin/pages/AdminMemberships'
+import AdminMemberships from '../../views/admin/AdminMembershipsView'
 import AdminPromoCodes from '../../admin/pages/AdminPromoCodes'
 import AdminStaff from '../../admin/pages/AdminStaff'
 
