@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import AdminDashboard from '../../views/admin/AdminDashboardView'
 import AdminClients from '../../views/admin/AdminClientsView'
-import AdminReview from '../../admin/pages/AdminReview'
+import AdminReview from '../../views/admin/AdminReviewView'
 import AdminBookings from '../../views/admin/AdminBookingsView'
 import AdminAvailability from '../../views/admin/AdminAvailabilityView'
 import AdminContent from '../../views/admin/AdminContentView'
