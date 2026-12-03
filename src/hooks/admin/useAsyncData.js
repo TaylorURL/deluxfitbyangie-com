@@ -1,15 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
-/**
- * Run `loader` on mount and whenever `deps` change, exposing the result
- * alongside the loading and error state the admin pages render from.
- *
- * @template T
- * @param {() => Promise<T>} loader
- * @param {unknown[]} deps
- * @param {T} initial - the data value held while loading and after a failure
- * @returns {{ data: T, loading: boolean, error: string|null, reload: () => Promise<void> }}
- */
+// Runs `loader` when `deps` change. Returns { data, loading, error, reload }; `data` stays
+// `initial` while loading and after a failure.
 export function useAsyncData(loader, deps, initial = null) {
   const [state, setState] = useState({ data: initial, loading: true, error: null })
 

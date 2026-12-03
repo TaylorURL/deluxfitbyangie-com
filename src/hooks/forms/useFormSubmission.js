@@ -8,19 +8,8 @@ const STATUS = {
   error: 'error',
 }
 
-/**
- * Returns:
- *
- *   {
- *     status,           // 'idle' | 'submitting' | 'success' | 'error'
- *     isSubmitting,
- *     isSuccess,
- *     isError,
- *     errorMessage,
- *     submit(payload),  // returns a promise
- *     reset(),
- *   }
- */
+// Returns { status, isSubmitting, isSuccess, isError, errorMessage, submit(payload), reset() };
+// `submit` returns a promise.
 export function useFormSubmission(formKey) {
   const [status, setStatus] = useState(STATUS.idle)
   const [errorMessage, setErrorMessage] = useState(null)

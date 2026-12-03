@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 
-/**
- * Returns the current pathname + hash and a `navigate(href)` setter that uses
- * pushState so back/forward keep working.
- */
 function readLocation() {
   if (typeof window === 'undefined') {
     return { pathname: '/', hash: '' }

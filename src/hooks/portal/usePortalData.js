@@ -13,12 +13,8 @@ import {
   getProgressEntries,
 } from '@/services/portal/PortalService'
 
-/**
- * @param {object} [options]
- * @param {'membership'|'coaching'|null} [options.previewLevel] - render the
- *        portal under a client's access rules instead of the caller's own.
- *        Honoured for staff only; a client already sees their own gate.
- */
+// `previewLevel` shows the portal under a client's access rules instead of the caller's.
+// Only staff can use it; a client already sees their own.
 export function usePortalData({ previewLevel = null } = {}) {
   const { user, isStaff } = useAuth()
   const userId = user?.id
