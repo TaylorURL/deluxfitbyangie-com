@@ -13,7 +13,7 @@
  * rather than from the file tree.
  */
 
-import Home from '../../pages/Home'
+import Home from '../../views/home/HomeView'
 import { lazyChunk } from '../../services/routes/ChunkService'
 import { ROUTE_PATHS } from './RoutePathConstants'
 
