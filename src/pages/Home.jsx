@@ -5,7 +5,7 @@ import { Button, Container, Marquee, Reveal, SectionEyebrow, SplitHeading, cn } 
 import { useContent } from '@/i18n'
 import { Link } from '@/router'
 import FramedPhoto from '@/components/media/FramedPhoto'
-import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
+import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 import PhotoGallery from '@/components/media/PhotoGallery'
 import ProgramsGrid from '@/components/sections/ProgramsGrid'
 import PillarGrid from '@/components/sections/PillarGrid'

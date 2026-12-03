@@ -135,7 +135,7 @@ const insert = `<script>(function(){try{if(document.documentElement.classList.co
  * The first screen's photograph asks again when its fetch fails, and says so
  * only if it never arrives.
  *
- * `src/lib/images.js` gives every `img` the app renders a recovery: it asks
+ * `src/utils/images/ImageUtility.js` gives every `img` the app renders a recovery: it asks
  * again, backing off far enough to outlast a connection that is changing
  * rather than dropping a packet, asks on the spot when the connection comes
  * back, and claims the element as it takes it on — which is how the entry
@@ -333,7 +333,7 @@ const inlined = await new Beasties({
  * reload is still theirs. It needs no storage either, so a privacy mode that
  * refuses `sessionStorage` recovers like any other browser.
  *
- * WHAT IS REPORTED IS THE OUTCOME, NOT EACH ASK — the rule `src/lib/images.js`
+ * WHAT IS REPORTED IS THE OUTCOME, NOT EACH ASK — the rule `src/utils/images/ImageUtility.js`
  * already follows for a photograph. An ask that failed and was answered by the
  * next one is not a reader who lost the page, and the reader this covers never
  * sees anything: the sheet switches on and the only trace is a fault filed

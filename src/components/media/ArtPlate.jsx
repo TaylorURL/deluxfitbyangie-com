@@ -1,5 +1,5 @@
 import { cn } from '@deluxfit/ds'
-import { imageArrived, recoverImage } from '@/lib/images'
+import { imageArrived, recoverImage } from '@/utils/images/ImageUtility'
 
 /**
  * A drawn plate: the site's own picture of a thing a photograph cannot show.

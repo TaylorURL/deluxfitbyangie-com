@@ -9,7 +9,7 @@ import {
   Testimonial,
 } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
-import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
+import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 import { Link } from '@/router'
 import PageHero from '@/components/sections/PageHero'
 import PhotoBand from '@/components/media/PhotoBand'

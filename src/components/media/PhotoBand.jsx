@@ -1,5 +1,5 @@
 import { cn } from '@deluxfit/ds'
-import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/lib/images'
+import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
 /**
  * A photograph run the full width of the page between two sections. It is

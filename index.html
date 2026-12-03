@@ -473,7 +473,7 @@
                 // fetch fails, and the ask that works leaves the reader with
                 // the picture and nothing to be told about. So WHAT IS
                 // REPORTED IS THE OUTCOME, NOT THE ASK - the rule
-                // src/lib/images.js was written to and the one the deferred
+                // src/utils/images/ImageUtility.js was written to and the one the deferred
                 // stylesheet below already follows. It was honoured here only
                 // from the second ask onward, because the mark it was read off
                 // is written by the recovery and the recovery had not run yet;
@@ -492,7 +492,7 @@
                 // after this one. So the decision waits a task: an image
                 // nothing has claimed by then is an image nothing is going to
                 // ask for again, and that is the one that is filed. An image
-                // whose recovery runs out is reported by src/lib/images.js,
+                // whose recovery runs out is reported by src/utils/images/ImageUtility.js,
                 // naming the asks and the span - which is the outcome the
                 // reader actually got and the thing worth knowing.
                 if (tag === 'img' && event.target.dataset) {
