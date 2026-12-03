@@ -11,7 +11,7 @@ import {
   getPlans,
   getProfile,
   getProgressEntries,
-} from '@/lib/api/portalApi'
+} from '@/services/portal/PortalService'
 
 /**
  * @param {object} [options]

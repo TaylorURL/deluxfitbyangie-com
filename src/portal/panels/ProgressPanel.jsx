@@ -15,7 +15,7 @@ import {
 } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
-import { getSignedUrl, logProgress, uploadProgressPhoto } from '@/lib/api/portalApi'
+import { getSignedUrl, logProgress, uploadProgressPhoto } from '@/services/portal/PortalService'
 import { toDateKey } from '@/services/bookings/BookingService'
 import { FormError } from '@/components/forms/FormFeedback'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
