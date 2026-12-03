@@ -24,7 +24,7 @@ import TodayView from './TodayView'
 import PlanPanel from '../../portal/panels/PlanPanel'
 import ProgressPanel from '../../portal/panels/ProgressPanel'
 import BookingsPanel from './parts/panels/BookingsPanel'
-import MessagesPanel from '../../portal/panels/MessagesPanel'
+import MessagesPanel from './parts/panels/MessagesPanel'
 import LibraryPanel from './parts/panels/LibraryPanel'
 import NutritionPanel from '../../portal/panels/NutritionPanel'
 

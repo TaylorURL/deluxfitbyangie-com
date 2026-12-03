@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/auth/useAuth'
 import { getSignedUrl, sendMessage, uploadAttachment } from '@/services/portal/PortalService'
 import { FormError } from '@/components/forms/FormFeedback'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { EmptyState, PanelHeading } from '../../../../portal/panels/PanelPrimitives'
 
 const isVideo = path => /\.(mp4|webm|mov)$/i.test(path || '')
 
