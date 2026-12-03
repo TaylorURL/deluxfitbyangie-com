@@ -1,23 +1,15 @@
-// create-checkout
 // POST { product, quantity?, bookingId?, successUrl, cancelUrl }
-//   product: 'membership' | 'coaching' | 'single_session' | 'live_program'
-//
-// Creates a Stripe Checkout Session via the Stripe REST API.
-//   * membership / coaching  -> mode 'subscription'
-//   * single_session / live_program -> mode 'payment'
-//   * live_program uses `quantity` (number of sessions).
-//
-// Promotion codes are enabled on every session, so a coupon created in Stripe
-// can be redeemed at checkout and, on a subscription, rides the renewals.
-//
-// If STRIPE_SECRET_KEY is missing, returns { configured:false } WITHOUT ever
-// faking a charge.
+//   product: 'membership' | 'coaching' (subscription) or
+//            'single_session' | 'live_program' (one payment; live_program uses
+//            `quantity` as the number of sessions).
+// Creates a Stripe Checkout Session. Every session shows the promo code box.
+// Without STRIPE_SECRET_KEY it returns { configured:false } and charges nothing.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
-// Each env var holds a Stripe price id; the ids live in the Stripe dashboard
-// rather than here so pricing can change without a redeploy.
+// Each variable holds a Stripe price id, kept in Stripe so prices can change
+// without a redeploy.
 //   STRIPE_PRICE_MEMBERSHIP     -> $14.99/mo recurring
 //   STRIPE_PRICE_COACHING       -> $150/mo recurring
 //   STRIPE_PRICE_SINGLE_SESSION -> $75 one-off
@@ -29,12 +21,11 @@ const PRICE_ENV: Record<string, { env: string; mode: 'subscription' | 'payment' 
   live_program: { env: 'STRIPE_PRICE_LIVE_PROGRAM', mode: 'payment' },
 }
 
-// Stripe sends the customer to successUrl / cancelUrl after checkout, and both
-// arrive in the request body, so they have to be pinned to origins we own.
-// Without this an unrelated site can mint a genuine, DeluxFit-branded Checkout
-// session that lands the payer on a page of its choosing once they have paid.
-// Override ALLOWED_REDIRECT_ORIGINS (comma-separated) to authorise preview
-// deployments or a different production domain.
+// successUrl and cancelUrl come from the request, so they must be on this
+// site's own origins. Otherwise another site could start a real DeluxFit
+// checkout that sends the payer to a page it chose. Set
+// ALLOWED_REDIRECT_ORIGINS (comma-separated) to allow preview deployments or
+// another domain.
 const DEFAULT_REDIRECT_ORIGINS = [
   'https://deluxfitbyangie.com',
   'https://www.deluxfitbyangie.com',
@@ -51,8 +42,8 @@ const REDIRECT_ORIGINS = ALLOWED_REDIRECT_ORIGINS.length
   : DEFAULT_REDIRECT_ORIGINS
 
 /**
- * True when `value` is an absolute URL whose origin is one we own. Compares the
- * parsed origin rather than a string prefix, so a lookalike host such as
+ * True when `value` is an absolute URL on one of the allowed origins. Compares
+ * the parsed origin, not a string prefix, so a lookalike host such as
  * https://deluxfitbyangie.com.example.com is rejected.
  */
 function isAllowedRedirect(value: unknown): boolean {
@@ -145,12 +136,9 @@ Deno.serve(async req => {
   form.set('line_items[0][quantity]', String(lineQuantity))
   if (customerEmail) form.set('customer_email', customerEmail)
 
-  // Show the promotion-code field on the Checkout page, so a code created in
-  // Stripe (Product catalog > Coupons) is redeemable without a price of its
-  // own here. On a subscription Stripe carries the coupon onto the
-  // subscription itself, so a code whose duration is `forever` keeps
-  // discounting every renewal rather than the first invoice alone — which is
-  // what a standing rate for one client needs.
+  // Show the promo code box, so a code made in Stripe works without its own price
+  // here. On a subscription Stripe keeps the coupon, so a `forever` code
+  // discounts every renewal, not just the first invoice.
   form.set('allow_promotion_codes', 'true')
 
   // Metadata so the webhook can resolve which membership / booking to update.
