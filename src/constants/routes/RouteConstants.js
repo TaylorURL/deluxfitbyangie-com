@@ -34,7 +34,7 @@ const COMPONENTS = {
   '/single-session': lazyChunk(() => import('../../pages/SingleSession')),
   '/training': lazyChunk(() => import('../../pages/LiveTrainingProgram')),
   '/testimonials': lazyChunk(() => import('../../pages/Testimonials')),
-  '/contact': lazyChunk(() => import('../../pages/Contact')),
+  '/contact': lazyChunk(() => import('../../views/company/ContactView')),
   '/privacy': lazyChunk(() => import('../../pages/legal/Privacy')),
   '/terms': lazyChunk(() => import('../../pages/legal/Terms')),
 }
