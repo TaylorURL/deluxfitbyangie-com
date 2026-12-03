@@ -14,7 +14,7 @@ import {
 import AdminDashboard from '../../admin/pages/AdminDashboard'
 import AdminClients from '../../admin/pages/AdminClients'
 import AdminReview from '../../admin/pages/AdminReview'
-import AdminBookings from '../../admin/pages/AdminBookings'
+import AdminBookings from '../../views/admin/AdminBookingsView'
 import AdminAvailability from '../../views/admin/AdminAvailabilityView'
 import AdminContent from '../../admin/pages/AdminContent'
 import AdminPlans from '../../admin/pages/AdminPlans'
