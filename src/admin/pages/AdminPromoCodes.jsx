@@ -14,7 +14,7 @@ import {
   StatusBadge,
   fmtDate,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 
 const OFFERS = [
   { value: 'first_month_free', label: 'First month free' },

@@ -11,7 +11,7 @@ import {
   clientLabel,
   fmtDate,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 import ClientDetail from '../clients/ClientDetail'
 
 export default function AdminClients() {

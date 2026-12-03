@@ -16,7 +16,7 @@ import {
   SectionCard,
   SectionHeading,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 import ContentRow from '../content/ContentRow'
 import ClientAssignList from '../content/ClientAssignList'
 import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'

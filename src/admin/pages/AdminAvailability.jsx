@@ -15,7 +15,7 @@ import {
   AdminEmpty,
   AdminLoading,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 
 const WEEKDAYS = [
   { value: 0, label: 'Sunday' },

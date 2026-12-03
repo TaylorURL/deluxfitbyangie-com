@@ -12,7 +12,7 @@ import {
   clientLabel,
   fmtDate,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 
 /**
  * Every invite goes through the `invite-user` edge function, which checks that

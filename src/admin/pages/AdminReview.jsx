@@ -9,7 +9,7 @@ import {
   SectionCard,
   SectionHeading,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 import ClientDetail from '../clients/ClientDetail'
 
 export default function AdminReview() {

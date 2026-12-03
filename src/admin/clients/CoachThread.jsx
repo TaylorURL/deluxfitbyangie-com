@@ -3,7 +3,7 @@ import { Loader2, Paperclip, Send } from 'lucide-react'
 import { Button, Textarea, cn } from '@deluxfit/ds'
 import { sendCoachMessage, signedUrl, uploadMedia } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
-import { fmtDateTime } from '../AdminPrimitives'
+import { fmtDateTime } from '../../views/admin/parts/AdminPrimitives'
 
 const isVideo = path => /\.(mp4|webm|mov|m4v)$/i.test(path || '')
 

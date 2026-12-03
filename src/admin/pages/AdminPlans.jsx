@@ -15,7 +15,7 @@ import {
   clientLabel,
   fmtDate,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 
 /**
  * Every write goes through the staff-only `upsert-plan` edge function via the

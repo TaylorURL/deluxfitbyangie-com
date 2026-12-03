@@ -4,7 +4,7 @@ import { Button, Card, Field, Input, MicroLabel, Select, Textarea } from '@delux
 import { deletePlan, savePlan } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { AdminEmpty, StatusBadge, fmtDate } from '../AdminPrimitives'
+import { AdminEmpty, StatusBadge, fmtDate } from '../../views/admin/parts/AdminPrimitives'
 import { deleteProgramPrompt } from '../../constants/admin/ConfirmationConstants'
 
 const emptyForm = () => ({ id: null, title: '', summary: '', status: 'draft', weeks: '' })

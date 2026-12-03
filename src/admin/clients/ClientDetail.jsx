@@ -19,7 +19,7 @@ import {
   fmtDate,
   fmtDateTime,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 import { FormError } from '@/components/forms/FormFeedback'
 import ProgressReview from './ProgressReview'
 import CoachThread from './CoachThread'

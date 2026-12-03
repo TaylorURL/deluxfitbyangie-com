@@ -13,7 +13,7 @@ import {
   fmtDateTime,
   mapById,
   useAsyncData,
-} from '../AdminPrimitives'
+} from '../../views/admin/parts/AdminPrimitives'
 
 const SERVICE_LABEL = {
   single_session: 'Single Live Session',
