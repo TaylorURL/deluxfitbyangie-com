@@ -12,14 +12,9 @@ import { ADMIN_ROUTES, matchAdminRoute } from '../../../constants/routes/AdminRo
 const MotionSpan = motion.span
 
 /**
- * The console's map. On a laptop it is a column down the left edge of the
- * screen, the same object the client portal draws, so a coach moving between
- * the two sides of the application finds the frame where she left it. On a
- * phone ten destinations are too many for a bottom bar, so the rail turns
- * rather than folds: one scrolling row under the header.
- *
- * The marker travels between entries on a shared layout id in both, which is
- * a transform, so it never moves the rail it sits in.
+ * The dashboard's navigation. On a laptop it is a left column, the same as the
+ * client portal's. On a phone, ten links are too many for a bottom bar, so it
+ * becomes one scrolling row under the header.
  */
 function AdminRail({ activePath, identity, onSignOut }) {
   const prefersReducedMotion = useReducedMotion()
