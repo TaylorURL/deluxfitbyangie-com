@@ -2,11 +2,9 @@ import { supabase } from '@/services/supabase/SupabaseService'
 import { invokeOk, resolveSignedUrl } from '@/services/supabase/FunctionService'
 
 /**
- * PORTAL API — RLS-scoped reads + edge-function-backed writes for the member
- * portal. Reads return `[]`/`null` (never throw) when a table is missing or
- * unreachable, so the dashboard degrades to empty states instead of crashing
- * before the migration has been applied. Writes throw so the UI can surface a
- * clear error.
+ * Data calls for the client portal. Reads return `[]` or `null` instead of
+ * throwing when a table is missing or unreachable, so the dashboard shows
+ * empty states instead of crashing. Writes throw so the page can show an error.
  */
 
 const safeSelect = async query => {
@@ -75,14 +73,9 @@ export const getMessages = async userId => {
 }
 
 /**
- * Content library items the user is entitled to or assigned (RLS does the
- * gating).
- *
- * Deliberately not filtered by the reader's interface language. The library is
- * the coach's own uploaded media, titled in whatever language she wrote, and
- * there is one of each file — a video is not re-recorded per locale the way the
- * site's own copy is translated. Gating it on the language the reader happens
- * to be browsing in could only ever hide her work from the people it is for.
+ * Library items the user is entitled to or assigned (RLS does the filtering).
+ * Not filtered by the site language: each file is uploaded once, in whatever
+ * language the coach wrote it, so filtering by language would hide it.
  */
 export const getContentItems = () =>
   safeSelect(supabase.from('content_items').select('*').order('sort', { ascending: true })).then(
@@ -90,13 +83,9 @@ export const getContentItems = () =>
   )
 
 /**
- * The client's active personalized nutrition plan (newest active first),
- * returned as `{ plan, error }`.
- *
- * A plan nobody has written yet and a plan the read could not reach are the
- * same `null` to a caller that only gets the row back, so the panel would tell
- * an active coaching client "nothing written yet" for a read that failed. The
- * reason travels with the result instead, and the panel says which one it is.
+ * The client's active nutrition plan (newest first), returned as
+ * `{ plan, error }`, so the panel can tell "nothing written yet" apart from a
+ * read that failed.
  */
 export const getNutritionPlan = async userId => {
   const { data, error } = await supabase
@@ -111,15 +100,13 @@ export const getNutritionPlan = async userId => {
   return { plan: data ?? null, error: null }
 }
 
-// Mutations — all routed through edge functions (never direct table writes)
-
 /** Insert a progress entry via the `log-progress` edge function. */
 export async function logProgress(entry) {
   const data = await invokeOk('log-progress', entry, 'Could not save your entry.')
   return data?.entry
 }
 
-/** Send a message to Angie via the `send-message` edge function. */
+/** Send a message to the coach through the `send-message` edge function. */
 export async function sendMessage({ body, attachmentPath }) {
   const data = await invokeOk(
     'send-message',
