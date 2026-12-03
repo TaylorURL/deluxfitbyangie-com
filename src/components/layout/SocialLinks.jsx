@@ -1,10 +1,7 @@
 import { cn } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 
-/**
- * lucide ships no TikTok icon, so this inline SVG stands in and takes the same
- * sizing contract as the icons beside it.
- */
+/** lucide has no TikTok icon, so this inline SVG stands in, sized like the icons beside it. */
 function TikTokGlyph({ className }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
@@ -18,8 +15,8 @@ export default function SocialLinks({ size = 'md' }) {
   const buttonSize = size === 'sm' ? 'h-10 w-10' : 'h-11 w-11'
   const iconSize = size === 'sm' ? 'h-4 w-4' : 'h-5 w-5'
 
-  // A row of icons with nothing behind them is worse than no row, and a caller
-  // that frames this in a headed block tests `footer.socials.length` too.
+  // Draw nothing when there are no links. Callers that wrap this in a headed
+  // block check `footer.socials.length` too.
   if (!footer.socials.length) return null
 
   return (

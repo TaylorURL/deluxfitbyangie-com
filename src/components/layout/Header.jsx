@@ -11,22 +11,16 @@ import { normalizePath } from '@/constants/routes/RouteConstants'
 import BrandLogo from '@/components/layout/BrandLogo'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 
-/**
- * Client portal entry — the "Client Login" affordance routes here. The portal
- * is gated by ProtectedRoute; unauthenticated visitors bounce to
- * /login?next=/portal.
- */
+/** The "Client Login" link. ProtectedRoute sends signed-out visitors to /login?next=/portal. */
 const PORTAL_HREF = '/portal'
 
 /** Staff-only backend. The link is gated on the signed-in role being 'staff'. */
 const ADMIN_HREF = '/admin'
 
 /**
- * The four top-level destinations. The three service pages are not among them:
- * they are one decision — which program — and a bar that lists them separately
- * asks a visitor to make that decision from four words with no prices and no
- * differences shown. They live in the panel `programs` opens, where each one
- * gets the line that tells them apart.
+ * The four main links. The three service pages aren't listed: picking one is a
+ * single choice, so they sit together in the `programs` panel, where each
+ * shows what sets it apart and its price.
  */
 const DESTINATIONS = [
   { key: 'about', href: '/about' },
@@ -38,11 +32,8 @@ const DESTINATIONS = [
 const PANEL_SERVICES = ['membership', 'coaching', 'singleSession', 'liveProgram']
 
 /**
- * Whether anything has scrolled beneath the bar. The position is read from a
- * motion value rather than from a scroll listener: a listener fires on every
- * frame, batches nothing, and here it would be setting a boolean that changes
- * twice in a page. The event only reaches React when the boolean actually
- * flips.
+ * Whether anything has scrolled under the bar. Read from a motion value, not a
+ * scroll listener, so React only hears about it when the value flips.
  */
 function useScrolled(threshold = 12) {
   const { scrollY } = useScroll()
@@ -57,10 +48,9 @@ function useScrolled(threshold = 12) {
 }
 
 /**
- * iOS-safe body scroll lock. Plain `overflow: hidden` does not stop momentum
- * scroll on mobile Safari, and toggling it can leave the page jumped to top
- * once the menu closes. Pinning the body with `position: fixed` and a negative
- * top offset locks scroll without losing the user's place.
+ * Body scroll lock that works on iOS. `overflow: hidden` doesn't stop momentum
+ * scrolling on mobile Safari and can jump the page to the top on close, so the
+ * body is pinned with `position: fixed` and a negative top offset.
  */
 function useBodyScrollLock(locked) {
   const scrollYRef = useRef(0)
@@ -123,12 +113,7 @@ function PillLink({ href, label, active }) {
   )
 }
 
-/**
- * The programs panel, laid out inside the bar's own surface rather than under
- * it. Four rows, each carrying the service's name, the line that tells it
- * apart, and its price — which is the comparison a visitor opening this menu
- * is actually making.
- */
+/** The programs panel: four rows, each with the service name, what sets it apart, and its price. */
 function ProgramsPanel({ services, header, onNavigate, ...props }) {
   return (
     <div className="border-t border-df-border px-2 pb-2 pt-3" {...props}>
@@ -203,13 +188,9 @@ export default function Header() {
 
   return (
     <>
-      {/* The bar is content-sized and detached from every edge, so it reads as
-          an object standing over the page rather than as a band welded to the
-          top of it. Below `lg` it holds the wordmark alone: the destinations
-          and the one action move to the bottom of the screen, where a thumb
-          already is. */}
-      {/* The page acknowledges the open panel. Without it the two read as one
-          plane and the type behind the menu competes with the type inside it. */}
+      {/* A floating pill. Below `lg` it holds only the wordmark; the links and
+          main action move to a bar at the bottom of the screen. */}
+      {/* Dim the page behind the open panel, so its text doesn't compete with the menu. */}
       <div
         aria-hidden="true"
         onMouseEnter={() => setPanelOpen(false)}
@@ -230,12 +211,9 @@ export default function Header() {
           onMouseLeave={() => setPanelOpen(false)}
           className={cn(
             'pointer-events-auto w-auto max-w-full overflow-hidden rounded-df-xl transition-[background-color,box-shadow] duration-df-base ease-df-out',
-            // Two states and nothing between them. At the top of the page the
-            // bar is the hero's own ground and carries no box; the moment
-            // anything passes under it, it takes a surface. With the panel open
-            // that surface goes fully solid: a menu that lets the page show
-            // through puts two pages of type on top of each other exactly when
-            // a visitor is reading to choose.
+            // At the top of the page the bar has no background. Once anything scrolls
+            // under it, it gets one, and with the panel open it is fully solid so page
+            // text doesn't show through the menu.
             scrolled
               ? 'bg-df-glass-fill shadow-df-lg [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]'
               : 'bg-transparent',
@@ -313,14 +291,10 @@ export default function Header() {
             </div>
           </div>
 
-          {/* The panel is the bar: its height grows and the rows lay out inside
-              the same rounded surface, so there is no seam and nothing floats
-              beneath a bar it does not touch.
-              It stays in the document rather than mounting on open, so the id
-              the trigger names in aria-controls always resolves to something,
-              and it opens on a grid row travelling 0fr to 1fr - a transition
-              the compositor finishes even in a tab the browser has throttled,
-              which an animated height driven from frames does not. */}
+          {/* The panel grows inside the bar itself. It stays in the page even when
+              closed, so the id in aria-controls always exists. It opens with a grid
+              row going from 0fr to 1fr, a CSS transition that still finishes in a
+              throttled background tab. */}
           <div
             id="programs-panel"
             className={cn(
@@ -328,10 +302,8 @@ export default function Header() {
               panelOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
             )}
           >
-            {/* A collapsed row still holds its children's boxes: they are clipped
-                rather than removed, so find-in-page and hit testing still reach
-                them. Visibility takes them out, and it is delayed past the
-                collapse so the rows do not blank before the panel has closed. */}
+            {/* Collapsed rows are clipped, not removed. Visibility hides them, delayed
+                until the panel has finished closing. */}
             <div
               className={cn(
                 'min-h-0 overflow-hidden transition-[visibility] duration-0 ease-linear motion-reduce:transition-none',
@@ -349,9 +321,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* The phone gets the bar at the other end. The one action the site is
-          asking for sits under the thumb from anywhere on the page, with the
-          way into everything else beside it. */}
+      {/* On phones the bar sits at the bottom, with the main action under the thumb. */}
       <div
         className="fixed inset-x-0 bottom-0 z-sticky border-t border-df-border bg-df-bg-elevated px-4 py-3 lg:hidden"
         style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + 0.75rem)' }}
@@ -392,20 +362,16 @@ export default function Header() {
 }
 
 /**
- * The menu rises from the edge the button that opened it sits on, so the thing
- * that opened it and the thing it opened are in the same place and every row
- * lands inside thumb reach. It scrolls inside itself against the visible
- * viewport rather than against the document, which is what stops the last row
- * of a long menu sitting under the browser's own chrome.
+ * The menu slides up from the edge its button is on, so every row is in thumb
+ * reach. It scrolls inside the visible viewport, so the last row isn't hidden
+ * under the browser's own toolbar.
  */
 function MobileNav({ open, onClose, nav, services, header, brand, isStaff, isActive }) {
-  // The sheet stays in the document once it has been opened, so the id the
-  // trigger names resolves to the panel itself rather than to a wrapper with
-  // no box. `hidden` is what closes it, and it waits for the slide out.
+  // Once opened, the sheet stays in the page, so the trigger's id points at it.
+  // `hidden` closes it, after the slide-out finishes.
   const [rendered, setRendered] = useState(open)
-  // Set during render rather than in an effect: an effect would leave one
-  // frame in which the sheet is told to travel while its wrapper is still
-  // display:none, and an element that is not laid out does not animate.
+  // Set during render, not in an effect: an effect would leave one frame where
+  // the wrapper is still display:none, and a hidden element can't animate.
   if (open && !rendered) setRendered(true)
 
   if (typeof document === 'undefined') return null
@@ -426,11 +392,9 @@ function MobileNav({ open, onClose, nav, services, header, brand, isStaff, isAct
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         )}
       />
-      {/* The sheet travels on a CSS transition rather than on the motion
-          library. A spring is driven from animation frames, and a tab the
-          browser has throttled stops handing them out - which strands the
-          panel halfway up the screen with no way back. A transition is the
-          compositor's own job and always arrives. */}
+      {/* Animated with a CSS transition, not the motion library: a throttled
+          background tab stops animation frames, which would leave the sheet stuck
+          halfway. CSS transitions always finish. */}
       <div
         id="site-navigation"
         role="dialog"

@@ -2,22 +2,10 @@ import { cn } from '@deluxfit/ds'
 import { Link } from '@/components/routing/Link'
 
 /**
- * The chip in the corner of a signed-in shell: sign out, back to the site, the
- * way into the console.
- *
- * The portal, the coach panel and the auth pages each wrote this control out
- * longhand — six copies of one forty-word class string, which is how three
- * screens of one application end up with three slightly different chrome
- * treatments. One height, one hover, one label register, one place to change
- * them.
- *
- * The label hides under `sm` and the icon carries the meaning there, so the
- * accessible name comes from `label` in both states: on a phone it is the only
- * name the control has.
- *
- * `native` renders a plain anchor rather than a routed link, for the door out
- * of a signed-in shell — a full document load is what drops the portal or the
- * console bundle instead of carrying it into the public site.
+ * The chip in the corner of a signed-in shell: sign out, back to the site, or
+ * into the dashboard. Below `sm` only the icon shows, so `label` is always the
+ * accessible name. `native` uses a plain anchor, so leaving a signed-in shell
+ * does a full page load and drops the portal or dashboard code.
  *
  * @param {object} props
  * @param {React.ComponentType} props.icon

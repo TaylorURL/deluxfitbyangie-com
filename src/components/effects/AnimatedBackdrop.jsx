@@ -5,22 +5,15 @@ import { documentDrawsInSoftware } from '@/services/rendering/SoftwareRendererSe
 import { lazyChunk } from '@/services/routes/ChunkService'
 
 /*
- * The three canvases carry `ogl` and their shaders — around 64KB that renders
- * a decorative layer behind the page. Imported statically they join the route's
- * own module graph, so the page cannot evaluate until the WebGL library has
- * downloaded, and the shader compile lands on the main thread while the first
- * screen is still being painted. Behind `lazy` the route renders on its own and
- * the backdrop arrives into the finished page.
+ * The canvases bring in `ogl` and shaders (about 64KB) for a decorative layer.
+ * Loading them with `lazy` lets the page render first; a static import would
+ * make the page wait for them.
  */
 const Aurora = lazyChunk(() => import('@/components/reactbits/Aurora'))
 const Particles = lazyChunk(() => import('@/components/reactbits/Particles'))
 const Threads = lazyChunk(() => import('@/components/reactbits/Threads'))
 
-/*
- * Whether this machine draws in software, read once for the module. The head
- * settles it before the first frame and it cannot change afterwards, so there
- * is nothing here for a render to ask again.
- */
+/* Whether this machine draws in software. index.html decides it before first paint, and it can't change. */
 const SOFTWARE = documentDrawsInSoftware()
 
 const AURORA_TOKENS = ['--df-aurora-deep', '--df-aurora-mid', '--df-aurora-black']
@@ -40,13 +33,8 @@ export default function AnimatedBackdrop({ variant = 'aurora', className = '', o
   const [threadColor] = useTokenColors(THREAD_TOKENS)
 
   /*
-   * The stylesheet already paints the page flat where there is no GPU behind
-   * it, and a canvas is the part of that page a stylesheet cannot reach: a
-   * shader compiled and rasterised on the CPU holds the same thread the page
-   * is laid out on, and a field below the fold is drawn there for a reader who
-   * has not scrolled to it. Deciding here rather than inside each canvas means
-   * the chunk carrying them is never asked for at all. A machine with a GPU
-   * never takes this branch and sees the backdrop as designed.
+   * The stylesheet already flattens the page without a GPU, but it can't reach a
+   * canvas. Skipping the backdrop here means its chunk is never even loaded.
    */
   if (prefersReducedMotion || SOFTWARE) return null
 

@@ -35,12 +35,9 @@ export default function AuthShell({ children }) {
         </Container>
       </header>
 
-      {/* The card alone in the middle of a wide screen is a form in a void.
-          Past the desktop breakpoint the left five columns carry a photograph
-          under the slogan, so the sign-in reads as a door into the same site
-          rather than a widget from somewhere else. The phone gets the card
-          alone: there is no room beside it, and the photo would only push the
-          first field below the fold. */}
+      {/* On desktop, the left five columns show a photo under the slogan, so
+          sign-in looks like part of the site. Phones get the card alone, so the
+          first field stays on screen. */}
       <main className="flex flex-1">
         <div className="grid w-full lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <aside

@@ -4,15 +4,12 @@ import { Link } from '@/components/routing/Link'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'
 
 /**
- * The first screen of every inner page. The headline fills the column; behind
- * it the ground carries a dot grid and one large crimson bloom off the top
- * corner, so the page opens on the brand before a word is read. The grain on
- * top is what keeps the black from reading as an unloaded screen.
+ * The first screen of every inner page: a large headline over a dot grid, a red
+ * glow from the top corner, and a fine grain.
  *
  * @param {object} props
  * @param {string} props.eyebrow
- * @param {string} props.heading - the page's h1; every route that renders this
- *   takes its top-level subject from it, so there is exactly one per page
+ * @param {string} props.heading - the page's h1; there is exactly one per page
  * @param {string} [props.accent]
  * @param {string} [props.subhead]
  * @param {{ label: string, href: string }} [props.primary]

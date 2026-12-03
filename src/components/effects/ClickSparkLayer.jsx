@@ -4,11 +4,8 @@ import { ClickSpark } from '@/components/reactbits'
 const SPARK_TOKENS = ['--df-accent-bright']
 
 /**
- * Site-wide crimson spark burst on every click. Spans the document so the
- * effect reaches every page.
- *
- * The spark is painted to a canvas, which resolves no `var()` of its own, so
- * the accent has to be read off the token before it can be handed over.
+ * A red spark burst on every click, across the whole site. The canvas can't use
+ * `var()`, so the accent color is read from its token first.
  */
 export default function ClickSparkLayer({ children }) {
   const [sparkColor] = useTokenColors(SPARK_TOKENS)

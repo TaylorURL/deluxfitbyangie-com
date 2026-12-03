@@ -2,17 +2,9 @@ import { useCallback, useRef } from 'react'
 import { cn } from '@deluxfit/ds'
 
 /**
- * A card that lights a soft radial under the pointer.
- *
- * The pointer position is written straight to a custom property on the layer
- * rather than held in state: it arrives on every mouse move, and a re-render
- * per frame is what makes an effect like this stutter on a long page. The
- * gradient reads the property, so the browser repaints one element and React
- * is not involved.
- *
- * The card itself carries the system's own card treatment — the same surface,
- * corner and ring every other card has — so the spotlight is the only thing
- * this component adds and callers never override the box back into shape.
+ * A card with a soft glow under the pointer. The pointer position goes straight
+ * into a CSS variable, not React state, so mouse moves don't re-render. It uses
+ * the system's normal card style.
  */
 const SpotlightCard = ({
   children,

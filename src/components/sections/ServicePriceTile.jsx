@@ -3,12 +3,9 @@ import { Badge, Button, MicroLabel, SplitHeading, cn } from '@deluxfit/ds'
 import { Link } from '@/components/routing/Link'
 
 /**
- * The price tile that stands beside a service page's headline: what the thing
- * is, what it costs, the first few things it contains, and the way in.
- *
- * It opens on a band — red for the recommended program, a hairline for the
- * rest — so it shares a silhouette with the pricing cards further down the
- * page and a visitor recognises the tile as the same object at the top.
+ * The price tile beside a service page's headline: what it is, the price, the
+ * first few inclusions, and the button. Its top band (red if recommended, thin
+ * otherwise) matches the pricing cards lower on the page.
  *
  * @param {object} props
  * @param {object} props.service - an entry from the content tree's `services`
@@ -48,10 +45,8 @@ export default function ServicePriceTile({ service, includes, note, recommended 
         <SplitHeading as="p" size="card" text={service.name} className="text-df-text" />
 
         <div className="mt-5 flex items-end gap-2 border-b border-df-border pb-6">
-          {/* Written once, at the figure. It used to count up from zero, which
-              meant the first thing a visitor read was a price the service does
-              not have — and in a tab the browser has throttled, the frame loop
-              never runs and $0 is the only price ever drawn. */}
+          {/* Show the real price right away. Don't count up from zero: in a throttled
+              tab the animation never runs and $0 stays on screen. */}
           <span className="font-400 font-display text-[clamp(3.25rem,12vw,5.25rem)] tabular-nums leading-[0.8] tracking-[-0.03em] text-df-text">
             {service.price}
           </span>

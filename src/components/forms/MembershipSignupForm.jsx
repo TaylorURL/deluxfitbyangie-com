@@ -8,23 +8,17 @@ import { submitForm } from '@/services/forms/FormSubmissionService'
 import { startCheckout } from '@/services/payments/PaymentService'
 import { FormError, FormSuccess } from './FormFeedback'
 
-// Where a signed-out visitor is sent to get an account, and what brings them
-// back to this form once they have one.
+// Where a signed-out visitor goes to make an account, and the path that brings them back here.
 const SIGNUP_HREF = `/signup?next=${encodeURIComponent('/membership#sign-up')}`
 
 const STATUS = { idle: 'idle', working: 'working', success: 'success', error: 'error' }
 
 /**
- * Captures the basics, then sends the visitor to Stripe Checkout for the
- * recurring subscription. When Stripe is not configured the intent is recorded
- * instead and a plain "payments coming online" notice is shown — never a fake
- * charge.
- *
- * An account comes first, because the membership is the portal and the
- * subscription has to belong to somebody. `create-checkout` stamps the session
- * with the signed-in user, and `stripe-webhook` reads that stamp to decide
- * whose access to open; a payment made signed out carries no such stamp, so it
- * would take the money and unlock nothing until someone noticed by hand.
+ * Collects the basics, then sends the visitor to Stripe Checkout for the
+ * subscription. If Stripe isn't set up, it records the interest and shows a
+ * notice instead of faking a charge. The visitor must sign in first:
+ * `stripe-webhook` opens access for the user that `create-checkout` attached,
+ * so a payment made signed out would take the money and unlock nothing.
  */
 export default function MembershipSignupForm() {
   const { membership, forms } = useContent()
@@ -55,9 +49,9 @@ export default function MembershipSignupForm() {
     setErrorBody(null)
     try {
       const result = await startCheckout('membership')
-      if (result.status === 'redirecting') return // browser is navigating to Stripe
-      // No redirect means Stripe is not configured, so record the interest and
-      // say so rather than confirming a subscription that does not exist.
+      if (result.status === 'redirecting') return // The browser is now going to Stripe.
+      // No redirect means Stripe isn't set up, so record the interest and say so
+      // instead of confirming a subscription that doesn't exist.
       await submitForm('membership-signup', values)
       setNotice(result.message)
       setStatus(STATUS.success)

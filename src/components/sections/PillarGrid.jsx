@@ -1,13 +1,8 @@
 import { Reveal, SplitHeading } from '@deluxfit/ds'
 
 /**
- * Three things a page rests on, set as three cards under one numbering.
- *
- * Each card opens on its numeral at display scale, with the icon in a red
- * disc beside it: the number says there are three and this is which, and the
- * disc carries the brand into the card without the title having to. The
- * three share one ground so the eye reads across them as one sentence with
- * three clauses.
+ * Three numbered cards on one shared background, each with its number in large
+ * type and its icon in a red circle.
  *
  * @param {object} props
  * @param {Array<{icon: React.ComponentType, title: string, description: string}>} props.items

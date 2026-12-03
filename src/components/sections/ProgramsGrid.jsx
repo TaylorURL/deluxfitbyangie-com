@@ -23,11 +23,8 @@ export default function ProgramsGrid({ id = 'programs', highlightServiceId }) {
     >
       <AnimatedBackdrop variant="particles" opacity={0.5} />
 
-      {/* Two by two rather than four across. At four across inside the reading
-          width each card is under three hundred pixels, which sets the price
-          small and wraps every inclusion; at two across the card is wide enough
-          to lay the figure beside the list, and four programs still fit one
-          screen. */}
+      {/* Two across, not four: at four each card is too narrow for the price and
+          list to sit side by side. */}
       <div className="grid items-stretch gap-5 sm:gap-6 lg:grid-cols-2">
         {ordered.map((service, index) => (
           <Reveal key={service.id} delay={index * 0.06} className="flex">
@@ -44,9 +41,8 @@ export default function ProgramsGrid({ id = 'programs', highlightServiceId }) {
 }
 
 /**
- * Feeds a service entry into PricingCard. The bullet list is `includes` on
- * most services and `perfectFor` on the single session, which describes what
- * the session suits rather than what it contains.
+ * Turns a service into a PricingCard. The bullets come from `includes`, or from
+ * `perfectFor` for the single session, which lists who it suits.
  */
 function PricingCardLink({ service, highlighted, className }) {
   return (

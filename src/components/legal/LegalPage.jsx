@@ -5,14 +5,9 @@ import { Link } from '@/components/routing/Link'
 import PageHero from '@/components/sections/PageHero'
 
 /**
- * Renders the privacy policy and the terms of service. Both are a heading, a
- * standfirst, and a run of headed prose, so one component draws whichever
- * document its route hands it.
- *
- * On a wide screen the run of prose takes the right two thirds and a list of
- * its headings holds the left, pinned while the prose scrolls past it. A
- * legal page is read for one section, not front to back, and a contents list
- * is how a reader finds that section without scrolling for it.
+ * Draws the privacy policy or the terms of service. On wide screens a list of
+ * section headings stays pinned on the left while the text scrolls, because
+ * people read a legal page for one section.
  *
  * @param {object} props
  * @param {'privacy'|'terms'} props.document - which document under `legal`
@@ -31,9 +26,7 @@ export default function LegalPage({ document }) {
         subhead={doc.subhead}
       />
 
-      {/* No heading of its own: the hero above already states the document's
-          title, and repeating it puts the same sentence in the h1 and the h2
-          under it. */}
+      {/* No heading here: the hero above already shows the title. */}
       <Section>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <nav

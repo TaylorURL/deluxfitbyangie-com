@@ -1,18 +1,9 @@
 import { Reveal, Section, SplitHeading, cn } from '@deluxfit/ds'
 
 /**
- * What a program includes, drawn as a ledger rather than a grid of tiles.
- *
- * Nine tiles in three rows, each with an icon in a tinted square, is the
- * layout every template ships, and it reads as one before a word of it is
- * read. A numbered row under a hairline is the shape of a list of terms,
- * which is what an inclusion is: the number says how many there are, the
- * rule says each one is a line item, and the two columns keep the list to a
- * screen. The icon stays, small and quiet at the end of the row, where it
- * confirms the title rather than announcing it.
- *
- * `children` are the drawn plates that go under the list, where a page has
- * something of its own to show alongside what it includes.
+ * What a program includes, as a numbered list under thin lines, in two columns,
+ * with a small icon at the end of each row. `children` are drawings shown
+ * under the list.
  *
  * @param {object} props
  * @param {string} props.eyebrow

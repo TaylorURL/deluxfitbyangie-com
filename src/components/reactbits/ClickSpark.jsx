@@ -18,12 +18,9 @@ const ClickSpark = ({
   const wakeRef = useRef(null)
 
   /*
-   * The canvas is pinned to the viewport rather than stretched over the
-   * document. A spark lives for less than half a second at the point of the
-   * click, so nothing is ever drawn outside the screen, and a surface sized to
-   * the whole page is a backing store of tens of megabytes that is reallocated
-   * and re-rastered every time the document grows — which it does on each lazy
-   * image and each font swap during load.
+   * The canvas covers the viewport, not the whole page: sparks last under half a
+   * second at the click, and a page-sized canvas would use tens of megabytes and
+   * be redrawn each time the page grows.
    */
   useEffect(() => {
     const canvas = canvasRef.current
@@ -67,12 +64,7 @@ const ClickSpark = ({
     [easing]
   )
 
-  /*
-   * The loop runs only while there is a spark to draw. A frame callback that
-   * re-queues itself unconditionally holds a wake every 16ms for the length of
-   * the visit, and competes with every interaction on the page to clear an
-   * empty canvas.
-   */
+  /* Run the loop only while a spark is showing, so an empty canvas doesn't keep the CPU busy. */
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -127,10 +119,8 @@ const ClickSpark = ({
   }, [sparkColor, sparkSize, sparkRadius, duration, easeFunc, extraScale])
 
   /*
-   * The burst is bound to the wrapper element rather than passed as an onClick
-   * prop. A decorative div carrying a click handler reads to a screen reader,
-   * and to anything walking the accessibility tree, as something to act on.
-   * The listener does the same work and leaves the element inert.
+   * Listen on the wrapper instead of using an onClick prop, so screen readers
+   * don't treat this decorative div as something to click.
    */
   useEffect(() => {
     const surface = surfaceRef.current

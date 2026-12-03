@@ -3,19 +3,10 @@ import { Button } from '@deluxfit/ds'
 import { isChunkLoadError, reloadForCurrentBuild } from '@/services/routes/ChunkService'
 
 /*
- * The last thing between a thrown render and an empty document.
- *
- * React unmounts the entire tree when a render throws with nothing above it to
- * catch the throw, and the reader is left looking at the background colour with
- * no way to tell that anything happened. That is worth catching whatever threw,
- * but the case it is here for is a chunk the build no longer has: the reader is
- * running a build that has been replaced, so this asks for the current document
- * and only draws when that cannot be done.
- *
- * It sits above the language provider, so it cannot read its copy from the
- * content tree — the tree is itself a chunk, and a reader who switched to
- * Spanish across a deploy is exactly who ends up here. The two strings are
- * taken off the document's own language instead.
+ * Catches a render error so the page isn't left blank. It's mainly for a chunk
+ * removed by a newer deploy: it reloads onto the current build, and draws a
+ * fallback only if it can't. It sits above the language provider, so its two
+ * strings are picked by the document's language instead of the content files.
  */
 
 const COPY = {
@@ -48,10 +39,9 @@ export default class AppErrorBoundary extends Component {
 
   componentDidCatch(error) {
     /*
-     * A chunk that has gone is recoverable and nothing else here is, so this is
-     * the one error that does not draw. `reloadForCurrentBuild` allows itself
-     * one reload per visit; when it declines, the fallback below is what the
-     * reader gets, and its button is the same reload under their own hand.
+     * A missing chunk is the one error that can be fixed by reloading, so it
+     * doesn't draw. `reloadForCurrentBuild` reloads once per visit; after that
+     * the fallback shows, and its button reloads by hand.
      */
     if (isChunkLoadError(error)) reloadForCurrentBuild()
   }

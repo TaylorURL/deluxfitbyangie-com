@@ -2,15 +2,8 @@ import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { cn } from '@deluxfit/ds'
 
 /**
- * The two answers a form gives back, drawn the same way.
- *
- * They were two treatments before — different corners, different padding,
- * different type — which read as two different systems talking about the same
- * submission. One shape, and the tone is the only thing that changes.
- *
- * Neither carries a margin of its own: where a message sits is the form's
- * business, not the message's. Inside, the heading and the body are spaced by
- * the stack's gap, so a message with no heading has no gap to leave behind.
+ * The success and error messages a form shows, in one shared style. They have
+ * no outer margin, so the form decides where they sit.
  */
 const SHELL = 'flex items-start gap-3 rounded-df-md border px-4 py-3.5 text-sm leading-relaxed'
 

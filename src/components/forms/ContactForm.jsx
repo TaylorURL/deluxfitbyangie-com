@@ -34,7 +34,7 @@ export default function ContactForm() {
     try {
       await submit(values)
     } catch {
-      /* surfaced via hook */
+      /* useFormSubmission shows the error. */
     }
   }
 

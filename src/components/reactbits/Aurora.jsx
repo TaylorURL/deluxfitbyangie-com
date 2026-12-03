@@ -120,9 +120,8 @@ export default function Aurora(props) {
 
   const ctnDom = useRef(null)
 
-  // Parsing three hex strings into GL floats is the same work on every frame as
-  // it is once, so it is keyed on the stops themselves and handed to the loop
-  // through a ref the effect never has to be rebuilt for.
+  // Convert the hex colors once per change, not every frame, and hand them to
+  // the loop through a ref.
   const colorStopsKey = colorStops.join('|')
   const colorStopsArray = useMemo(
     () =>
@@ -140,19 +139,16 @@ export default function Aurora(props) {
     const ctn = ctnDom.current
     if (!ctn) return
 
-    // Devices that cannot create a WebGL context (some ChromeOS builds, older
-    // GPUs, software-only renderers) would crash OGL's Renderer constructor.
-    // Detecting support up front lets the component stay mounted as an empty
-    // container rather than throwing into the error boundary.
+    // Some devices can't create a WebGL context, which would crash OGL's Renderer.
+    // Checking first lets the component stay mounted as an empty box.
     const probe = document.createElement('canvas')
     const probeCtx = probe.getContext('webgl2') || probe.getContext('webgl')
     if (!probeCtx) return
     const software = drawsInSoftware(probeCtx)
     probeCtx.getExtension('WEBGL_lose_context')?.loseContext()
 
-    // No geometry edge reaches the screen — the quad covers the viewport and
-    // everything visible is a soft gradient inside it — so multisampling costs
-    // a multiple of the fragment work and resolves to the same pixels.
+    // No edges reach the screen (it's one soft gradient), so multisampling would
+    // cost extra work for the same pixels.
     const renderer = new Renderer({
       alpha: true,
       premultipliedAlpha: true,
@@ -166,9 +162,8 @@ export default function Aurora(props) {
 
     let program
 
-    // The gradient is shaded per pixel, so its cost scales with the size of the
-    // drawing buffer. Past this width the noise field is soft enough that
-    // rendering under 1:1 and letting the canvas scale up is indistinguishable.
+    // Cost grows with canvas size. Past this width the gradient is soft enough
+    // that rendering smaller and scaling up looks the same.
     const MAX_RENDER_DIM = 1920
     function resize() {
       if (!ctn) return
@@ -211,9 +206,7 @@ export default function Aurora(props) {
       program.uniforms.uColorStops.value = colorStopsRef.current
       renderer.render({ scene: mesh })
     }
-    // A wash a machine with no GPU would have to draw in software is drawn
-    // once and held: on one of those a frame costs more than the page paints
-    // in the same time.
+    // Without a GPU, draw one frame and stop: each frame would cost more than the page.
     const stopPump = software ? () => {} : framePump(ctn, draw)
 
     resize()

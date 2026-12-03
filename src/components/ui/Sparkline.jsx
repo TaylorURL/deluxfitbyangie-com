@@ -2,16 +2,9 @@ import { useId } from 'react'
 import { buildSparkline } from '@/utils/charts/SparklineUtility'
 
 /**
- * One drawing of a figure over time, for both sides of the application.
- *
- * The coach panel drew its own — a thinner line, no fill, a smaller dot, a
- * darker accent — from the same numbers the client's chart is built from. Two
- * pictures of one weight trend is one picture too many: the coach and the
- * client should be looking at the same thing when they talk about it.
- *
- * The gradient's id is generated per instance. A fixed one collides the moment
- * a page carries two charts, and the second one silently takes the first one's
- * fill.
+ * A chart of a number over time, used by both the portal and the coach
+ * dashboard, so the coach and client see the same picture. The gradient id is
+ * unique per chart, because two charts sharing an id would share one fill.
  */
 export default function Sparkline({ values, width = 280, height = 48, label }) {
   const fillId = useId()
