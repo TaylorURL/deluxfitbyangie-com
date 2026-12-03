@@ -1,2 +1,3 @@
 export { LanguageProvider } from '../context/language/LanguageContext'
-export { useLanguage, useContent } from '../hooks/language/useLanguage'
+export { useLanguage } from '../hooks/language/useLanguage'
+export { useContent } from '../hooks/language/useContent'
