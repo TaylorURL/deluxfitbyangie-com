@@ -5,7 +5,7 @@
 // storage path. The path is then stored on a content_items.media_path or a
 // messages.attachment_path and served to clients via `signed-url`.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 const BUCKET = 'library-media'

@@ -5,7 +5,7 @@
 // partial unique index preventing double-booking; a 23505 conflict -> 409.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/CORSUtility.ts'
 
 const SLOT_MINUTES = 60
 

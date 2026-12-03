@@ -26,7 +26,7 @@
 // Turning a code off stops new redemptions. A subscription that already used
 // it keeps the discount it was given.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 // Pinned so the shape of a promotion code (its `coupon`, its `restrictions`)

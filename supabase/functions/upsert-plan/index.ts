@@ -3,7 +3,7 @@
 // Auth REQUIRED + staff only. Creates, updates, or deletes a client's workout
 // program (a `plans` row). `content` is free-form JSON (e.g. { weeks: [...] }).
 
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 Deno.serve(async req => {

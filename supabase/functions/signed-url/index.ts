@@ -9,7 +9,7 @@
 // This keeps the private buckets locked down while still letting clients view
 // exactly what belongs to them — the storage analogue of the table RLS.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/CORSUtility.ts'
 import { requireUser, serviceClient } from '../_shared/AuthService.ts'
 
 const KNOWN_BUCKETS = ['progress-photos', 'message-attachments', 'library-media']

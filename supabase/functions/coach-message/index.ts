@@ -5,7 +5,7 @@
 // in the private `library-media` bucket (uploaded via `upload-media`); the
 // client reads them through `signed-url`.
 
-import { corsHeaders, json } from '../_shared/cors.ts'
+import { corsHeaders, json } from '../_shared/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/AuthService.ts'
 
 Deno.serve(async req => {
