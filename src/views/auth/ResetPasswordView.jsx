@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Loader2 } from 'lucide-react'
 import { Button, Field, Input } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'

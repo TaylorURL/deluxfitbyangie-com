@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BookOpen, ExternalLink, FileText, Loader2, PlayCircle } from 'lucide-react'
 import { Badge, Button, Card, MicroLabel, SegmentedControl, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { getSignedUrl } from '@/services/portal/PortalService'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 

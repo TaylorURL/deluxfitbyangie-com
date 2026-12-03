@@ -12,7 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { Badge, Button, Card, Meter, MicroLabel, Stat, cn } from '@deluxfit/ds'
-import { useContent, useLanguage } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
+import { useLanguage } from '@/hooks/language/useLanguage'
 import { Link } from '@/router'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import CountUp from '@/components/reactbits/CountUp'

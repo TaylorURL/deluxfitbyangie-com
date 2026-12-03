@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import { Card, MicroLabel, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { FormError } from '@/components/forms/FormFeedback'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 

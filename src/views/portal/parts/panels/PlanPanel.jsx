@@ -1,5 +1,5 @@
 import { Card, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 
 /**

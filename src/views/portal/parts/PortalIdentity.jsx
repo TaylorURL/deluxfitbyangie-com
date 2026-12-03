@@ -1,5 +1,5 @@
 import { Badge } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 
 /**
  * Whose portal this is, said once at the top of it on a phone, where there is

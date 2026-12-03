@@ -1,6 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { Button, Container, Reveal, Section, SectionEyebrow, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { Link } from '@/router'
 import FramedPhoto from '@/components/media/FramedPhoto'
 import PhotoBand from '@/components/media/PhotoBand'

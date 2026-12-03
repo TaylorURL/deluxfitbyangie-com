@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Container, SplitHeading } from '@deluxfit/ds'
 import SplitRail from '@taylorurl/split-rail'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { Link } from '@/router'
 import BrandLogo from '@/components/layout/BrandLogo'
 import ShellAction from '@/components/layout/ShellAction'

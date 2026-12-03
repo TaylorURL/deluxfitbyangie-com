@@ -1,5 +1,5 @@
 import { Badge, Card, MicroLabel } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 

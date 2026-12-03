@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Button, Container, MicroLabel, Reveal, Section, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { Link } from '@/router'
 import PageHero from '@/components/sections/PageHero'
 

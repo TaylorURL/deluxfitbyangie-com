@@ -1,5 +1,5 @@
 import { PricingCard, Reveal, Section } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'
 
 export default function ProgramsGrid({ id = 'programs', highlightServiceId }) {

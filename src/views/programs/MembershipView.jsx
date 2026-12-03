@@ -1,6 +1,6 @@
 import { Info } from 'lucide-react'
 import { Container, Reveal, Section, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import PageHero from '@/components/sections/PageHero'
 import ServicePriceTile from '@/components/sections/ServicePriceTile'
 import PhotoBand from '@/components/media/PhotoBand'

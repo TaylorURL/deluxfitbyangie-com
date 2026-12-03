@@ -1,5 +1,5 @@
 import { cn } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 
 /**
  * lucide ships no TikTok icon, so this inline SVG stands in and takes the same

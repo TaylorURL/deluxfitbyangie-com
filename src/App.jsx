@@ -3,7 +3,8 @@ import SiteShell from './components/layout/SiteShell'
 import { lazyChunk } from './services/routes/ChunkService'
 import RouteFallback from './components/layout/RouteFallback'
 import { matchRoute, NOT_FOUND, normalizePath, useLocation } from './router'
-import { useContent, useLanguage } from './i18n'
+import { useContent } from '@/hooks/language/useContent'
+import { useLanguage } from '@/hooks/language/useLanguage'
 import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
 
 /**

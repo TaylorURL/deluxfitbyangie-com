@@ -1,6 +1,6 @@
 import { Eye, EyeOff } from 'lucide-react'
 import { Badge, Button } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 
 /**
  * The staff-only strip above the portal. Off, it says why the coach's own view

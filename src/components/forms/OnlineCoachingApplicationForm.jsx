@@ -11,7 +11,7 @@ import {
   Switch,
   Textarea,
 } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { useFormSubmission } from '../../hooks/forms/useFormSubmission'
 import { FormError, FormSuccess } from './FormFeedback'
 

@@ -13,7 +13,7 @@ import {
   Stat,
   Textarea,
 } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import { getSignedUrl, logProgress, uploadProgressPhoto } from '@/services/portal/PortalService'
 import { toDateKey } from '@/services/bookings/BookingService'

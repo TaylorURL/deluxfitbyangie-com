@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { ArrowLeft, LogOut, MoreHorizontal, ShieldCheck, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { MicroLabel, cn } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import BrandLogo from '@/components/layout/BrandLogo'
 

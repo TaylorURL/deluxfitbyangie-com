@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, Loader2, Mail, User } from 'lucide-react'
 import { Button, Field, Input, Panel, Textarea } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import { Link } from '@/router'
 import { submitForm } from '@/services/forms/FormSubmissionService'

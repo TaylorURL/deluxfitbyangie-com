@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Loader2, Paperclip, Send } from 'lucide-react'
 import { Button, Textarea, cn } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import { getSignedUrl, sendMessage, uploadAttachment } from '@/services/portal/PortalService'
 import { FormError } from '@/components/forms/FormFeedback'

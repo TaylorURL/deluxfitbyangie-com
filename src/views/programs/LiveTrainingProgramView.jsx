@@ -1,5 +1,5 @@
 import { Container, Reveal, Section, SplitHeading, StatBlock } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import PageHero from '@/components/sections/PageHero'
 import ServicePriceTile from '@/components/sections/ServicePriceTile'
 import PhotoBand from '@/components/media/PhotoBand'

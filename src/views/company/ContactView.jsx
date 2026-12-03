@@ -1,5 +1,5 @@
 import { Container, Reveal, Section, SplitHeading } from '@deluxfit/ds'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import PageHero from '@/components/sections/PageHero'
 import ContactForm from '@/components/forms/ContactForm'
 import SocialLinks from '@/components/layout/SocialLinks'

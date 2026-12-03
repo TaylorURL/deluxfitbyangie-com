@@ -1,7 +1,7 @@
 import SplitRail from '@taylorurl/split-rail'
 import Header from './Header'
 import Footer from './Footer'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 
 export default function SiteShell({ children }) {
   const { a11y } = useContent()

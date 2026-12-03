@@ -1,6 +1,6 @@
 import { ArrowLeft, LogOut, ShieldCheck } from 'lucide-react'
 import SplitRail from '@taylorurl/split-rail'
-import { useContent } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
 import BrandLogo from '@/components/layout/BrandLogo'
 import ShellAction from '@/components/layout/ShellAction'
 import { useAuth } from '@/hooks/auth/useAuth'

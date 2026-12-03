@@ -1,5 +1,6 @@
 import { cn } from '@deluxfit/ds'
-import { useContent, useLanguage } from '@/i18n'
+import { useContent } from '@/hooks/language/useContent'
+import { useLanguage } from '@/hooks/language/useLanguage'
 
 const SWITCHER_BASE =
   'group/lang inline-flex items-center rounded-df-sm border border-df-border-strong bg-df-surface p-1 transition-colors duration-df-base ease-df-out hover:border-df-border-hover'
