@@ -14,7 +14,7 @@
  */
 
 import Home from '../pages/Home'
-import { lazyChunk } from '../lib/chunk'
+import { lazyChunk } from '../services/routes/ChunkService'
 import { ROUTE_PATHS } from './paths'
 
 /*

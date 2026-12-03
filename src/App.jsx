@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import SiteShell from './components/layout/SiteShell'
-import { lazyChunk } from './lib/chunk'
+import { lazyChunk } from './services/routes/ChunkService'
 import RouteFallback from './components/layout/RouteFallback'
 import { matchRoute, NOT_FOUND, normalizePath, useLocation } from './router'
 import { useContent, useLanguage } from './i18n'

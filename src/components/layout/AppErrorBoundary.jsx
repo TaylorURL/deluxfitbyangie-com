@@ -1,6 +1,6 @@
 import { Component } from 'react'
 import { Button } from '@deluxfit/ds'
-import { isChunkLoadError, reloadForCurrentBuild } from '@/lib/chunk'
+import { isChunkLoadError, reloadForCurrentBuild } from '@/services/routes/ChunkService'
 
 /*
  * The last thing between a thrown render and an empty document.

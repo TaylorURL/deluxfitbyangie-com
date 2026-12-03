@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthContext } from './useAuth'
-import { importChunk } from '@/lib/chunk'
+import { importChunk } from '@/services/routes/ChunkService'
 
 /*
  * The client is fetched rather than imported.

@@ -2,7 +2,7 @@ import { Suspense } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { hexToUnitRgb, useTokenColors } from '@deluxfit/ds'
 import { documentDrawsInSoftware } from '@/lib/softwareRenderer'
-import { lazyChunk } from '@/lib/chunk'
+import { lazyChunk } from '@/services/routes/ChunkService'
 
 /*
  * The three canvases carry `ogl` and their shaders — around 64KB that renders

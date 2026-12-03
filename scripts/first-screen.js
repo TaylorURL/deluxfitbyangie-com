@@ -234,7 +234,7 @@ const chunks = JSON.stringify([src, ...graph.map(([, href]) => href)])
  * load it is what stops the app from existing. It fails the same way any other
  * does — a document out of a cache older than the build names a file the deploy
  * has since deleted — and the edge answers a path it has no file for with this
- * same page, which reaches the module loader as HTML. `src/lib/chunk.js` covers
+ * same page, which reaches the module loader as HTML. `src/services/routes/ChunkService.js` covers
  * every chunk below this one; this covers this one, on the same terms and with
  * the same key, so between them a reader is reloaded onto the current build
  * once and never twice.
@@ -299,7 +299,7 @@ const inlined = await new Beasties({
  *
  * The stylesheet is hashed and every deploy writes a new name and deletes the
  * last one, so a reader holding a document from the previous build asks for a
- * file that has gone — the same window `src/lib/chunk.js` and the boot script
+ * file that has gone — the same window `src/services/routes/ChunkService.js` and the boot script
  * above cover for the modules. The sheet had no cover at all, and it is the
  * worst of the three to lose: the inlined rules above carry the first screen
  * and nothing else, so what the reader is left looking at is the raw document
