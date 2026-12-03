@@ -18,13 +18,13 @@ import {
   clientLabel,
   fmtDate,
   fmtDateTime,
-} from '../../views/admin/parts/AdminPrimitives'
+} from '../AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import { FormError } from '@/components/forms/FormFeedback'
-import ProgressReview from './ProgressReview'
-import CoachThread from './CoachThread'
-import PlanQuickEditor from './PlanQuickEditor'
-import NutritionQuickEditor from './NutritionQuickEditor'
+import ProgressReview from '../../../../admin/clients/ProgressReview'
+import CoachThread from '../../../../admin/clients/CoachThread'
+import PlanQuickEditor from '../../../../admin/clients/PlanQuickEditor'
+import NutritionQuickEditor from '../../../../admin/clients/NutritionQuickEditor'
 
 const SERVICE_LABEL = {
   single_session: 'Single session',

@@ -10,7 +10,7 @@ import {
   SectionHeading,
 } from '../../views/admin/parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import ClientDetail from '../clients/ClientDetail'
+import ClientDetail from '../../views/admin/parts/clients/ClientDetail'
 
 export default function AdminReview() {
   const { data: clients, loading, error } = useAsyncData(listClients, [], [])
