@@ -1,6 +1,6 @@
 import { Badge, Card, MicroLabel } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
-import { formatDateTime } from '@/lib/datetime'
+import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 
 const SERVICE_LABEL = {

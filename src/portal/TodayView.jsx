@@ -14,7 +14,7 @@ import {
 import { Badge, Button, Card, Meter, MicroLabel, Stat, cn } from '@deluxfit/ds'
 import { useContent, useLanguage } from '@/i18n'
 import { Link } from '@/router'
-import { formatDateTime } from '@/lib/datetime'
+import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import CountUp from '@/components/reactbits/CountUp'
 import { EmptyState } from './panels/PanelPrimitives'
 import Sparkline from '@/components/ui/Sparkline'

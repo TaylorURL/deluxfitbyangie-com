@@ -15,7 +15,7 @@ import {
   SkeletonText,
   Stat,
 } from '@deluxfit/ds'
-import { formatDate, formatDateTime } from '@/lib/datetime'
+import { formatDate, formatDateTime } from '@/utils/dates/DateTimeUtility'
 
 export function SectionCard({ children, className }) {
   return <Panel className={className}>{children}</Panel>

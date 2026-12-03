@@ -5,7 +5,7 @@ import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
 import { getSignedUrl, sendMessage, uploadAttachment } from '@/services/portal/PortalService'
 import { FormError } from '@/components/forms/FormFeedback'
-import { formatDateTime } from '@/lib/datetime'
+import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 
 const isVideo = path => /\.(mp4|webm|mov)$/i.test(path || '')
