@@ -29,7 +29,7 @@ except ImportError:  # pragma: no cover - the failure is the message
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-TABLE = ROOT / "src" / "lib" / "images.js"
+TABLE = ROOT / "src" / "utils" / "images" / "ImageUtility.js"
 PHOTO_WIDTHS = (480, 800, 1200)
 LOGO_WIDTHS = (320, 640)
 ALL_WIDTHS = PHOTO_WIDTHS + LOGO_WIDTHS
