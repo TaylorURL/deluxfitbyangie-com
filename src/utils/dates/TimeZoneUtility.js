@@ -1,14 +1,7 @@
 /**
- * The studio's clock.
- *
- * A booking is a promise about an hour, and the hour belongs to the room the
- * session happens in. A slot built from the browser's own clock is 6 AM
- * wherever the client is sitting, so a member booking from Los Angeles asks
- * for six and is written down for eight, and the panel then reads that back in
- * Angie's zone and shows a third answer. One named zone settles all three.
- *
- * Named rather than offset: the offset moves twice a year, and a fixed -06:00
- * is wrong for two thirds of the calendar.
+ * The studio's clock. Bookings use the studio's time zone, not the browser's,
+ * so a client booking 6 AM from another zone gets 6 AM at the studio. The zone
+ * is named, not a fixed offset, because the offset changes with daylight saving.
  */
 export const ZONE = 'America/Chicago'
 
@@ -57,12 +50,9 @@ function offsetAt(instant) {
 }
 
 /**
- * The instant an hour on a given day happens at here.
- *
- * Read twice. The offset has to be read at an instant, and the only instant
- * available to read it at is the answer being solved for, so the first pass is
- * a guess and the second lands on the right side of a daylight saving boundary
- * the guess may have fallen the wrong side of.
+ * The instant an hour on a given day happens here. The zone offset is read
+ * twice: the first pass is a guess, and the second fixes it when the guess
+ * falls on the wrong side of a daylight saving change.
  *
  * @param {string} date A `YYYY-MM-DD` day here.
  * @param {number} [hour] The hour on that day, 0 to 23.
@@ -83,10 +73,8 @@ export function dayAfter(date) {
 }
 
 /**
- * The year here.
- *
- * The line a copyright notice sits on names a business in Texas, and east of
- * Texas the reader's year turns over hours before that business's does.
+ * The year here. The copyright line names a business in Texas, and the year
+ * turns over earlier for readers east of Texas.
  */
 export function studioYear() {
   return Number(dayKey().slice(0, 4))
