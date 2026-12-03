@@ -1,30 +1,26 @@
 // deno-lint-ignore-file no-explicit-any -- Stripe objects arrive as untyped JSON.
-// promo-codes
 // POST { action: 'list' }
 // POST { action: 'create', code, offer, percentOff?, product, lastDay, newClientsOnly? }
 // POST { action: 'turn-off', id }
-// Auth REQUIRED + staff only.
+// Staff only; needs a signed-in caller.
 //
-// The codes a buyer types into the promotion-code field on Stripe Checkout,
-// which create-checkout shows on every session. Each code is a Stripe
-// promotion code on a coupon of its own, so Stripe stays the only record of
-// what a code gives and how often it has been used; nothing is mirrored here.
+// Manages the codes buyers type into the promo code box on Stripe Checkout.
+// Each code is a Stripe promotion code on its own coupon, so Stripe is the
+// only record of what a code gives and how often it was used.
 //
-//   offer ∈ { 'first_month_free', 'percent_first_month', 'percent_every_month' }
-//     first_month_free     -> 100% off, duration once: the first invoice is $0,
-//                             and the card taken at checkout is billed from the
-//                             second month on.
-//     percent_first_month  -> percentOff% off, duration once.
-//     percent_every_month  -> percentOff% off, duration forever, so it rides
-//                             every renewal (a standing rate for one client).
-//   product ∈ { 'membership', 'coaching' } — the coupon applies to that
-//     product only, read off the STRIPE_PRICE_* price create-checkout sells.
-//   lastDay — YYYY-MM-DD, the last day the code can be redeemed, Houston time.
-//     It stops working at midnight that night.
-//   newClientsOnly — Stripe refuses the code to a customer who has paid before.
+//   offer:
+//     first_month_free     -> 100% off once: the first invoice is $0, and the
+//                             card is billed from the second month on.
+//     percent_first_month  -> percentOff% off once.
+//     percent_every_month  -> percentOff% off forever, on every renewal.
+//   product: 'membership' | 'coaching'; the coupon applies to that product
+//     only, found from the STRIPE_PRICE_* price create-checkout sells.
+//   lastDay: YYYY-MM-DD, the last day the code works, Houston time. It stops
+//     at midnight that night.
+//   newClientsOnly: Stripe refuses the code to a customer who has paid before.
 //
-// Turning a code off stops new redemptions. A subscription that already used
-// it keeps the discount it was given.
+// Turning a code off stops new uses. A subscription that already used it
+// keeps its discount.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
@@ -96,7 +92,7 @@ function endOfZoneDay(day: string): number {
   return Date.UTC(y, m - 1, d + 1, 6) / 1000
 }
 
-/** The Stripe product each of our products sells, read off its price. */
+/** The Stripe product each of this site's products sells, read off its price. */
 async function productIds(secret: string): Promise<Record<string, string>> {
   const ids: Record<string, string> = {}
   await Promise.all(
