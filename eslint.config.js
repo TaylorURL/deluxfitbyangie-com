@@ -20,8 +20,7 @@ export default defineConfig([
       ecmaVersion: 2020,
       globals: {
         ...globals.browser,
-        // Replaced at build time by the `define` in vite.config.js, so the
-        // attribution rail prints the version the manifest carries.
+        // Set at build time by `define` in vite.config.js.
         __BUILD_VERSION__: 'readonly',
       },
       parserOptions: {
@@ -31,18 +30,15 @@ export default defineConfig([
       },
     },
     rules: {
-      // A component used in JSX and never imported is not a syntax error and
-      // not a build error - Rollup only checks module exports - so it ships and
-      // blanks the page at runtime. These two are what catch it: one marks a
-      // JSX tag as a use of its binding, the other reports the tag with none.
+      // A component used in JSX but never imported passes the build and blanks the
+      // page at runtime. These two rules catch it.
       'react/jsx-uses-vars': 'error',
       'react/jsx-no-undef': 'error',
       'no-unused-vars': [
         'error',
         { varsIgnorePattern: '^_', argsIgnorePattern: '^_', ignoreRestSiblings: true },
       ],
-      // The design system (@deluxfit/ds) is the single source of truth for UI.
-      // Block deep imports into its internals so the barrel stays the entry.
+      // Import UI only from @deluxfit/ds, never from inside its src.
       'no-restricted-imports': [
         'error',
         {
@@ -57,8 +53,8 @@ export default defineConfig([
       ],
     },
   },
-  // The design system is a publishable library, not HMR-refreshed app code, so
-  // co-exporting `cva` variant helpers alongside their components is intentional.
+  // The design system is a library, not hot-reloaded app code, so exporting
+  // `cva` helpers beside components is fine.
   {
     files: ['packages/deluxfit-design-system/**/*.{js,jsx}'],
     rules: {
@@ -73,11 +69,9 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
-  // Vendored React Bits components (reactbits.dev): library source that lives
-  // in-tree rather than being hand-maintained here. Exempt from
-  // HMR-only-component, and from the no-unused-vars false positive on `motion.*`
-  // bindings used only in JSX — without eslint-plugin-react there is no
-  // `jsx-uses-vars` rule to mark those as used.
+  // React Bits components (reactbits.dev) are copied-in library code. They are
+  // exempt from the hot-reload rule, and from no-unused-vars, which wrongly flags
+  // `motion.*` names used only in JSX.
   {
     files: ['src/components/reactbits/**/*.{js,jsx}'],
     rules: {
@@ -85,8 +79,7 @@ export default defineConfig([
       'no-unused-vars': 'off',
     },
   },
-  // Node-consumed config files (CommonJS presets + Vite config) run outside the
-  // browser, so expose Node globals like `module`, `require`, and `__dirname`.
+  // Config files run in Node, not the browser, so give them Node globals.
   {
     files: [
       '**/tailwind-preset.cjs',

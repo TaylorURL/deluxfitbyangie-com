@@ -1,30 +1,14 @@
 /**
- * DeluxFit Design System, Tailwind preset.
- *
- * Add to any Tailwind config to get the `df-*` color utilities
- * (`bg-df-surface`, `text-df-text-muted`, `border-df-border-strong`, …), the
- * literal `red-*`/`brand-*` crimson scale, the Anton, Bodoni Moda and Inter
- * font stacks, the radius and shadow scales (including the signature red
- * glow), and the motion vocabulary.
- *
- *   // tailwind.config.js
- *   module.exports = {
- *     presets: [require('@deluxfit/ds/tailwind-preset.cjs')],
- *     content: [
- *       './src/**\/*.{js,jsx}',
- *       './packages/deluxfit-design-system/**\/*.{js,jsx}',
- *     ],
- *   }
- *
- * Semantic colors reference CSS variables defined in `src/styles/tokens.css`.
- * Because the value is a `var()`, Tailwind's `/opacity` modifier is unavailable
- * on those — use the dedicated `*-soft` / `*-softer` tokens for translucency.
+ * Tailwind preset for the design system: the `df-*` colors, the `red-*` and
+ * `brand-*` crimson scale, the fonts, radius, shadow and motion scales.
+ * Colors point at CSS variables in `src/styles/tokens.css`, so Tailwind's
+ * `/opacity` modifier doesn't work on them; use the `*-soft` and `*-softer`
+ * tokens for transparency.
  */
 
 const dfColor = name => `var(--df-${name})`
 
-/** Literal crimson scale, usable directly (e.g. `text-red-600`) and reused
- *  for both the `red` and `brand` keys so either name resolves to the brand. */
+/** The crimson scale, used for both the `red` and `brand` keys. */
 const crimsonScale = {
   50: '#fff1f2',
   100: '#ffdfe1',
@@ -95,9 +79,8 @@ module.exports = {
         'df-2xl': 'var(--df-radius-2xl)',
         'df-full': 'var(--df-radius-full)',
       },
-      /* Named apart from the colour utilities on purpose: `bg-df-accent` is
-         the flat fill, `bg-df-accent-gradient` is the same red with a light on
-         it, and a class that could mean either would mean neither. */
+      /* Separate names on purpose: `bg-df-accent` is the flat red,
+         `bg-df-accent-gradient` the lit one. */
       backgroundImage: {
         'df-accent-gradient': 'var(--df-accent-gradient)',
         'df-accent-gradient-hover': 'var(--df-accent-gradient-hover)',
@@ -151,16 +134,14 @@ module.exports = {
           from: { transform: 'translateX(0)' },
           to: { transform: 'translateX(-50%)' },
         },
-        /* The placeholder sweep. It travels on transform alone, which is what
-           keeps a screen of forty of them off the main thread. */
+        /* The loading shimmer. It moves only with transform, so it stays off the main thread. */
         'df-shimmer': {
           from: { transform: 'translateX(-100%)' },
           to: { transform: 'translateX(100%)' },
         },
-        /* The first screen's own arrival. It travels without ever being
-           transparent, so the headline stays the paint the load is measured
-           by, and it runs off the compositor rather than off a frame loop -
-           which is what makes it arrive in a tab the browser has throttled. */
+        /* The first screen's entrance. It never goes transparent, so the headline
+           still counts as the largest paint, and as a CSS animation it still runs in
+           a throttled tab. */
         'df-rise': {
           from: { transform: 'translateY(24px)' },
           to: { transform: 'translateY(0)' },
