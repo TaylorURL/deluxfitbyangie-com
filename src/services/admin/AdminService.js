@@ -2,13 +2,9 @@ import { supabase } from '@/services/supabase/SupabaseService'
 import { invokeOk, isConnectionLost, resolveSignedUrl } from '@/services/supabase/FunctionService'
 
 /**
- * ADMIN API — the coach/staff data layer.
- *
- * Reads go straight to the tables: the `*_select_staff` RLS policies (migrations
- * 0003 + 0005) let a staff profile read every client's rows, so the admin panel
- * never needs the service-role key in the browser. Every WRITE is brokered by a
- * staff-only edge function that re-checks `profile.role = 'staff'` server-side
- * before touching the database. The frontend never mutates a table directly.
+ * Data calls for the coach dashboard. Reads go straight to the tables: the
+ * `*_select_staff` RLS policies let staff read every client's rows. Every
+ * write goes through a staff-only edge function that checks the role on the server.
  */
 
 const rows = async query => {
@@ -25,8 +21,6 @@ const one = async query => {
 
 /** Invoke a staff edge function and unwrap the { ok, ... } envelope. */
 const invoke = (fn, body) => invokeOk(fn, body)
-
-// People
 
 export const listClients = () =>
   rows(
@@ -48,8 +42,6 @@ export const listStaff = () =>
 
 export const getClientProfile = userId =>
   one(supabase.from('profiles').select('*').eq('id', userId).maybeSingle())
-
-// Per-client reads (used by the client detail / monthly-review surface)
 
 export const getClientPlans = userId =>
   rows(
@@ -110,8 +102,6 @@ export const getClientAssignments = userId =>
     list.map(row => row.content_id)
   )
 
-// Library / bookings / memberships (cross-client reads)
-
 // The whole library, in one language-independent list. The authoring form and
 // the portal have to agree on which rows exist, so neither one filters on the
 // `locale` stamp the row carries.
@@ -123,8 +113,6 @@ export const listAllBookings = () =>
 
 export const listAllMemberships = () =>
   rows(supabase.from('memberships').select('*').order('updated_at', { ascending: false }))
-
-// Writes — all via staff-only edge functions
 
 export const savePlan = payload => invoke('upsert-plan', payload).then(d => d.plan)
 export const deletePlan = id => invoke('upsert-plan', { id, delete: true })
@@ -152,11 +140,9 @@ export const turnOffPromoCode = id =>
 export const updateBookingStatus = (id, status) =>
   invoke('update-booking', { id, status }).then(d => d.booking)
 
-// Availability
-
 /**
- * Angie's standing week as `{ 0..6: number[] }`, every weekday present so the
- * editor can draw an empty row for a day she does not work.
+ * The coach's normal week as `{ 0..6: number[] }`. Every weekday is present,
+ * so the editor can draw an empty row for a day off.
  */
 export const getStandingAvailability = async () => {
   const list = await rows(supabase.from('coach_availability').select('weekday, hour'))
@@ -185,11 +171,9 @@ export const saveAvailabilityOverride = override =>
 export const removeAvailabilityOverride = date =>
   invoke('upsert-availability', { deleteOverride: date })
 
-// A coach's library file is a training video, so the body spends seconds or
-// minutes on the wire and a connection that drops anywhere in that window ends
-// the whole upload. Retrying is safe here and nowhere else: a request that
-// never reached the function wrote nothing, and the function names every
-// object with a fresh id, so a repeat cannot land twice or overwrite.
+// Library files are training videos, so an upload can take minutes and a
+// dropped connection ends it. Retrying is safe only here: a request that never
+// arrived wrote nothing, and each upload gets a fresh id, so nothing lands twice.
 const UPLOAD_ATTEMPTS = 3
 const RETRY_PAUSE_MS = 1500
 
