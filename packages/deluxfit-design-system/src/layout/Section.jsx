@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import { cn } from '../lib/cn'
-import { Container } from './Container'
+import { Container } from '../components/layout/Container'
 import { SectionEyebrow } from '../components/typography/SectionEyebrow'
 import { SplitHeading } from '../components/typography/SplitHeading'
 import { Reveal } from '../components/motion/Reveal'
