@@ -11,8 +11,8 @@ import {
   AdminLoading,
   clientLabel,
   fmtDate,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 /**
  * Every invite goes through the `invite-user` edge function, which checks that

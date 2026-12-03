@@ -13,8 +13,8 @@ import {
   AdminLoading,
   StatusBadge,
   fmtDate,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const OFFERS = [
   { value: 'first_month_free', label: 'First month free' },

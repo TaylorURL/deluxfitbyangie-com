@@ -15,8 +15,8 @@ import {
   AdminLoading,
   SectionCard,
   SectionHeading,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ContentRow from '../content/ContentRow'
 import ClientAssignList from '../content/ClientAssignList'
 import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'

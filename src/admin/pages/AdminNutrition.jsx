@@ -16,8 +16,8 @@ import {
   SectionCard,
   SectionHeading,
   clientLabel,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import RepeatableSection from '../authoring/RepeatableSection'
 import NutritionRow from '../authoring/NutritionRow'
 import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'

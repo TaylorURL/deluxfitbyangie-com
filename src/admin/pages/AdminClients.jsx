@@ -10,8 +10,8 @@ import {
   SectionHeading,
   clientLabel,
   fmtDate,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ClientDetail from '../clients/ClientDetail'
 
 export default function AdminClients() {

@@ -20,8 +20,8 @@ import {
   clientLabel,
   fmtDate,
   mapById,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const PRODUCTS = ['membership', 'coaching']
 const STATUSES = ['active', 'canceled', 'past_due', 'incomplete']

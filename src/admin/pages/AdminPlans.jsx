@@ -14,8 +14,8 @@ import {
   StatusBadge,
   clientLabel,
   fmtDate,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 /**
  * Every write goes through the staff-only `upsert-plan` edge function via the

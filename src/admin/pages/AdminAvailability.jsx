@@ -14,8 +14,8 @@ import {
   SectionHeading,
   AdminEmpty,
   AdminLoading,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const WEEKDAYS = [
   { value: 0, label: 'Sunday' },

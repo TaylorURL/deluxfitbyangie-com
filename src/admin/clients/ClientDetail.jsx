@@ -18,8 +18,8 @@ import {
   clientLabel,
   fmtDate,
   fmtDateTime,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import { FormError } from '@/components/forms/FormFeedback'
 import ProgressReview from './ProgressReview'
 import CoachThread from './CoachThread'

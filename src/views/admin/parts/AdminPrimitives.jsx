@@ -1,10 +1,6 @@
 /* eslint-disable react-refresh/only-export-components --
- * This module co-locates the admin formatters (clientLabel, fmtDate,
- * fmtDateTime, mapById) and the useAsyncData hook with the primitive
- * components that use them. The react-refresh rule only affects HMR
- * ergonomics in dev, not correctness, and splitting the helpers into a
- * separate module would trade cohesion for nothing. */
-import { useCallback, useEffect, useState } from 'react'
+ * The admin formatters (clientLabel, fmtDate, fmtDateTime, mapById) sit with
+ * the components that use them; the rule only affects hot reload in dev. */
 import {
   Badge,
   EmptyState,
@@ -105,49 +101,3 @@ export const fmtDateTime = formatDateTime
 
 /** Index an array of `{ id }` records into a Map keyed by id, for O(1) lookups. */
 export const mapById = items => new Map((items ?? []).map(item => [item.id, item]))
-
-/**
- * Run `loader` on mount and whenever `deps` change, exposing the result
- * alongside the loading and error state the admin pages render from.
- *
- * @template T
- * @param {() => Promise<T>} loader
- * @param {unknown[]} deps
- * @param {T} initial - the data value held while loading and after a failure
- * @returns {{ data: T, loading: boolean, error: string|null, reload: () => Promise<void> }}
- */
-export function useAsyncData(loader, deps, initial = null) {
-  const [state, setState] = useState({ data: initial, loading: true, error: null })
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const run = useCallback(loader, deps)
-
-  const load = useCallback(async () => {
-    setState(prev => ({ ...prev, loading: true, error: null }))
-    try {
-      const data = await run()
-      setState({ data, loading: false, error: null })
-    } catch (error) {
-      setState({ data: initial, loading: false, error: error?.message || 'Failed to load.' })
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [run])
-
-  useEffect(() => {
-    let active = true
-    setState(prev => ({ ...prev, loading: true, error: null }))
-    run()
-      .then(data => active && setState({ data, loading: false, error: null }))
-      .catch(
-        error =>
-          active &&
-          setState({ data: initial, loading: false, error: error?.message || 'Failed to load.' })
-      )
-    return () => {
-      active = false
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [run])
-
-  return { ...state, reload: load }
-}

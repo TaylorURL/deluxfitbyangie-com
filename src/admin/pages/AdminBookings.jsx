@@ -12,8 +12,8 @@ import {
   clientLabel,
   fmtDateTime,
   mapById,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const SERVICE_LABEL = {
   single_session: 'Single Live Session',

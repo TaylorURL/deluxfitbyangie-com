@@ -8,8 +8,8 @@ import {
   ClientSelect,
   SectionCard,
   SectionHeading,
-  useAsyncData,
 } from '../../views/admin/parts/AdminPrimitives'
+import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ClientDetail from '../clients/ClientDetail'
 
 export default function AdminReview() {
