@@ -14,7 +14,7 @@ import {
 import { Badge, Button, Card, Meter, MicroLabel, Stat, cn } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import { useLanguage } from '@/hooks/language/useLanguage'
-import { Link } from '@/components/routing/Link'
+import { Link } from '@/components/routes/Link'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
 import CountUp from '@/components/reactbits/CountUp'
 import { EmptyState } from './parts/panels/PanelPrimitives'

@@ -1,5 +1,5 @@
 import { Panel } from '@deluxfit/ds'
-import { Link } from '@/components/routing/Link'
+import { Link } from '@/components/routes/Link'
 
 export default function AuthCard({ title, subtitle, children, footerLinks }) {
   return (

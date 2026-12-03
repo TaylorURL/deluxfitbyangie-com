@@ -1,6 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react'
 import { Badge, Button, MicroLabel, SplitHeading, cn } from '@deluxfit/ds'
-import { Link } from '@/components/routing/Link'
+import { Link } from '@/components/routes/Link'
 
 /**
  * The price tile beside a service page's headline: what it is, the price, the

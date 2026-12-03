@@ -1,7 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Button, Container, Reveal, SectionEyebrow, SplitHeading } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
-import { Link } from '@/components/routing/Link'
+import { Link } from '@/components/routes/Link'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'
 import { DecryptedText } from '@/components/reactbits'
 

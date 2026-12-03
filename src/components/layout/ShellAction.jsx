@@ -1,5 +1,5 @@
 import { cn } from '@deluxfit/ds'
-import { Link } from '@/components/routing/Link'
+import { Link } from '@/components/routes/Link'
 
 /**
  * The chip in the corner of a signed-in shell: sign out, back to the site, or
