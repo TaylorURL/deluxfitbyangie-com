@@ -1,10 +1,8 @@
-// update-membership
 // POST { userId, product, status, currentPeriodEnd?, delete? }
-// Auth REQUIRED + staff only. Lets Angie manually manage a client's
-// subscription state (the Stripe webhook handles automated changes; this is the
-// manual override). Upserts on (user_id, product).
-//   product ∈ { 'membership', 'coaching' }
-//   status  ∈ { 'active', 'canceled', 'past_due', 'incomplete' }
+//   product: 'membership' | 'coaching'
+//   status:  'active' | 'canceled' | 'past_due' | 'incomplete'
+// Staff only; needs a signed-in caller. Sets a client's membership by hand
+// (stripe-webhook makes the automatic changes). Upserts on (user_id, product).
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
