@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useLocation } from '@/router'
 import { useAuth } from './useAuth'
-import { roleLandingPath } from './roles'
+import { roleLandingPath } from '../utils/auth/RoleUtility'
 
 /**
  * @param {object} props

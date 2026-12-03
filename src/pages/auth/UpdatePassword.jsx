@@ -6,7 +6,7 @@ import { useAuth } from '@/auth/useAuth'
 import AuthShell from '@/auth/AuthShell'
 import AuthCard from '@/auth/AuthCard'
 import { useLocation } from '@/router'
-import { roleLandingPath } from '@/auth/roles'
+import { roleLandingPath } from '@/utils/auth/RoleUtility'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
 export default function UpdatePassword() {

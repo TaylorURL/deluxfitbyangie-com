@@ -5,7 +5,7 @@ import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
 import AuthShell from '@/auth/AuthShell'
 import AuthCard from '@/auth/AuthCard'
-import { nextIsAllowedForRole } from '@/auth/roles'
+import { nextIsAllowedForRole } from '@/utils/auth/RoleUtility'
 import { useLocation } from '@/router'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
