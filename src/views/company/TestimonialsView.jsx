@@ -23,7 +23,7 @@ const TRANSFORMATION_LAYOUT = {
   3: { span: 'sm:col-span-2 lg:col-span-3', columns: 'sm:grid-cols-2 lg:grid-cols-3' },
 }
 
-export default function Testimonials() {
+export default function TestimonialsView() {
   const { testimonials } = useContent()
 
   return (

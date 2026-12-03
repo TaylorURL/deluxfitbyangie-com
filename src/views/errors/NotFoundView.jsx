@@ -5,7 +5,7 @@ import { Link } from '@/components/routing/Link'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'
 import { DecryptedText } from '@/components/reactbits'
 
-export default function NotFound() {
+export default function NotFoundView() {
   const { notFound } = useContent()
 
   return (

@@ -29,7 +29,7 @@ import {
  * the adminApi helpers; uploads land in the private `library-media` bucket via
  * `uploadMedia`. The frontend never touches Supabase tables directly.
  */
-export default function AdminContent() {
+export default function AdminContentView() {
   const confirm = useConfirm()
   const { data: items, loading, error, reload } = useAsyncData(listContent, [], [])
   const { data: clients } = useAsyncData(listClients, [], [])

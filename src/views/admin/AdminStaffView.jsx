@@ -19,7 +19,7 @@ import { useAsyncData } from '@/hooks/admin/useAsyncData'
  * the caller's profile carries role='staff' before sending the invite email.
  * Nothing here decides who may invite; the function does.
  */
-export default function AdminStaff() {
+export default function AdminStaffView() {
   const [values, setValues] = useState({ email: '', fullName: '', role: 'client' })
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')

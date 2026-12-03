@@ -42,7 +42,7 @@ const PRODUCT_HELPER = {
 
 const loadMemberships = () => Promise.all([listAllMemberships(), listClients()])
 
-export default function AdminMemberships() {
+export default function AdminMembershipsView() {
   const confirm = useConfirm()
   const { data, loading, error, reload } = useAsyncData(loadMemberships, [], [[], []])
   const [memberships, clients] = data ?? [[], []]

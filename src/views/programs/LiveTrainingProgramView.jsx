@@ -19,7 +19,7 @@ const weeklyTotal = (price, sessions) => {
   return `${symbol}${Number(amount.replace(/,/g, '')) * sessions}`
 }
 
-export default function LiveTrainingProgram() {
+export default function LiveTrainingProgramView() {
   const { training, services } = useContent()
   const service = services.liveProgram
   const { sessionsPerWeek } = training.recommendation

@@ -36,7 +36,7 @@ const ABOUT_GALLERY = [
   },
 ]
 
-export default function About() {
+export default function AboutView() {
   const { about } = useContent()
 
   return (

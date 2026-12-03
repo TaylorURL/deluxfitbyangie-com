@@ -44,7 +44,7 @@ const EMPTY_FORM = {
   newClientsOnly: true,
 }
 
-export default function AdminPromoCodes() {
+export default function AdminPromoCodesView() {
   const confirm = useConfirm()
   const { data: codes, loading, error, reload } = useAsyncData(listPromoCodes, [], [])
   const [busyId, setBusyId] = useState(null)

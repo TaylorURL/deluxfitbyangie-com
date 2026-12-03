@@ -7,7 +7,7 @@ import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
-export default function ResetPassword() {
+export default function ResetPasswordView() {
   const { auth, forms } = useContent()
   const copy = auth.reset
   const { requestPasswordReset } = useAuth()

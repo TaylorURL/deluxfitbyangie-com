@@ -13,7 +13,7 @@
  * rather than from the file tree.
  */
 
-import Home from '../../views/home/HomeView'
+import HomeView from '../../views/home/HomeView'
 import { lazyChunk } from '../../services/routes/ChunkService'
 import { ROUTE_PATHS } from './RoutePathConstants'
 
@@ -27,7 +27,7 @@ import { ROUTE_PATHS } from './RoutePathConstants'
  * arriving and the first screen being drawn.
  */
 const COMPONENTS = {
-  '/': Home,
+  '/': HomeView,
   '/about': lazyChunk(() => import('../../views/company/AboutView')),
   '/membership': lazyChunk(() => import('../../views/programs/MembershipView')),
   '/online-coaching': lazyChunk(() => import('../../views/programs/OnlineCoachingView')),

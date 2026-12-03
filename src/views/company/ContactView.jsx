@@ -5,7 +5,7 @@ import ContactForm from '@/components/forms/ContactForm'
 import SocialLinks from '@/components/layout/SocialLinks'
 import { SpotlightCard } from '@/components/reactbits'
 
-export default function Contact() {
+export default function ContactView() {
   const { contact, footer } = useContent()
 
   return (

@@ -69,7 +69,7 @@ const toNumberOrUndefined = value => {
   return Number.isFinite(num) ? num : undefined
 }
 
-export default function AdminNutrition() {
+export default function AdminNutritionView() {
   const confirm = useConfirm()
   const {
     data: clients,

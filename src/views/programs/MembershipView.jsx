@@ -8,7 +8,7 @@ import IncludesGrid from '@/components/sections/IncludesGrid'
 import ProgramsGrid from '@/components/sections/ProgramsGrid'
 import MembershipSignupForm from '@/components/forms/MembershipSignupForm'
 
-export default function Membership() {
+export default function MembershipView() {
   const { membership, services } = useContent()
   const service = services.membership
 

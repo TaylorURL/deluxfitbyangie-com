@@ -55,7 +55,7 @@ const loadAvailability = () => Promise.all([getStandingAvailability(), listAvail
  * date's hours rather than adding to them, so what is ticked here is exactly
  * what the booking calendar offers.
  */
-export default function AdminAvailability() {
+export default function AdminAvailabilityView() {
   const { data, loading, error, reload } = useAsyncData(loadAvailability, [], [null, []])
   const [loadedStanding, overrides] = data ?? [null, []]
 

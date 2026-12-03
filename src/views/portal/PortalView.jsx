@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import ProtectedRoute from '@/components/routing/ProtectedRoute'
 import { useContent } from '@/hooks/language/useContent'
 import PortalShell from './parts/PortalShell'
-import PortalDashboard from './PortalDashboardView'
+import PortalDashboardView from './PortalDashboardView'
 
 /**
  * The filled-in account, on the development server alone. The check is a
@@ -12,7 +12,7 @@ import PortalDashboard from './PortalDashboardView'
 const DemoDashboard = import.meta.env.DEV
   ? lazy(() =>
       import('../../constants/portal/DemoConstants').then(({ DEMO_DATA, DEMO_USER }) => ({
-        default: () => <PortalDashboard demo={{ data: DEMO_DATA, user: DEMO_USER }} />,
+        default: () => <PortalDashboardView demo={{ data: DEMO_DATA, user: DEMO_USER }} />,
       }))
     )
   : null
@@ -22,7 +22,7 @@ const wantsDemo = () =>
   typeof window !== 'undefined' &&
   new URLSearchParams(window.location.search).get('demo') === '1'
 
-export default function ClientPortal() {
+export default function PortalView() {
   const { portal } = useContent()
 
   if (DemoDashboard && wantsDemo()) {
@@ -44,7 +44,7 @@ export default function ClientPortal() {
       }
     >
       <PortalShell>
-        <PortalDashboard />
+        <PortalDashboardView />
       </PortalShell>
     </ProtectedRoute>
   )

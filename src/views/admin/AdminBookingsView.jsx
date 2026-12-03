@@ -22,7 +22,7 @@ const SERVICE_LABEL = {
 
 const loadBookings = () => Promise.all([listAllBookings(), listClients()])
 
-export default function AdminBookings() {
+export default function AdminBookingsView() {
   const { data, loading, error, reload } = useAsyncData(loadBookings, [], [[], []])
   const [bookings, clients] = data ?? [[], []]
   const [busyId, setBusyId] = useState(null)

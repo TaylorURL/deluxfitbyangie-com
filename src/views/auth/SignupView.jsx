@@ -9,7 +9,7 @@ import { nextIsAllowedForRole } from '@/utils/auth/RoleUtility'
 import { useLocation } from '@/hooks/routing/useLocation'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
-export default function Signup() {
+export default function SignupView() {
   const { auth, forms } = useContent()
   const copy = auth.signup
   const { signUp, user, role, profileLoading } = useAuth()

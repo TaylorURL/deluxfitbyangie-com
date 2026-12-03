@@ -14,7 +14,7 @@ import {
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ClientDetail from './parts/clients/ClientDetail'
 
-export default function AdminClients() {
+export default function AdminClientsView() {
   const { data: clients, loading, error } = useAsyncData(listClients, [], [])
   const [selected, setSelected] = useState(null)
   const [query, setQuery] = useState('')

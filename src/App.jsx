@@ -13,7 +13,7 @@ import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
  * their own chrome (header + footer treatment).
  *
  * `/admin` matches by prefix (the matcher uses startsWith) so every
- * `/admin/*` sub-route lands inside AdminApp, which gates access on
+ * `/admin/*` sub-route lands inside AdminView, which gates access on
  * `profiles.role = 'staff'` via ProtectedRoute, and again in the database
  * through row level security. The auth pages (/login, /signup,
  * /reset-password, /update-password) carry their own AuthShell: same

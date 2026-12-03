@@ -11,17 +11,17 @@ import {
   TicketPercent,
   ShieldCheck,
 } from 'lucide-react'
-import AdminDashboard from '../../views/admin/AdminDashboardView'
-import AdminClients from '../../views/admin/AdminClientsView'
-import AdminReview from '../../views/admin/AdminReviewView'
-import AdminBookings from '../../views/admin/AdminBookingsView'
-import AdminAvailability from '../../views/admin/AdminAvailabilityView'
-import AdminContent from '../../views/admin/AdminContentView'
-import AdminPlans from '../../views/admin/AdminPlansView'
-import AdminNutrition from '../../views/admin/AdminNutritionView'
-import AdminMemberships from '../../views/admin/AdminMembershipsView'
-import AdminPromoCodes from '../../views/admin/AdminPromoCodesView'
-import AdminStaff from '../../views/admin/AdminStaffView'
+import AdminDashboardView from '../../views/admin/AdminDashboardView'
+import AdminClientsView from '../../views/admin/AdminClientsView'
+import AdminReviewView from '../../views/admin/AdminReviewView'
+import AdminBookingsView from '../../views/admin/AdminBookingsView'
+import AdminAvailabilityView from '../../views/admin/AdminAvailabilityView'
+import AdminContentView from '../../views/admin/AdminContentView'
+import AdminPlansView from '../../views/admin/AdminPlansView'
+import AdminNutritionView from '../../views/admin/AdminNutritionView'
+import AdminMembershipsView from '../../views/admin/AdminMembershipsView'
+import AdminPromoCodesView from '../../views/admin/AdminPromoCodesView'
+import AdminStaffView from '../../views/admin/AdminStaffView'
 
 /**
  * ADMIN_ROUTES — the role-gated backend nav. Each entry maps a sidebar item to
@@ -33,7 +33,7 @@ export const ADMIN_ROUTES = [
     path: '/admin',
     label: 'Dashboard',
     icon: LayoutDashboard,
-    component: AdminDashboard,
+    component: AdminDashboardView,
     exact: true,
     description: 'Your business at a glance, with live metrics and quick jumps.',
   },
@@ -41,70 +41,70 @@ export const ADMIN_ROUTES = [
     path: '/admin/clients',
     label: 'Clients',
     icon: Users,
-    component: AdminClients,
+    component: AdminClientsView,
     description: 'Browse, search, and manage every client in one hub.',
   },
   {
     path: '/admin/review',
     label: 'Monthly Review',
     icon: ClipboardCheck,
-    component: AdminReview,
+    component: AdminReviewView,
     description: 'Review progress, photos, and measurements per client.',
   },
   {
     path: '/admin/bookings',
     label: 'Bookings',
     icon: CalendarClock,
-    component: AdminBookings,
+    component: AdminBookingsView,
     description: 'Confirm or cancel live sessions across all clients.',
   },
   {
     path: '/admin/availability',
     label: 'Availability',
     icon: CalendarRange,
-    component: AdminAvailability,
+    component: AdminAvailabilityView,
     description: 'Set the hours clients can book, and close the dates you are away.',
   },
   {
     path: '/admin/content',
     label: 'Content',
     icon: LibraryIcon,
-    component: AdminContent,
+    component: AdminContentView,
     description: 'Upload, gate, and assign the client content library.',
   },
   {
     path: '/admin/plans',
     label: 'Plans',
     icon: ClipboardList,
-    component: AdminPlans,
+    component: AdminPlansView,
     description: 'Author personalized training programs per client.',
   },
   {
     path: '/admin/nutrition',
     label: 'Nutrition',
     icon: Apple,
-    component: AdminNutrition,
+    component: AdminNutritionView,
     description: 'Set macro targets, meals, and resources per client.',
   },
   {
     path: '/admin/memberships',
     label: 'Memberships',
     icon: CreditCard,
-    component: AdminMemberships,
+    component: AdminMembershipsView,
     description: 'Grant, update, and remove memberships and coaching.',
   },
   {
     path: '/admin/promo-codes',
     label: 'Promo Codes',
     icon: TicketPercent,
-    component: AdminPromoCodes,
+    component: AdminPromoCodesView,
     description: 'Make the codes clients enter at checkout, and switch them off.',
   },
   {
     path: '/admin/staff',
     label: 'Staff',
     icon: ShieldCheck,
-    component: AdminStaff,
+    component: AdminStaffView,
     description: 'Invite teammates and view who has admin access.',
   },
 ]

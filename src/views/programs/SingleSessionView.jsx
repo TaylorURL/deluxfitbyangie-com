@@ -7,7 +7,7 @@ import ProgramsGrid from '@/components/sections/ProgramsGrid'
 import BookingCalendar from '@/components/forms/BookingCalendar'
 import { SpotlightCard } from '@/components/reactbits'
 
-export default function SingleSession() {
+export default function SingleSessionView() {
   const { session, services } = useContent()
   const service = services.singleSession
 

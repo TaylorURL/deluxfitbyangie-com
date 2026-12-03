@@ -9,7 +9,7 @@ import { useLocation } from '@/hooks/routing/useLocation'
 import { roleLandingPath } from '@/utils/auth/RoleUtility'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
-export default function UpdatePassword() {
+export default function UpdatePasswordView() {
   const { auth, forms } = useContent()
   const copy = auth.update
   const { updatePassword, role } = useAuth()

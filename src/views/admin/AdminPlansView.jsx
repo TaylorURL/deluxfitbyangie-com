@@ -50,7 +50,7 @@ const weeksFromSchedule = schedule =>
     .filter(Boolean)
     .map(title => ({ title }))
 
-export default function AdminPlans() {
+export default function AdminPlansView() {
   const confirm = useConfirm()
   const {
     data: clients,

@@ -7,7 +7,7 @@ import ArtPlate from '@/components/media/ArtPlate'
 import IncludesGrid from '@/components/sections/IncludesGrid'
 import ProgramsGrid from '@/components/sections/ProgramsGrid'
 
-export default function OnlineCoaching() {
+export default function OnlineCoachingView() {
   const { coaching, services } = useContent()
   const service = services.coaching
 

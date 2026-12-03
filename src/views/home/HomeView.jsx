@@ -73,7 +73,7 @@ const LINE_STAGGER = {
   visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
 }
 
-export default function Home() {
+export default function HomeView() {
   const { home, gallery, brand } = useContent()
   const { hero, intro, transformationCallout, closing } = home
   const prefersReducedMotion = useReducedMotion()

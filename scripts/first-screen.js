@@ -3,7 +3,7 @@
  *
  * The entry is a bare shell, so nothing is on screen until the bundle has
  * downloaded, parsed and rendered. The hero is drawn here, in the document
- * itself, with the same markup the Home component renders and the copy read
+ * itself, with the same markup the HomeView component renders and the copy read
  * from the English content tree, so a reader sees the first screen while the
  * app is still on the wire and the app lands on top of it without a jump. The
  * app replaces the whole root on mount; nothing here survives it.
@@ -26,7 +26,7 @@
  * the preload is parked on `data-` attributes; the script below promotes both,
  * together, only on the page they belong to.
  *
- * The markup mirrors Home.jsx's hero. A change to that hero's structure or
+ * The markup mirrors HomeView.jsx's hero. A change to that hero's structure or
  * classes belongs here too, or the app will land a few pixels off the shell.
  *
  * The bundle is fetched and run after the first frame rather than before it. A

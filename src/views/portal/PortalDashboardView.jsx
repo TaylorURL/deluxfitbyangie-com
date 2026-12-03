@@ -117,7 +117,7 @@ function Topbar({ section, onNavigate, dateLabel }) {
  * @param {{ data: object, user: object }} [props.demo] - the filled-in account
  *   the development server shows in place of a signed-in one
  */
-export default function PortalDashboard({ demo }) {
+export default function PortalDashboardView({ demo }) {
   const { portal } = useContent()
   const { locale } = useLanguage()
   const auth = useAuth()

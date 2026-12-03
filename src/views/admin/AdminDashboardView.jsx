@@ -50,7 +50,7 @@ const TILES = [
   },
 ]
 
-export default function AdminDashboard() {
+export default function AdminDashboardView() {
   const { profile, user } = useAuth()
   const greetingName = profile?.full_name || user?.email || 'Coach'
   const { data, loading, error } = useAsyncData(loadMetrics, [], null)
