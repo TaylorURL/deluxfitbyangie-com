@@ -95,12 +95,8 @@ function TileLabel({ icon: Icon, children }) {
   )
 }
 
-/**
- * The first screen: next session, the week, the plan, food against targets,
- * weight trend, the coach's last message, and what to watch next. The next
- * session is the only item in brand red, because its time is what clients
- * open the portal to check. The numbers count up from zero when they arrive.
- */
+// The next session is the only item in brand red, because its time is what clients open the
+// portal to check.
 export default function TodayView({
   bookings,
   plans,

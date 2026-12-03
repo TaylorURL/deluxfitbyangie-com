@@ -1,11 +1,7 @@
 import { Badge } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 
-/**
- * Whose portal this is, shown at the top on phones, where there is no side
- * rail. It shows the name's first letter, not a photo: nobody uploads one, and
- * an empty avatar looks broken.
- */
+// Shows the name's first letter, not a photo: nobody uploads one, and an empty avatar looks broken.
 export default function PortalIdentity({ displayName, entitlements }) {
   const { portal } = useContent()
   const { hasMembership, hasCoaching } = entitlements

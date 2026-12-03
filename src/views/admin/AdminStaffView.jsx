@@ -14,10 +14,7 @@ import {
 } from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
-/**
- * Invites go through the `invite-user` edge function, which checks that the
- * caller is staff. This page doesn't decide who may invite.
- */
+// The `invite-user` edge function checks that the caller is staff; this page doesn't.
 export default function AdminStaffView() {
   const [values, setValues] = useState({ email: '', fullName: '', role: 'client' })
   const [errors, setErrors] = useState({})
@@ -123,7 +120,6 @@ export default function AdminStaffView() {
   )
 }
 
-/** The current staff roster — every profile with role='staff'. */
 function StaffList() {
   const { data: staff, loading, error } = useAsyncData(listStaff, [], [])
 

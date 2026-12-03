@@ -37,11 +37,8 @@ const emptyEntry = () => ({
   thighs: '',
 })
 
-/**
- * Logging is the weekly task here, so it is built to be fast: every number has
- * plus and minus buttons instead of a keyboard, and the date defaults to today
- * with yesterday one tap away.
- */
+// Logging is the weekly task, so every number has plus and minus buttons instead of a keyboard,
+// and the date defaults to today.
 export default function ProgressPanel({ progress, reloadProgress }) {
   const { portal } = useContent()
   const copy = portal.progress
@@ -100,9 +97,8 @@ export default function ProgressPanel({ progress, reloadProgress }) {
   const trend = [...weights].reverse()
   const delta = weights.length >= 2 ? Number((weights[0] - weights[1]).toFixed(1)) : null
 
-  // Last time's values, shown as placeholders so the first nudge starts from
-  // them. Not pre-filled values: a pre-filled form invites saving last week's
-  // numbers again.
+  // Last time's values are placeholders, not filled in: a filled-in form invites saving last
+  // week's numbers again.
   const previous = progress[0]
   const lastLogged = key => {
     if (key === 'weight') return previous?.weight

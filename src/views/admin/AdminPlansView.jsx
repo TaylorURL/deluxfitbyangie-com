@@ -39,7 +39,6 @@ const draftFromPlan = plan => ({
     : '',
 })
 
-/** Split the textarea into one content.weeks entry per non-empty line. */
 const weeksFromSchedule = schedule =>
   schedule
     .split('\n')

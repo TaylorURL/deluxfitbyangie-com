@@ -7,14 +7,8 @@ import { EmptyState, PanelHeading } from './PanelPrimitives'
 
 const MEDIA_ICON = { video: PlayCircle, article: BookOpen, pdf: FileText }
 
-/**
- * Group items in the order the training is followed: program, then week, then
- * day. Items with no program (a nutrition PDF, a single demo) go into one
- * group at the end.
- *
- * @returns {{ key: string, program: string|null,
- *   weeks: { week: number|null, days: { day: number|null, items: object[] }[] }[] }[]}
- */
+// Program, then week, then day: the order the training is followed. Items with no program
+// (a nutrition PDF, a single demo) go in one group at the end.
 function groupByProgram(items) {
   const programs = new Map()
   for (const item of items) {
@@ -57,8 +51,7 @@ function groupByProgram(items) {
     }))
 }
 
-/** A single library card. External-url items are plain links; private
- * media_path items resolve a short-lived signed URL on demand. */
+// Uploaded files are private, so they open through a short-lived signed URL.
 function LibraryCard({ item, copy, coachingLabel }) {
   const [opening, setOpening] = useState(false)
   const Icon = MEDIA_ICON[item.media_type] ?? PlayCircle
@@ -129,10 +122,8 @@ function LibraryCard({ item, copy, coachingLabel }) {
   return inner
 }
 
-/**
- * RLS already limits rows to what the user is entitled to. A user with no
- * entitlement at all sees the upgrade offer instead of an empty grid.
- */
+// The database already limits rows to what the user paid for. With no plan at all, the upgrade
+// offer shows instead of an empty grid.
 export default function LibraryPanel({ content, entitlements }) {
   const { portal } = useContent()
   const copy = portal.library

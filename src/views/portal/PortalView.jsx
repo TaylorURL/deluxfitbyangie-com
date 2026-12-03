@@ -4,10 +4,8 @@ import { useContent } from '@/hooks/language/useContent'
 import PortalShell from './parts/PortalShell'
 import PortalDashboardView from './PortalDashboardView'
 
-/**
- * The sample account, on the dev server only. The check is a build-time
- * constant, so the sample data is left out of the production bundle.
- */
+// `import.meta.env.DEV` is fixed at build time, so the sample data stays out of the
+// production bundle.
 const DemoDashboard = import.meta.env.DEV
   ? lazy(() =>
       import('../../constants/portal/DemoConstants').then(({ DEMO_DATA, DEMO_USER }) => ({

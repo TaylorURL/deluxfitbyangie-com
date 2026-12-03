@@ -99,11 +99,8 @@ function BookingsList({ bookings }) {
   )
 }
 
-/**
- * The page reads eight sources, one per section, each settled on its own, so
- * one unreachable table breaks only its own section. Promise.all would let one
- * failure blank the whole page.
- */
+// Each source settles on its own, so one unreachable table blanks only its section.
+// Promise.all would let one failure blank the whole page.
 const settle = result =>
   result.status === 'fulfilled'
     ? { value: result.value, error: null }
@@ -133,7 +130,6 @@ async function loadClient(clientId) {
   }
 }
 
-/** Render a section's data, or the reason it is not there. */
 function SectionResult({ result, children }) {
   if (result.error) return <FormError body={result.error} />
   return children(result.value)

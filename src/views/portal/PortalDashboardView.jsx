@@ -31,10 +31,7 @@ import NutritionPanel from './parts/panels/NutritionPanel'
 
 const MotionDiv = motion.div
 
-/**
- * The portal's sections, in the order of daily use. The first four go in the
- * phone's bottom bar.
- */
+// In the order of daily use. The first four go in the phone's bottom bar.
 const SECTIONS = [
   { id: 'overview', icon: LayoutDashboard, Panel: TodayView },
   { id: 'plan', icon: ClipboardList, Panel: PlanPanel },
@@ -74,10 +71,7 @@ function PortalLoadingSkeleton({ label }) {
   )
 }
 
-/**
- * The bar at the top: the section name, today's date, and the two most common
- * actions, book and log, always in reach.
- */
+// Book and log are the two most common actions, so they stay in reach on every section.
 function Topbar({ section, onNavigate, dateLabel }) {
   const { portal } = useContent()
   const copy = portal.hero
@@ -106,11 +100,7 @@ function Topbar({ section, onNavigate, dateLabel }) {
   )
 }
 
-/**
- * @param {object} props
- * @param {{ data: object, user: object }} [props.demo] - the filled-in account
- *   the development server shows in place of a signed-in one
- */
+// `demo` is `{ data, user }`, the sample account the dev server shows instead of a signed-in one.
 export default function PortalDashboardView({ demo }) {
   const { portal } = useContent()
   const { locale } = useLanguage()

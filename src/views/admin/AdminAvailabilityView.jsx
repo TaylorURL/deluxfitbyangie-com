@@ -45,11 +45,8 @@ const readableDate = key => {
 
 const loadAvailability = () => Promise.all([getStandingAvailability(), listAvailabilityOverrides()])
 
-/**
- * The hours clients can book. The grid is the normal week. Exceptions change
- * one date (closed, or different hours) and replace that date's hours, so what
- * is ticked here is exactly what the booking calendar offers.
- */
+// An exception replaces that date's weekly hours, so what is ticked here is exactly what the
+// booking calendar offers.
 export default function AdminAvailabilityView() {
   const { data, loading, error, reload } = useAsyncData(loadAvailability, [], [null, []])
   const [loadedStanding, overrides] = data ?? [null, []]

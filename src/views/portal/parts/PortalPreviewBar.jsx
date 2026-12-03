@@ -2,11 +2,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import { Badge, Button } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 
-/**
- * The staff-only strip above the portal. Off, it explains that staff see
- * everything and offers the two levels to preview. On, it names the level and
- * offers a way out. Clients never see it.
- */
+// Staff see every section, so this lets them preview the portal at a client's level.
 export default function PortalPreviewBar({ level, onChange }) {
   const { portal } = useContent()
   const copy = portal.preview

@@ -22,10 +22,7 @@ const textToWeeks = text =>
     .filter(Boolean)
     .map(title => ({ title }))
 
-/**
- * Each line in the "weeks" textarea becomes a content.weeks entry { title }.
- * Writes go through savePlan / deletePlan, then the parent reloads.
- */
+// Each line in the weeks textarea becomes one `content.weeks` entry, `{ title }`.
 export default function PlanQuickEditor({ clientId, plans, reload }) {
   const confirm = useConfirm()
   const list = plans ?? []

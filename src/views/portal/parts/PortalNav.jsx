@@ -9,11 +9,7 @@ import BrandLogo from '@/components/layout/BrandLogo'
 
 const MotionDiv = motion.div
 
-/**
- * The laptop side rail: the wordmark, every portal section, and the account.
- * The active marker is one element that slides between rows on a shared layout
- * id, with a red bar down its left edge.
- */
+// The active marker is one element that slides between rows on a shared layout id.
 function Rail({ sections, activeId, onSelect, layoutId, label, displayName, entitlements }) {
   const { portal, brand, header } = useContent()
   const { user, isStaff, signOut } = useAuth()
@@ -138,11 +134,8 @@ function Rail({ sections, activeId, onSelect, layoutId, label, displayName, enti
   )
 }
 
-/**
- * On phones, the four daily sections sit in a bar at the bottom, under the
- * thumb, and the rest are one more tap away. The bar reserves its own height at
- * the end of the page and clears the home indicator with the safe-area inset.
- */
+// On phones the four daily sections sit in the bottom bar, under the thumb; the rest are one more
+// tap away in the sheet.
 const PHONE_PRIMARY = 4
 
 function TabBar({ sections, activeId, onSelect, onMore, moreActive, label }) {
@@ -241,9 +234,8 @@ function MoreSheet({ open, onClose, sections, activeId, onSelect }) {
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         )}
       />
-      {/* A CSS transition, not the motion library, same as the site header: a
-          throttled tab stops animation frames and would leave the sheet stuck
-          halfway. CSS transitions always finish. */}
+      {/* A CSS transition, not the motion library: a throttled tab stops animation frames and
+          would leave the sheet stuck halfway. */}
       <div
         role="dialog"
         aria-modal="true"

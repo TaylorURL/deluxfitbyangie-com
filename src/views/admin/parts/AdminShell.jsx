@@ -11,11 +11,8 @@ import { ADMIN_ROUTES, matchAdminRoute } from '../../../constants/routes/AdminRo
 
 const MotionSpan = motion.span
 
-/**
- * The dashboard's navigation. On a laptop it is a left column, the same as the
- * client portal's. On a phone, ten links are too many for a bottom bar, so it
- * becomes one scrolling row under the header.
- */
+// On a phone, ten links are too many for a bottom bar like the portal's, so the rail becomes
+// one scrolling row under the header.
 function AdminRail({ activePath, identity, onSignOut }) {
   const prefersReducedMotion = useReducedMotion()
 

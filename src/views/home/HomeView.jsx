@@ -80,8 +80,6 @@ export default function HomeView() {
 
   return (
     <>
-      {/* The first screen: the headline at the site's largest size, the photo in
-          the red frame beside it, and three facts below a line. */}
       <section
         id="top"
         data-theme="dark"
@@ -112,9 +110,8 @@ export default function HomeView() {
                 animate={prefersReducedMotion ? undefined : 'visible'}
               >
                 {hero.headline.map((line, index) => (
-                  // Each line is its own block, so the text has no spaces between lines for
-                  // anything reading textContent. The space between blocks doesn't show on
-                  // screen, so it separates the words without moving the line break.
+                  // The space between line blocks keeps the words apart for anything reading
+                  // textContent, and it doesn't move the line break on screen.
                   <Fragment key={line}>
                     {index > 0 ? ' ' : null}
                     <MotionSpan
@@ -184,7 +181,6 @@ export default function HomeView() {
         </Container>
       </section>
 
-      {/* The red ticker band between the first and second screens. */}
       <Marquee tone="accent" items={home.marquee} />
 
       <section className="overflow-hidden bg-df-bg py-16 text-df-text sm:py-32">

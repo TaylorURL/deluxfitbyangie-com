@@ -1,6 +1,5 @@
 /* eslint-disable react-refresh/only-export-components --
- * The admin formatters (clientLabel, fmtDate, fmtDateTime, mapById) sit with
- * the components that use them; the rule only affects hot reload in dev. */
+   The formatters sit with the components that use them; the rule only affects hot reload in dev. */
 import {
   Badge,
   EmptyState,

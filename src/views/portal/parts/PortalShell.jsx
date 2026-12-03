@@ -5,11 +5,7 @@ import BrandLogo from '@/components/layout/BrandLogo'
 import ShellAction from '@/components/layout/ShellAction'
 import { useAuth } from '@/hooks/auth/useAuth'
 
-/**
- * The frame around the portal. On a laptop the dashboard draws its own side
- * rail, so the shell adds nothing above it. On a phone, a top bar holds the
- * wordmark and the two ways out. Either way the content fills the screen.
- */
+// The header is phone-only because on a laptop the dashboard draws its own side rail.
 export default function PortalShell({ children }) {
   const { brand, portal, header } = useContent()
   const { user, isStaff, signOut } = useAuth()

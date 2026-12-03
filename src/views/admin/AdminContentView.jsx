@@ -24,10 +24,8 @@ import {
   emptyDraft,
 } from '../../constants/content/ContentConstants'
 
-/**
- * Writes go through the staff-only `upsert-content` edge function; uploads go
- * to the private `library-media` bucket through `uploadMedia`.
- */
+// Writes go through the staff-only `upsert-content` edge function; uploads go to the private
+// `library-media` bucket.
 export default function AdminContentView() {
   const confirm = useConfirm()
   const { data: items, loading, error, reload } = useAsyncData(listContent, [], [])
