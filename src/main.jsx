@@ -8,10 +8,8 @@ import { AuthProvider } from './context/auth/AuthContext'
 import AppErrorBoundary from '@/components/layout/AppErrorBoundary'
 import ClickSparkLayer from '@/components/effects/ClickSparkLayer'
 
-/*
- * The error boundary sits above the language provider, because loading
- * language content can throw, and a boundary below it couldn't render.
- */
+// The error boundary sits above the language provider, because loading
+// language content can throw, and a boundary below it couldn't catch that.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AppErrorBoundary>

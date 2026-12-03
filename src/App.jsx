@@ -8,11 +8,8 @@ import { useContent } from '@/hooks/language/useContent'
 import { useLanguage } from '@/hooks/language/useLanguage'
 import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
 
-/**
- * Routes with their own header and footer, drawn without SiteShell. `/admin`
- * matches by prefix, so every `/admin/*` page lands in AdminView, which checks
- * for staff with ProtectedRoute (and the database checks again with RLS).
- */
+// Pages with their own header and footer. These match by prefix, so every `/admin/*` page lands
+// in AdminView, which checks for staff (and the database checks again with RLS).
 const STANDALONE_ROUTES = [
   { path: '/portal', component: lazyChunk(() => import('./views/portal/PortalView')) },
   { path: '/admin', component: lazyChunk(() => import('./views/admin/AdminView')) },
@@ -36,10 +33,8 @@ function matchStandalone(pathname) {
   )
 }
 
-/**
- * One static `index.html` serves every path, so the title, description,
- * canonical URL and share card are rewritten in JavaScript on each route change.
- */
+// One static `index.html` serves every path, so the title, description, canonical URL
+// and share card are rewritten here on each route change.
 function upsertMeta(attribute, name, content) {
   const head = document.head
   let tag = head.querySelector(`meta[${attribute}="${name}"]`)
@@ -91,10 +86,6 @@ function breadcrumbFor(routeMeta, canonical, homeName) {
   }
 }
 
-/**
- * Keeps the title, description, canonical link, share card, and breadcrumb
- * structured data in step with the active locale and the current route.
- */
 function useDocumentMeta(content, pathname, locale) {
   const normalized = normalizePath(pathname)
   const routeMeta = content.routes?.[normalized]
@@ -129,10 +120,7 @@ function useDocumentMeta(content, pathname, locale) {
   }, [title, description, normalized, locale, routeMeta, content])
 }
 
-/**
- * Landing on a new pathname starts the page at its hero. A hash is left alone:
- * the Link component scrolls to the anchor itself.
- */
+// A hash is left alone: the Link component scrolls to the anchor itself.
 function useScrollToTopOnNavigate(pathname, hash) {
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -143,11 +131,8 @@ function useScrollToTopOnNavigate(pathname, hash) {
   }, [pathname, hash])
 }
 
-/**
- * Some internal links are plain anchors (PricingCard and other design system
- * CTAs). Catching clicks on the document routes them in the app instead of
- * reloading the page.
- */
+// The design system's links are plain anchors, so clicks are caught on the document
+// and routed in the app instead of reloading the page.
 function useGlobalLinkInterception(navigate) {
   useEffect(() => {
     if (typeof document === 'undefined') return
@@ -189,11 +174,6 @@ function useGlobalLinkInterception(navigate) {
   }, [navigate])
 }
 
-/**
- * Picks the page for the current path: a standalone route first (drawn bare),
- * then a route from `RouteConstants.js`, then the 404 page. The last two render
- * inside SiteShell.
- */
 export default function App() {
   const content = useContent()
   const { locale } = useLanguage()
