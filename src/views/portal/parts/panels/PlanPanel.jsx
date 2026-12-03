@@ -1,6 +1,6 @@
 import { Card, SplitHeading } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { EmptyState, PanelHeading } from '@deluxfit/ds'
 
 /** A client without coaching has no plan, so the empty state links to the application instead of saying to wait. */
 export default function PlanPanel({ plans, entitlements }) {

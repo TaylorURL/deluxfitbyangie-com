@@ -3,15 +3,13 @@ import { Loader2, Send } from 'lucide-react'
 import { Button, Field, Input, Panel, Select } from '@deluxfit/ds'
 import { inviteUser } from '@/services/invites/InviteService'
 import { listStaff } from '@/services/admin/AdminService'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import {
-  SectionCard,
-  SectionHeading,
-  AdminEmpty,
-  AdminLoading,
-  clientLabel,
-  fmtDate,
-} from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { PanelHeading as SectionHeading, EmptyState as AdminEmpty } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
+import { clientLabel } from '@/utils/clients/ClientUtility'
+import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 // The `invite-user` edge function checks that the caller is staff; this page doesn't.

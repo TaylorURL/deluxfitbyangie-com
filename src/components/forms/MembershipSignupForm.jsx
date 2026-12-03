@@ -6,7 +6,8 @@ import { useAuth } from '@/hooks/auth/useAuth'
 import { Link } from '@/components/routes/Link'
 import { submitForm } from '@/services/forms/FormSubmissionService'
 import { startCheckout } from '@/services/payments/PaymentService'
-import { FormError, FormSuccess } from './FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 
 // Where a signed-out visitor goes to make an account, and the path that brings them back here.
 const SIGNUP_HREF = `/signup?next=${encodeURIComponent('/membership#sign-up')}`

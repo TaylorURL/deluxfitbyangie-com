@@ -8,8 +8,11 @@ import {
   saveAvailabilityOverride,
   saveStandingAvailability,
 } from '@/services/admin/AdminService'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { SectionCard, SectionHeading, AdminEmpty, AdminLoading } from './parts/AdminPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
+import { SectionCard } from '@/views/admin/parts/SectionCard'
+import { PanelHeading as SectionHeading, EmptyState as AdminEmpty } from '@deluxfit/ds'
+import { AdminLoading } from '@/views/admin/parts/AdminLoading'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 const WEEKDAYS = [

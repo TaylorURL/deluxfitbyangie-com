@@ -5,7 +5,8 @@ import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'
-import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
+import { FormSuccess } from '@/components/forms/FormSuccess'
 
 export default function ResetPasswordView() {
   const { auth, forms } = useContent()

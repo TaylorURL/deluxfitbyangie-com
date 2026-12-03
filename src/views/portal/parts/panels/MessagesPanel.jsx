@@ -4,9 +4,9 @@ import { Button, Textarea, cn } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import { getSignedUrl, sendMessage, uploadAttachment } from '@/services/portal/PortalService'
-import { FormError } from '@/components/forms/FormFeedback'
+import { FormError } from '@/components/forms/FormError'
 import { formatDateTime } from '@/utils/dates/DateTimeUtility'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { EmptyState, PanelHeading } from '@deluxfit/ds'
 
 const isVideo = path => /\.(mp4|webm|mov)$/i.test(path || '')
 

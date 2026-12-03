@@ -1,8 +1,8 @@
 import { ExternalLink } from 'lucide-react'
 import { Card, MicroLabel, SplitHeading } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
-import { FormError } from '@/components/forms/FormFeedback'
-import { EmptyState, PanelHeading } from './PanelPrimitives'
+import { FormError } from '@/components/forms/FormError'
+import { EmptyState, PanelHeading } from '@deluxfit/ds'
 
 export default function NutritionPanel({ nutrition, nutritionError, entitlements }) {
   const { portal } = useContent()
