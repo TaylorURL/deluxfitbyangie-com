@@ -11,7 +11,7 @@
  * reader of one language never downloads or parses the copy for another.
  */
 
-import en from './content/en'
+import en from '../constants/language/EnglishContentConstants'
 
 export const DEFAULT_LOCALE = 'en'
 

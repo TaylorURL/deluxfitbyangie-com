@@ -63,7 +63,7 @@ try {
     default: {
       home: { hero },
     },
-  } = await server.ssrLoadModule('/src/i18n/content/en.js'))
+  } = await server.ssrLoadModule('/src/constants/language/EnglishContentConstants.js'))
   ;({ LOCALES: locales } = await server.ssrLoadModule('/src/i18n/locales.js'))
 } finally {
   await server.close()
