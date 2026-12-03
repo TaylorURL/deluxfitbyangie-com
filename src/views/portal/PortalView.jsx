@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import ProtectedRoute from '@/components/routing/ProtectedRoute'
 import { useContent } from '@/i18n'
 import PortalShell from '../../portal/PortalShell'
-import PortalDashboard from '../../portal/PortalDashboard'
+import PortalDashboard from './PortalDashboardView'
 
 /**
  * The filled-in account, on the development server alone. The check is a
