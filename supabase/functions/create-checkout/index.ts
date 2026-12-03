@@ -14,7 +14,7 @@
 // faking a charge.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
 // Each env var holds a Stripe price id; the ids live in the Stripe dashboard
 // rather than here so pricing can change without a redeploy.

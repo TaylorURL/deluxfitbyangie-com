@@ -4,7 +4,7 @@
 // `measurements` is a free-form { label: value } map (e.g. { waist: 30 }).
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') {

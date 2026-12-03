@@ -6,7 +6,7 @@
 //   mealStructure: array of { meal, suggestion }
 //   resources:     array of { label, url }
 
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const toInt = (value: unknown): number | null => {

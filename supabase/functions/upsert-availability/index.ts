@@ -10,7 +10,7 @@
 // visitor has to see open slots before signing in) and writes nothing. This is
 // the only way either table changes.
 
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/

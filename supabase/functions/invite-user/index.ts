@@ -6,7 +6,7 @@
 // stamps the new profile with the correct role on first sign-in.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
 type Payload = {
   email?: string

@@ -7,7 +7,7 @@
 // `library-media` bucket (uploaded via `upload-media`); `url` is an external
 // link. One of the two should be set.
 
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const CATEGORIES = ['workout', 'nutrition', 'education']

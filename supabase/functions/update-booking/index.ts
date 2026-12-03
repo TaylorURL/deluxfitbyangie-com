@@ -3,7 +3,7 @@
 // Auth REQUIRED + staff only. Lets Angie confirm or cancel a booking from the
 // admin panel. status ∈ { 'pending', 'confirmed', 'canceled' }.
 
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const STATUSES = ['pending', 'confirmed', 'canceled']

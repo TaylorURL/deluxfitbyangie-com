@@ -8,7 +8,7 @@
 // If STRIPE_WEBHOOK_SECRET is missing, returns { configured:false } (200).
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
-import { corsHeaders, json } from '../_shared/CORSUtility.ts'
+import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
 // Fallback used only when the subscription carries no `product` metadata, so a
 // subscription created outside the checkout flow still resolves to a product.
