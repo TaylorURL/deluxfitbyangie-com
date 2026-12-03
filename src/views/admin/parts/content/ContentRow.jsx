@@ -6,7 +6,7 @@ import {
   accessTone,
   categoryLabel,
   mediaTypeLabel,
-} from '../../constants/content/ContentConstants'
+} from '../../../../constants/content/ContentConstants'
 
 /**
  * Every label sitting beside an icon is wrapped in a span rather than left as

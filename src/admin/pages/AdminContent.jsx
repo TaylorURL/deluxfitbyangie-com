@@ -17,7 +17,7 @@ import {
   SectionHeading,
 } from '../../views/admin/parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import ContentRow from '../content/ContentRow'
+import ContentRow from '../../views/admin/parts/content/ContentRow'
 import ClientAssignList from '../../views/admin/parts/content/ClientAssignList'
 import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
