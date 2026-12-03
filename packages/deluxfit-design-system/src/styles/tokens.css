@@ -415,11 +415,6 @@
   -webkit-text-stroke: 1px var(--df-border-strong);
   paint-order: stroke fill;
 }
-.df-outline-accent {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--df-accent);
-  paint-order: stroke fill;
-}
 
 /* Native checkboxes and radios use the brand color, not the browser's blue. */
 input[type='checkbox'],
