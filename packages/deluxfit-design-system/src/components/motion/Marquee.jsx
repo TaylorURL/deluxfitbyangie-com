@@ -2,22 +2,10 @@ import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * A strip of short labels travelling sideways, forever, with no visible seam.
- *
- * The list is drawn twice and the track moves exactly one list's width, so the
- * moment the first copy leaves the frame the second is standing where it
- * started — the loop has no join to notice. The second copy is `aria-hidden`,
- * because a reader listening to the page should hear the labels once.
- *
- * It travels on a keyframe rather than on a frame loop, which is what lets it
- * run without a repaint and what makes `animation-play-state` enough to stop
- * it under the pointer. Under a reduced-motion preference it does not move at
- * all; the labels are still there to read.
- *
- * `tone="accent"` is the ticker: the brand red as a full band with the labels
- * set in the display face, which is the one place on a page the red is
- * allowed to be loud. The default is the quiet strip, for a page that already
- * has its red elsewhere.
+ * Labels scrolling sideways in a seamless loop: the list is drawn twice and
+ * the track moves one list's width. The copy is `aria-hidden` so screen
+ * readers hear the labels once. It uses a CSS keyframe, so hover can pause it,
+ * and it doesn't move under reduced motion. `tone="accent"` is a full red band.
  *
  * @param {object} props
  * @param {React.ReactNode[]} props.items

@@ -4,22 +4,9 @@ import { MicroLabel } from '../typography/MicroLabel'
 import { Skeleton } from '../feedback/Skeleton'
 
 /**
- * One description of a set of rows, drawn two ways.
- *
- * Above the small breakpoint it is a real `<table>`: a caption, a header that
- * stays put while the body scrolls, one hairline between rows, and numbers set
- * in tabular figures and aligned right so a column of them can be compared
- * down its edge rather than read one at a time.
- *
- * Below it, a table is the wrong object — five columns in 320 pixels is either
- * a sideways scroll or four words a line. So the same rows are re-laid as
- * cards: the column marked `primary` becomes the card's heading, and the rest
- * become label-and-value pairs. Nothing is dropped, because a column worth
- * showing on a laptop is worth showing on a phone.
- *
- * Loading, empty and failed are three different answers and look like three
- * different things — a placeholder that matches the rows that are coming, the
- * caller's own empty state, and a stated failure.
+ * Rows shown as a real `<table>` on wider screens and as cards on phones, where
+ * five columns don't fit. On a card the `primary` column is the heading and the
+ * rest become label and value pairs. Loading, empty and error each look different.
  *
  * @param {object} props
  * @param {string} props.caption - what the table is, for a screen reader

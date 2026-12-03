@@ -3,15 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * Content that arrives as it is scrolled to — and, with `onMount`, content
- * that is already on screen when the page opens.
- *
- * Above the fold the in-view form is the wrong one twice over. It waits on an
- * observer to say what the reader can already see, so the first screen paints
- * empty and fills in a frame later; and an element first painted at nothing is
- * never reconsidered as the page's largest paint, so the headline stops being
- * the thing the load is measured by. `fade={false}` is the other half of that:
- * the copy travels without ever being transparent.
+ * Animates content in when it scrolls into view, or on mount with `onMount`.
+ * Use `onMount` above the fold: waiting for a scroll observer would paint the
+ * first screen empty. `fade={false}` keeps it visible the whole time, so it
+ * still counts as the page's largest paint.
  *
  * @param {object} props
  * @param {boolean} [props.onMount] - animate on mount rather than on scroll

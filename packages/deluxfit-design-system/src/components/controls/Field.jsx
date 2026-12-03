@@ -4,18 +4,9 @@ import { cn } from '../../utils/classes/ClassNameUtility'
 import { MicroLabel } from '../typography/MicroLabel'
 
 /**
- * Label, control, message: one rhythm, and the label never leaves.
- *
- * A placeholder that stands in for the label disappears the moment there is
- * content, which takes the field's meaning with it exactly when the reader
- * goes back to check their answer. So the label is always drawn, and the
- * placeholder is free to do the other job — showing the shape of a valid
- * answer.
- *
- * An error is not carried by the red edge alone. The edge is joined by a
- * marker and a sentence, both tied to the control through `aria-describedby`,
- * because on a site whose accent already is red, a red border says nothing at
- * all.
+ * Label, control, message. The label is always shown, because a placeholder
+ * used as a label disappears once there is content. An error shows a marker and
+ * a sentence, not just a red edge, since the site's accent is already red.
  *
  * @param {object} props
  * @param {string} props.label
@@ -76,12 +67,8 @@ export const Field = forwardRef(function Field(
 })
 
 /**
- * The line under a control: helper text, or the reason an answer was refused.
- *
- * A `Field` renders its own, but a fieldset of radios or a bare Switch is not
- * inside one — and both were writing the sentence out longhand in red with no
- * marker, which is an error state carried by colour alone. Exported so those
- * two sites say it the same way this one does.
+ * The line under a control: helper text or an error. Exported for controls
+ * that sit outside a Field, like a group of radios or a bare Switch.
  */
 export function FieldMessage({ id, error, text, className }) {
   return (

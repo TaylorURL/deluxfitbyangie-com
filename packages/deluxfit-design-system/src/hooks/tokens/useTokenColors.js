@@ -1,15 +1,9 @@
 import { useEffect, useState } from 'react'
 
 /**
- * Resolves `--df-*` custom properties to the values the browser computed for
- * them.
- *
- * Canvas and WebGL parse colour strings themselves and understand no `var()`,
- * so a surface painted outside the DOM cannot reference a token the way a
- * stylesheet does. The read happens after mount, once the stylesheet that
- * defines the tokens has certainly been applied; until then the returned list
- * is empty, which callers use as the signal that there is nothing to paint
- * yet.
+ * Reads the computed values of `--df-*` variables, for canvas and WebGL,
+ * which can't use `var()`. Reads after mount; until then it returns an empty
+ * list, which tells callers there is nothing to paint yet.
  *
  * @param {string[]} names - custom property names, including the leading `--`
  * @returns {string[]} resolved values, in the order asked for

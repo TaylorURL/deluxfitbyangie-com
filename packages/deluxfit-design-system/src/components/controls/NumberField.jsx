@@ -4,24 +4,11 @@ import { cn } from '../../utils/classes/ClassNameUtility'
 import { FIELD_EDGE, FIELD_SURFACE } from '../../constants/fields/FieldConstants'
 
 /**
- * A measurement is entered far more often as a nudge than as a fresh number:
- * a weight moves half a pound from last week, a macro moves five grams. So the
- * field puts the two nudges either side of the value and holds the keyboard in
- * reserve — one thumb, no keypad, no page zoom.
- *
- * Holding a nudge repeats it, slowly at first and then quickly, which is what
- * makes a thirty-gram change one gesture instead of thirty taps. The repeat is
- * driven by timers rather than by the key-repeat the platform would give a
- * held key, because a finger on a screen generates no key repeat at all.
- *
- * The two nudges are named but kept out of the tab order: the same change is
- * on the arrow keys, and a form of five measurements would otherwise cost a
- * keyboard fifteen stops to cross.
- *
- * `startFrom` is where a nudge on an empty field begins. Zero is the wrong
- * floor for a measurement — the number being entered is nearly always a small
- * move from the last one — so the caller passes what was logged before and one
- * tap lands beside it rather than a hundred taps away.
+ * Plus and minus buttons sit either side of the value, because a measurement
+ * usually changes a little from last time. Holding a button repeats it, using
+ * timers because a touch screen sends no key repeat. The buttons are left out of
+ * the tab order since the arrow keys do the same. `startFrom` is where a nudge
+ * on an empty field begins, usually the last logged value.
  */
 const HOLD_DELAY = 420
 const HOLD_INTERVAL = 70

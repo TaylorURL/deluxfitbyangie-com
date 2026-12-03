@@ -3,28 +3,9 @@ import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * A display headline with one phrase carried in the brand red.
- *
- * The emphasis is colour, in the same face, at the same size. The other way to
- * do it — dropping the phrase into an italic serif — is the single most
- * recognisable tell in generated design, and it costs the headline its line:
- * two faces at two widths never sit on one baseline the way one face does.
- *
- * Five sizes, and no sixth. Every heading on the site used to name its own
- * clamp, which is how a page ended up with an h2 larger than the h1 above it —
- * each one looked right alone. The scale lives here now, so a heading is
- * chosen from it rather than measured against the last page.
- *
- * The scale runs large and tight. Anton is a poster face: it is drawn to be
- * read from across a room, and set small it loses the condensed weight that
- * is the whole reason it was chosen. So the page title fills the column, the
- * section title is a statement rather than a label, and the leading closes
- * to the point where the lines nearly touch.
- *
- * `hero` is the one step above `page`, for the first screen of the home page
- * alone. `card` is the step below `sub`: the title of one card inside a grid
- * of them, which is a heading a page can carry a dozen of and so is the one
- * that must not grow.
+ * A display headline with one phrase in the brand red: same font, same size,
+ * never an italic serif swap. Pick from the five sizes and don't add a sixth.
+ * `hero` is only for the home page's first screen; `card` is for a card in a grid.
  *
  * @param {object} props
  * @param {string} props.text - the full heading copy

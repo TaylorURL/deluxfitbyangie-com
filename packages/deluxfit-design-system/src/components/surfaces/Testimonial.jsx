@@ -4,10 +4,8 @@ import { cn } from '../../utils/classes/ClassNameUtility'
 import { Card } from './Card'
 
 /**
- * A client's words, with the figure they earned set above them in the display
- * face. The quote takes the one serif on the site: a reader expects a
- * different voice from the person speaking, and the italic didone is that
- * voice.
+ * A client's quote, with their result above it in the display font. The quote
+ * is the only text on the site in the serif.
  *
  * @param {object} props
  * @param {string} props.quote

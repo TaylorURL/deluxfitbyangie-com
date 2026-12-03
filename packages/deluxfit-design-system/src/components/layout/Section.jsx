@@ -5,8 +5,6 @@ import { SectionEyebrow } from '../typography/SectionEyebrow'
 import { SplitHeading } from '../typography/SplitHeading'
 import { Reveal } from '../motion/Reveal'
 
-/* The rhythm the hand-written sections already keep. `lg` used to run half
-   again past it, which is why a page built from both read as two pages. */
 const SPACE = {
   sm: 'py-12 sm:py-16',
   md: 'py-14 sm:py-20',
@@ -17,18 +15,10 @@ const SPACE = {
 const TONE_THEME = { dark: 'dark', light: 'light', gray: 'gray' }
 
 /**
- * When `heading`/`eyebrow` is supplied it renders an editorial, left-aligned
- * header: the crimson eyebrow, a giant condensed headline with one phrase
- * carried in the accent colour, and a measured subhead. Pass `bare` for fully
- * custom content.
- *
- * `tone` switches the section's surface context (dark / light / gray) by
- * scoping the `--df-*` tokens to this element via `data-theme`. All children
- * resolve from semantic tokens, so the brand red, text, borders, and shadows
- * flip together with no per-section hardcoding, which is what lets a page
- * alternate tones panel by panel. A toned section also paints its own
- * `bg-df-bg`, so the panel is self-contained and hard-cuts cleanly against its
- * neighbours.
+ * With `heading` or `eyebrow`, renders a left-aligned header: the eyebrow, a
+ * large headline with one phrase in the accent color, and a subhead. Pass `bare`
+ * for fully custom content. `tone` sets `data-theme` on the section, so its
+ * colors switch together and the section paints its own background.
  *
  * @param {object} props
  * @param {'sm'|'md'|'lg'|'xl'} [props.space='lg']
@@ -40,11 +30,9 @@ const TONE_THEME = { dark: 'dark', light: 'light', gray: 'gray' }
  * @param {'sm'|'md'|'lg'|'xl'|'full'} [props.containerSize='lg'] - inner Container width
  * @param {boolean} [props.bare] - skip the inner Container/header entirely
  * @param {'dark'|'light'|'gray'} [props.tone] - section surface context
- * @param {'stack'|'split'} [props.layout='stack'] - where the header sits. `stack`
- *   puts it above the content; `split` puts it in a column of its own on a wide
- *   screen and holds it there while the content beside it scrolls, which is
- *   what stops a page of prose reading as one heading over a wall of text with
- *   half the screen empty
+ * @param {'stack'|'split'} [props.layout='stack'] - `stack` puts the header above
+ *   the content; `split` puts it in its own column on wide screens and keeps it
+ *   in view while the content beside it scrolls
  */
 export const Section = forwardRef(function Section(
   {
@@ -74,10 +62,8 @@ export const Section = forwardRef(function Section(
     <Component
       ref={ref}
       data-theme={themeAttr}
-      // `clip` rather than `hidden`: both contain the washes a section paints
-      // past its own edge, but `hidden` also makes the section the thing a
-      // sticky child sticks to, which pins the split header to a box that
-      // scrolls away with it rather than to the screen.
+      // `clip`, not `hidden`: `hidden` would make the section the box a sticky
+      // child sticks to, so the split header would scroll away with it.
       className={cn(
         'relative overflow-clip',
         themeAttr && 'bg-df-bg text-df-text',

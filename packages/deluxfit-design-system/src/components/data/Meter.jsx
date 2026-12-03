@@ -1,13 +1,8 @@
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * A share of a target, drawn as a track and a fill. It is a `meter` in the
- * accessibility tree rather than a decorated div, so the value is read out as
- * a value and not inferred from a width.
- *
- * The fill is scaled on the x axis rather than sized in percent, so the
- * animation runs on the compositor and a row of them costs one frame between
- * them.
+ * Progress toward a target, drawn as a bar. It uses role `meter` so screen
+ * readers read the value. The fill scales on the x axis so it animates cheaply.
  */
 export function Meter({ className, value, max = 100, label, tone = 'accent', children }) {
   const share = max > 0 ? Math.min(1, Math.max(0, value / max)) : 0

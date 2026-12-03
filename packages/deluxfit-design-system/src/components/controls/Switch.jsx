@@ -2,10 +2,8 @@ import { forwardRef } from 'react'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * A checkbox drawn as a switch. It stays a checkbox underneath — the input is
- * the control, and the track and knob are painted from its checked state — so
- * the label association, the keyboard, the form value and the announcement all
- * come from the platform rather than from a div pretending.
+ * A checkbox drawn as a switch. The input stays the real control, so the
+ * label, keyboard, form value and screen reader all work as normal.
  */
 export const Switch = forwardRef(function Switch(
   { className, label, description, id, ...props },

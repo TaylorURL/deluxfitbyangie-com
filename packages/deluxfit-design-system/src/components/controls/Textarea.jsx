@@ -12,11 +12,8 @@ const textareaVariants = cva([FIELD_SURFACE, 'px-3.5 py-3 leading-relaxed'].join
 })
 
 /**
- * `autoGrow` lets the box follow the answer instead of making the writer
- * scroll a three-line window: the field starts at `rows` and grows to
- * `maxRows`, past which it scrolls. Height is measured off the content rather
- * than counted in characters, so a pasted paragraph and a typed one settle at
- * the same place.
+ * `autoGrow`: the box starts at `rows` and grows with its content up to
+ * `maxRows`, then scrolls.
  */
 export const Textarea = forwardRef(function Textarea(
   { className, rows = 4, maxRows = 14, invalid, autoGrow = false, onChange, ...props },

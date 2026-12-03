@@ -6,20 +6,10 @@ import { Badge } from '../typography/Badge'
 import { Button } from '../controls/Button'
 
 /**
- * One program, priced. The figure is the largest thing on the card by a
- * distance, because the figure is what the visitor opened the card to read;
- * the name sits above it as a label and the inclusions run beside it as the
- * small print that justifies it.
- *
- * The recommended tier takes a red header band rather than a scaled-up box.
- * A card drawn at 1.04 renders its own type off the pixel grid, which is a
- * strange price to pay for emphasis a band of the brand colour carries
- * better — and the band gives the badge somewhere to be.
- *
- * The CTA renders as an anchor (via Button `asChild`). When `ctaHref` is an
- * internal path (starts with `/` or `#`) the link stays in the SPA and
- * navigates via the host's anchor handling. External URLs (Stripe Payment
- * Links, scheduling tools, etc.) open in a new tab with safe rel attributes.
+ * One program and its price. The recommended tier gets a red band, not a
+ * bigger card, because scaling a card blurs its text. `ctaHref` starting with
+ * `/` or `#` stays in the app; any other URL opens in a new tab with safe rel
+ * attributes.
  */
 export const PricingCard = forwardRef(function PricingCard(
   {
@@ -43,10 +33,8 @@ export const PricingCard = forwardRef(function PricingCard(
     <div
       ref={ref}
       className={cn(
-        // The card is its own container, so the price is set against the width
-        // it actually has. A viewport-based clamp cannot tell a two-up grid
-        // from a four-up one and sets the same figure in both, which is how a
-        // long price came to run past the card that holds it.
+        // Sized to the card's own width, not the screen's, so a long price doesn't
+        // overflow the card.
         'group/card relative flex flex-col overflow-hidden rounded-df-xl transition-shadow duration-df-base ease-df-out [container-type:inline-size]',
         highlighted
           ? 'bg-df-surface-2 bg-df-surface-gradient-elevated shadow-df-accent'
@@ -55,10 +43,8 @@ export const PricingCard = forwardRef(function PricingCard(
       )}
       {...props}
     >
-      {/* The band. It is the red as a surface rather than as an edge, and it
-          is what says "this one" from across the room. The unrecommended
-          cards keep the same strip in a hairline, so the four cards share a
-          silhouette and the eye compares them rather than sorting them. */}
+      {/* The red band marks the recommended card. The others keep a thin strip in
+          the same place, so all cards share one outline. */}
       <div
         className={cn(
           'flex items-center justify-between gap-3 px-6 py-3 sm:px-8',
@@ -81,11 +67,8 @@ export const PricingCard = forwardRef(function PricingCard(
       </div>
 
       <div className="flex flex-1 flex-col p-6 sm:p-8">
-        {/* Past twenty-five rems of its own content width the card turns: the
-            tier and its figure take a column on the left and the inclusions run
-            beside them, so a two-across grid at desktop width sets the price
-            large and keeps the list to a few lines rather than stacking both
-            down a tall narrow column with the right half of the card empty. */}
+        {/* Past 25rem of width, the tier and price take a left column and the list runs
+            beside them, so a two-across grid keeps the price large and the list short. */}
         <div className="flex flex-1 flex-col [@container(min-width:25rem)]:grid [@container(min-width:25rem)]:grid-cols-[minmax(0,14rem)_1fr] [@container(min-width:25rem)]:gap-x-8">
           <div className="flex flex-col [@container(min-width:25rem)]:border-r [@container(min-width:25rem)]:border-df-border [@container(min-width:25rem)]:pr-8">
             <div className="flex flex-col items-start gap-3">

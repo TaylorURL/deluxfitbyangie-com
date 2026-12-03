@@ -14,14 +14,9 @@ const inputVariants = cva(FIELD_SURFACE, {
 })
 
 /**
- * `icon` puts a mark inside the field's left inset, which is how a field says
- * what it holds without spending a line of the label on it. `suffix` is the
- * unit the value is measured in, set inside the right inset so the reader
- * types a number and reads a measurement.
- *
- * Both are inert: the icon is hidden from the reader of a screen reader
- * because the label already said it, and the suffix cannot be clicked or
- * selected, so a tap anywhere across the field lands in the field.
+ * `icon` sits inside the left edge and `suffix` (a unit) inside the right.
+ * Neither can be clicked, so a tap anywhere on the field focuses it, and the
+ * icon is hidden from screen readers because the label already says it.
  */
 export const Input = forwardRef(function Input(
   { className, type = 'text', size, invalid, icon: Icon, suffix, ...props },

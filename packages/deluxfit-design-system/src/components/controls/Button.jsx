@@ -4,25 +4,10 @@ import { cva } from 'class-variance-authority'
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * Every key is a pill. The site's chrome is already round — the floating bar,
- * the eyebrow chip, the badges — and a rectangular button inside it was the
- * one square thing on the page. A pill also reads as a control from further
- * away than a rounded rectangle does, which is the whole job of a button on a
- * page a visitor is scanning rather than reading.
- *
- * The filled key takes the accent gradient rather than the flat fill, with a
- * one-pixel highlight along its top edge: the red with a light on it, so the
- * key reads as a form rather than as a warning label. It deepens under the
- * pointer instead of brightening. Lightening a solid accent reads as the
- * button fading out from under the finger, which is the opposite of what a
- * press is meant to say.
- *
- * Heights come from the shared control tokens, so a key and the field beside
- * it line up without either being tuned to the other.
- *
- * `asChild` swaps the underlying element for Radix Slot composition — use it
- * to apply Button styling to an anchor (e.g. a Stripe checkout link) while
- * keeping a single set of classes. Pass icons as children.
+ * Every button is a pill. The filled button darkens on hover; lightening a
+ * solid color looks like it is fading out. Heights come from the shared control
+ * tokens, so a button lines up with the field beside it. `asChild` styles an
+ * anchor (e.g. a Stripe checkout link) as a Button.
  */
 const buttonVariants = cva(
   [

@@ -1,19 +1,10 @@
 import { cn } from '../../utils/classes/ClassNameUtility'
 
 /**
- * The one placeholder in the system. Every loading state on the site is built
- * out of this, so a screen's placeholders share a colour, a corner and a
- * rhythm rather than each screen inventing its own.
- *
- * The sweep is a child element travelling on `transform`, not a background
- * position being animated: a background-position animation runs on the main
- * thread, and a screen holding thirty placeholders is exactly the moment the
- * main thread is busiest. Under a reduced-motion preference the sweep is not
- * rendered at all — the placeholder is still a placeholder without it.
- *
- * `aria-hidden` is on the placeholder rather than on the region: the region
- * announces "loading" once, and thirty grey boxes underneath it say nothing a
- * listener needs.
+ * The only loading placeholder; every loading state uses it. The shimmer moves
+ * with `transform` so it stays off the busy main thread, and is skipped under
+ * reduced motion. Each placeholder is `aria-hidden`; the region announces
+ * "loading" once.
  */
 export function Skeleton({ className, radius = 'sm', ...props }) {
   const corner = {
@@ -35,10 +26,7 @@ export function Skeleton({ className, radius = 'sm', ...props }) {
   )
 }
 
-/**
- * A run of lines at the measure real prose sits at, with the last one short —
- * which is what a paragraph does, and what a stack of equal bars does not.
- */
+/** Lines of placeholder text, with the last one short like a real paragraph. */
 export function SkeletonText({ lines = 3, className }) {
   return (
     <div className={cn('flex flex-col gap-2', className)}>
