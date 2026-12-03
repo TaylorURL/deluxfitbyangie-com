@@ -11,7 +11,7 @@ import {
   AdminLoading,
   clientLabel,
   fmtDate,
-} from '../../views/admin/parts/AdminPrimitives'
+} from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 /**

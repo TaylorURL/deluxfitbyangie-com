@@ -21,7 +21,7 @@ import AdminPlans from '../../views/admin/AdminPlansView'
 import AdminNutrition from '../../views/admin/AdminNutritionView'
 import AdminMemberships from '../../views/admin/AdminMembershipsView'
 import AdminPromoCodes from '../../views/admin/AdminPromoCodesView'
-import AdminStaff from '../../admin/pages/AdminStaff'
+import AdminStaff from '../../views/admin/AdminStaffView'
 
 /**
  * ADMIN_ROUTES — the role-gated backend nav. Each entry maps a sidebar item to
