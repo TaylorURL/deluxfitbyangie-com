@@ -42,7 +42,7 @@ npm run dev
 npm run build
 ```
 
-Node 22. No `.env` needed, the Supabase URL and publishable key are in `src/config/supabase.js`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to point a clone somewhere else.
+Node 22. No `.env` needed, the Supabase URL and publishable key are in `src/services/supabase/SupabaseService.js`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to point a clone somewhere else.
 
 More detail lives in [supabase/functions/EDGE_FUNCTIONS.md](supabase/functions/EDGE_FUNCTIONS.md), [migrations/MIGRATIONS.md](migrations/MIGRATIONS.md) and [packages/deluxfit-design-system/DESIGN_SYSTEM.md](packages/deluxfit-design-system/DESIGN_SYSTEM.md).
 

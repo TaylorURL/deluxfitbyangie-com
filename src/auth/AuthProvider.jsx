@@ -17,7 +17,7 @@ const clientWaiters = []
 
 function client() {
   if (!clientPromise) {
-    clientPromise = importChunk(() => import('@/config/supabase'))
+    clientPromise = importChunk(() => import('@/services/supabase/SupabaseService'))
       .then(m => m.supabase)
       .catch(error => {
         // The cache is what makes every caller after the first free, and it is

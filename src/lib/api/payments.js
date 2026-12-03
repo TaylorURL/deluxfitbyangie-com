@@ -1,4 +1,4 @@
-import { supabase } from '@/config/supabase'
+import { supabase } from '@/services/supabase/SupabaseService'
 
 /**
  * The browser never talks to Stripe directly. It invokes the edge function,

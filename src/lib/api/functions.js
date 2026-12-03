@@ -1,4 +1,4 @@
-import { supabase } from '@/config/supabase'
+import { supabase } from '@/services/supabase/SupabaseService'
 
 /**
  * EDGE-FUNCTION HELPERS — the shared invoke + signed-URL plumbing behind the

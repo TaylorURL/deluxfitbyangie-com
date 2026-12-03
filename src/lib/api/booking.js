@@ -1,4 +1,4 @@
-import { supabase } from '@/config/supabase'
+import { supabase } from '@/services/supabase/SupabaseService'
 import { dayAfter, dayKey, instantAt, weekdayOf, ZONE } from '@/lib/timezone'
 
 /**
