@@ -4,7 +4,7 @@ import { Button, Field, Input, Panel, Textarea } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
 import { Link } from '@/router'
-import { submitForm } from '@/lib/api/formSubmission'
+import { submitForm } from '@/services/forms/FormSubmissionService'
 import { startCheckout } from '@/lib/api/payments'
 import { FormError, FormSuccess } from './FormFeedback'
 

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { submitForm } from '@/lib/api/formSubmission'
+import { submitForm } from '@/services/forms/FormSubmissionService'
 
 const STATUS = {
   idle: 'idle',
