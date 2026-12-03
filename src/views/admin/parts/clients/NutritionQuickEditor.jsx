@@ -4,8 +4,8 @@ import { Badge, Button, Card, Field, Input, MicroLabel, Select, Textarea } from 
 import { deleteNutrition, saveNutrition } from '@/services/admin/AdminService'
 import { useConfirm } from '@/hooks/confirmations/useConfirm'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { AdminEmpty, StatusBadge, fmtDate } from '../../views/admin/parts/AdminPrimitives'
-import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'
+import { AdminEmpty, StatusBadge, fmtDate } from '../AdminPrimitives'
+import { deleteNutritionPlanPrompt } from '../../../../constants/admin/ConfirmationConstants'
 
 const emptyForm = () => ({
   id: null,

@@ -24,7 +24,7 @@ import { FormError } from '@/components/forms/FormFeedback'
 import ProgressReview from '../../../../admin/clients/ProgressReview'
 import CoachThread from './CoachThread'
 import PlanQuickEditor from '../../../../admin/clients/PlanQuickEditor'
-import NutritionQuickEditor from '../../../../admin/clients/NutritionQuickEditor'
+import NutritionQuickEditor from './NutritionQuickEditor'
 
 const SERVICE_LABEL = {
   single_session: 'Single session',
