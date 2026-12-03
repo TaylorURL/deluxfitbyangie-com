@@ -14,5 +14,6 @@ import './src/styles/tokens.css'
 
 export * from './src/utils/classes/ClassNameUtility'
 export * from './src/hooks/tokens/useTokenColors'
+export * from './src/utils/colors/ColorUtility'
 export * from './src/components'
 export * from './src/components/layout'
