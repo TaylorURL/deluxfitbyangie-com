@@ -11,7 +11,7 @@ import PortalDashboard from './PortalDashboard'
  */
 const DemoDashboard = import.meta.env.DEV
   ? lazy(() =>
-      import('./demo').then(({ DEMO_DATA, DEMO_USER }) => ({
+      import('../constants/portal/DemoConstants').then(({ DEMO_DATA, DEMO_USER }) => ({
         default: () => <PortalDashboard demo={{ data: DEMO_DATA, user: DEMO_USER }} />,
       }))
     )
