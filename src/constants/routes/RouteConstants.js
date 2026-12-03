@@ -13,9 +13,9 @@
  * rather than from the file tree.
  */
 
-import Home from '../pages/Home'
-import { lazyChunk } from '../services/routes/ChunkService'
-import { ROUTE_PATHS } from '../constants/routes/RoutePathConstants'
+import Home from '../../pages/Home'
+import { lazyChunk } from '../../services/routes/ChunkService'
+import { ROUTE_PATHS } from './RoutePathConstants'
 
 /*
  * Each page is its own chunk. A visitor reading the membership page has no use
@@ -28,15 +28,15 @@ import { ROUTE_PATHS } from '../constants/routes/RoutePathConstants'
  */
 const COMPONENTS = {
   '/': Home,
-  '/about': lazyChunk(() => import('../pages/About')),
-  '/membership': lazyChunk(() => import('../pages/Membership')),
-  '/online-coaching': lazyChunk(() => import('../pages/OnlineCoaching')),
-  '/single-session': lazyChunk(() => import('../pages/SingleSession')),
-  '/training': lazyChunk(() => import('../pages/LiveTrainingProgram')),
-  '/testimonials': lazyChunk(() => import('../pages/Testimonials')),
-  '/contact': lazyChunk(() => import('../pages/Contact')),
-  '/privacy': lazyChunk(() => import('../pages/legal/Privacy')),
-  '/terms': lazyChunk(() => import('../pages/legal/Terms')),
+  '/about': lazyChunk(() => import('../../pages/About')),
+  '/membership': lazyChunk(() => import('../../pages/Membership')),
+  '/online-coaching': lazyChunk(() => import('../../pages/OnlineCoaching')),
+  '/single-session': lazyChunk(() => import('../../pages/SingleSession')),
+  '/training': lazyChunk(() => import('../../pages/LiveTrainingProgram')),
+  '/testimonials': lazyChunk(() => import('../../pages/Testimonials')),
+  '/contact': lazyChunk(() => import('../../pages/Contact')),
+  '/privacy': lazyChunk(() => import('../../pages/legal/Privacy')),
+  '/terms': lazyChunk(() => import('../../pages/legal/Terms')),
 }
 
 /*
@@ -59,7 +59,7 @@ const ROUTES = ROUTE_PATHS.map(({ path }) => ({
   hero: HERO_SHAPE[path] ?? 'wide',
 }))
 
-export const NOT_FOUND = lazyChunk(() => import('../pages/NotFound'))
+export const NOT_FOUND = lazyChunk(() => import('../../pages/NotFound'))
 
 /**
  * Normalize a pathname by stripping trailing slashes (except root) and

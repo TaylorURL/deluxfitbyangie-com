@@ -201,7 +201,7 @@ function useGlobalLinkInterception(navigate) {
 /**
  * Resolves the current pathname in three passes: a standalone route first (it
  * owns its own chrome and renders bare), then a SPA route from
- * `src/router/routes.js`, then a branded 404 — the last two inside SiteShell.
+ * `src/constants/routes/RouteConstants.js`, then a branded 404 — the last two inside SiteShell.
  */
 export default function App() {
   const content = useContent()
