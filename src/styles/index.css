@@ -1,16 +1,5 @@
-/*
- * The nav bar is a floating pill. Its panel opens inside the same pill instead
- * of as a separate card. Below `lg`, the links and the main action move to a
- * bar along the bottom edge, and the pill keeps only the wordmark.
- */
-
-/*
- * Fonts are served from this site's `/fonts`, not a font host, to skip a second
- * connection; the display font is also preloaded from the document. The files are
- * the latin subsets from Fontsource 5.3.0 (`@fontsource/anton`,
- * `@fontsource-variable/inter`, `@fontsource-variable/bodoni-moda`), OFL
- * licensed. That subset covers English and Spanish.
- */
+/* Fonts come from this site's `/fonts` to skip a second connection. They are Fontsource 5.3.0's
+   latin subsets (OFL licensed), which cover English and Spanish. */
 @font-face {
   font-family: 'Anton';
   font-style: normal;
@@ -45,10 +34,7 @@
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/*
- * The fallback font shown before Inter loads, sized to take the same space, so
- * text doesn't shift when Inter arrives.
- */
+/* Sized to take the same space as Inter, so text doesn't shift when Inter arrives. */
 @font-face {
   font-family: 'Inter Fallback';
   font-display: swap;
@@ -129,7 +115,6 @@
     touch-action: manipulation;
   }
 
-  /* Show the pointer cursor on anything clickable. */
   a[href],
   button:not(:disabled),
   [role='button']:not([aria-disabled='true']),
@@ -168,13 +153,8 @@
   }
 }
 
-/*
- * Chrome paints its own background on autofilled fields, which
- * `background-color` can't override. This rule is left outside any @layer so it
- * beats an embedded widget's unlayered input styles. The site's own fields are
- * repainted with an inset shadow; other fields keep their background because the
- * background transition is pushed so far out it never runs.
- */
+/* Chrome paints its own background on autofilled fields, which `background-color` can't override, so
+   an inset shadow repaints them. Outside any @layer so it beats a widget's unlayered input styles. */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -203,9 +183,8 @@ select:-webkit-autofill:focus {
   }
 }
 
-/* When the GPU check in index.html marks the machine as drawing in software,
-   the page drops gradients, shadows, blurs and blends, which otherwise hold the
-   first frame for seconds. Machines with a GPU never match this. */
+/* Set by the GPU check in index.html. Without a GPU, gradients, shadows, blurs and blends
+   hold the first frame for seconds. */
 html[data-gpu='software'] *,
 html[data-gpu='software'] *::before,
 html[data-gpu='software'] *::after {
