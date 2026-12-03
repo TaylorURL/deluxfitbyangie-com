@@ -25,9 +25,8 @@ export default function BookingCalendar({ service }) {
   const { booking, forms } = useContent()
   const { user } = useAuth()
 
-  // Angie's published availability, which she edits in the coach panel. Held
-  // in state rather than read per render because every open date and every
-  // slot chip on the page is derived from this one answer.
+  // The coach's published hours, edited in the coach panel. Kept in state
+  // because every open date and time slot on the page comes from this one answer.
   const [schedule, setSchedule] = useState(null)
   const dates = useMemo(() => (schedule ? getBookableDates(schedule) : []), [schedule])
   const [selectedDate, setSelectedDate] = useState(null)
@@ -49,7 +48,7 @@ export default function BookingCalendar({ service }) {
     }
   }, [])
 
-  // A date she has since closed should not stay selected underneath the form.
+  // Clear a selected date the coach has since closed.
   useEffect(() => {
     if (!selectedDate || !schedule) return
     const stillOpen = dates.some(date => toDateKey(date) === toDateKey(selectedDate))
@@ -62,8 +61,7 @@ export default function BookingCalendar({ service }) {
   useEffect(() => {
     if (!selectedDate) return
     let active = true
-    // The studio's day rather than the visitor's, so the slots greyed out are
-    // the slots taken on the day the chip names.
+    // Use the studio's time zone, not the visitor's, so taken slots match the day on the chip.
     const key = dayKey(selectedDate)
     const dayStart = instantAt(key, 0)
     const dayEnd = new Date(instantAt(dayAfter(key), 0).getTime() - 1)
@@ -126,8 +124,8 @@ export default function BookingCalendar({ service }) {
         setTakenSlots(prev => new Set(prev).add(selectedSlot.toISOString()))
         setSelectedSlot(null)
       } else {
-        // The create-booking function answered 404, so there is nothing behind
-        // the form. Say so rather than showing a booking that never happened.
+        // A 404 means the create-booking function isn't deployed. Say so instead of
+        // showing a booking that never happened.
         setStatus('unconfigured')
       }
     } catch (error) {
@@ -142,9 +140,8 @@ export default function BookingCalendar({ service }) {
 
   return (
     <Panel as="form" noValidate onSubmit={handleSubmit}>
-      {/* min-w-0: a fieldset's default min-inline-size is min-content, so the
-          scrolling date strip inside it widens the whole form to the width of
-          every date rather than scrolling within the page. */}
+      {/* min-w-0: a fieldset is at least as wide as its content by default, so
+          without it the scrolling date strip would stretch the whole form. */}
       <fieldset className="min-w-0">
         <MicroLabel as="legend" className="flex items-center gap-2">
           <CalendarDays className="h-4 w-4 text-df-accent-bright" aria-hidden="true" />
@@ -197,8 +194,8 @@ export default function BookingCalendar({ service }) {
           <Clock className="h-4 w-4 text-df-accent-bright" aria-hidden="true" />
           {booking.selectTimeLabel}
         </MicroLabel>
-        {/* The control and its refusal share one stack, so the message's space
-            belongs to the stack rather than to the message. */}
+        {/* The control and its error message share one stack, so the stack holds
+            the message's space. */}
         <div className="mt-3 flex flex-col gap-2">
           <div className="min-h-[3rem]">
             {!selectedDate ? (
@@ -290,9 +287,8 @@ export default function BookingCalendar({ service }) {
         </div>
       )}
 
-      {/* Submit and whatever came back from it are one stack. Both answers are
-          conditional, and a margin on either would hold its space open on the
-          submissions that never produce one. */}
+      {/* Submit and its result share one stack, so neither needs a margin that
+          would leave a gap when there is no result. */}
       <div className="mt-7 flex flex-col gap-4">
         <Button
           type="submit"
