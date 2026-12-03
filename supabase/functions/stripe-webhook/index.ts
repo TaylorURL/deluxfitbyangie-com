@@ -1,17 +1,11 @@
-// POST with the raw body. Checks the Stripe-Signature header (HMAC SHA-256
-// with Web Crypto) and updates memberships rows on:
-//   * checkout.session.completed
-//   * customer.subscription.updated
-//   * customer.subscription.deleted
+// Stripe calls this with the raw body; it checks the Stripe-Signature header before updating memberships.
 // Without STRIPE_WEBHOOK_SECRET it returns { configured:false } (200).
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
-// Used only when a subscription has no `product` metadata, so one made outside
-// checkout still maps to a product. It reads the same STRIPE_PRICE_* variables
-// as create-checkout: if they point at different prices, this returns null
-// and the subscription is treated as no membership.
+// For a subscription made outside checkout, with no `product` metadata. If these STRIPE_PRICE_*
+// variables differ from create-checkout's, it returns null and the subscription counts as no membership.
 function productFromPriceId(priceId?: string | null): string | null {
   if (!priceId) return null
   if (priceId === Deno.env.get('STRIPE_PRICE_MEMBERSHIP')) return 'membership'
@@ -51,10 +45,7 @@ function toHex(buf: ArrayBuffer): string {
     .join('')
 }
 
-/**
- * Verify a Stripe webhook signature (constructEvent-style) using Web Crypto.
- * Returns the parsed event on success, or null on failure.
- */
+// Stripe's constructEvent, done with Web Crypto. Returns the parsed event, or null if the signature fails.
 async function verifyAndParse(
   payload: string,
   sigHeader: string | null,

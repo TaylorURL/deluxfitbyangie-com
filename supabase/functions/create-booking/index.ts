@@ -1,7 +1,5 @@
-// POST { service, slotStart (ISO), trainingFocus, fitnessGoal, guestName?, guestEmail? }
-// Sign-in optional: with a valid bearer token, the booking is tied to that user.
-// slot_end = slotStart + 60 min. A unique index stops double bookings; its
-// 23505 error is returned as 409.
+// POST { service, slotStart (ISO), trainingFocus, fitnessGoal, guestName?, guestEmail? }. Sign-in is
+// optional; a signed-in booking is tied to that user. A unique index stops double bookings.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'

@@ -1,8 +1,5 @@
-// POST { userId, body?, attachmentPath?, attachmentBucket? }
-// Staff only; needs a signed-in caller. Adds a sender='coach' message to the
-// client's conversation, creating it if needed. Coach attachments sit in the
-// private `library-media` bucket (sent by `upload-media`); clients open them
-// through `signed-url`.
+// POST { userId, body?, attachmentPath?, attachmentBucket? }, staff only. Coach attachments sit in
+// the private `library-media` bucket (sent by `upload-media`); clients open them through `signed-url`.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

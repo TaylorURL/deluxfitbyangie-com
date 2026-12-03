@@ -1,12 +1,5 @@
-// POST { standing? } | { override } | { deleteOverride }
-//   standing:       { "0".."6": number[] }  replaces the whole normal week
-//   override:       { date: 'YYYY-MM-DD', closed?: boolean, hours?: number[], note?: string }
-//   deleteOverride: 'YYYY-MM-DD'
-// Staff only; needs a signed-in caller.
-//
-// The only way `coach_availability` and `coach_availability_overrides` change.
-// The booking calendar reads both directly; anyone can read them, because
-// visitors see open slots before signing in.
+// POST { standing } | { override } | { deleteOverride }, staff only. The only way the coach's hours change;
+// anyone can read those tables, because visitors see open slots before signing in.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
@@ -89,10 +82,8 @@ Deno.serve(async req => {
       for (const hour of cleanHours(value)) rows.push({ weekday, hour })
     }
 
-    // Replace, don't merge: the editor sends the whole week, so a missing row is
-    // an hour just removed. Delete and insert are two statements, so a read
-    // between them sees an empty week. That is fine for a table one person edits,
-    // and PostgREST offers no transaction.
+    // Replace, don't merge: the editor sends the whole week, so a missing row is an hour just removed.
+    // PostgREST has no transaction, so a read between delete and insert sees an empty week; fine for one editor.
     const { error: clearError } = await supabase
       .from('coach_availability')
       .delete()

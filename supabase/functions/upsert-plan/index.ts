@@ -1,6 +1,5 @@
-// POST { id?, userId, title, summary?, status?, content?, delete? }
-// Staff only; needs a signed-in caller. Creates, updates or deletes a client's
-// workout plan (a `plans` row). `content` is any JSON (e.g. { weeks: [...] }).
+// POST { id?, userId, title, summary?, status?, content?, delete? }, staff only.
+// `content` is any JSON, such as { weeks: [...] }.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

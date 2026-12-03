@@ -1,9 +1,5 @@
-// POST { id?, userId, title?, calorieTarget?, proteinG?, carbsG?, fatG?,
-//        mealStructure?, resources?, notes?, status?, delete? }
-// Staff only; needs a signed-in caller. Creates, updates or deletes a client's
-// nutrition plan (a `nutrition_plans` row).
-//   mealStructure: array of { meal, suggestion }
-//   resources:     array of { label, url }
+// POST a client's nutrition plan, staff only. `mealStructure` is an array of { meal, suggestion };
+// `resources` is an array of { label, url }.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

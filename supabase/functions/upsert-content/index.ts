@@ -1,10 +1,5 @@
-// POST { id?, title, description?, category, mediaType, url?, mediaPath?,
-//        accessLevel?, locale?, sort?, program?, week?, day?,
-//        assignedUserIds?, delete? }
-// Staff only; needs a signed-in caller. Creates, updates or deletes a library
-// item and updates which clients it is assigned to. Set one of `mediaPath`
-// (a file in the private `library-media` bucket, sent by `upload-media`) or
-// `url` (an outside link).
+// POST a library item (fields in `payload` below), staff only. Set either `mediaPath`, a file in the
+// private `library-media` bucket sent by `upload-media`, or `url`, an outside link.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

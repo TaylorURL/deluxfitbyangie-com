@@ -1,6 +1,5 @@
-// POST { body, attachmentPath? }
-// Needs a signed-in caller. Creates the caller's conversation if needed (one
-// per user), then adds a sender='client' message.
+// POST { body, attachmentPath? }, signed-in caller. Adds a client message to the caller's one
+// conversation, creating it if needed.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'

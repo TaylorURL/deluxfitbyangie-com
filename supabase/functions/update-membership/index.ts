@@ -1,8 +1,5 @@
-// POST { userId, product, status, currentPeriodEnd?, delete? }
-//   product: 'membership' | 'coaching'
-//   status:  'active' | 'canceled' | 'past_due' | 'incomplete'
-// Staff only; needs a signed-in caller. Sets a client's membership by hand
-// (stripe-webhook makes the automatic changes). Upserts on (user_id, product).
+// POST { userId, product, status, currentPeriodEnd?, delete? }, staff only. Sets a client's
+// membership by hand; stripe-webhook makes the automatic changes.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

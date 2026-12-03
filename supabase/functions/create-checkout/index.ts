@@ -1,19 +1,10 @@
-// POST { product, quantity?, bookingId?, successUrl, cancelUrl }
-//   product: 'membership' | 'coaching' (subscription) or
-//            'single_session' | 'live_program' (one payment; live_program uses
-//            `quantity` as the number of sessions).
-// Creates a Stripe Checkout Session. Every session shows the promo code box.
+// POST { product, quantity?, bookingId?, successUrl, cancelUrl }; `quantity` counts live_program sessions.
 // Without STRIPE_SECRET_KEY it returns { configured:false } and charges nothing.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 
-// Each variable holds a Stripe price id, kept in Stripe so prices can change
-// without a redeploy.
-//   STRIPE_PRICE_MEMBERSHIP     -> $14.99/mo recurring
-//   STRIPE_PRICE_COACHING       -> $150/mo recurring
-//   STRIPE_PRICE_SINGLE_SESSION -> $75 one-off
-//   STRIPE_PRICE_LIVE_PROGRAM   -> $50 one-off (quantity = number of sessions)
+// Each variable holds a Stripe price id, so prices can change in Stripe without a redeploy.
 const PRICE_ENV: Record<string, { env: string; mode: 'subscription' | 'payment' }> = {
   membership: { env: 'STRIPE_PRICE_MEMBERSHIP', mode: 'subscription' },
   coaching: { env: 'STRIPE_PRICE_COACHING', mode: 'subscription' },
@@ -21,11 +12,8 @@ const PRICE_ENV: Record<string, { env: string; mode: 'subscription' | 'payment' 
   live_program: { env: 'STRIPE_PRICE_LIVE_PROGRAM', mode: 'payment' },
 }
 
-// successUrl and cancelUrl come from the request, so they must be on this
-// site's own origins. Otherwise another site could start a real DeluxFit
-// checkout that sends the payer to a page it chose. Set
-// ALLOWED_REDIRECT_ORIGINS (comma-separated) to allow preview deployments or
-// another domain.
+// Redirects must stay on this site, or another site could start a real DeluxFit checkout that sends
+// the payer to a page it chose. ALLOWED_REDIRECT_ORIGINS (comma-separated) replaces this list.
 const DEFAULT_REDIRECT_ORIGINS = [
   'https://deluxfitbyangie.com',
   'https://www.deluxfitbyangie.com',
@@ -41,11 +29,8 @@ const REDIRECT_ORIGINS = ALLOWED_REDIRECT_ORIGINS.length
   ? ALLOWED_REDIRECT_ORIGINS
   : DEFAULT_REDIRECT_ORIGINS
 
-/**
- * True when `value` is an absolute URL on one of the allowed origins. Compares
- * the parsed origin, not a string prefix, so a lookalike host such as
- * https://deluxfitbyangie.com.example.com is rejected.
- */
+// Compares the parsed origin, not a string prefix, so a lookalike host such as
+// https://deluxfitbyangie.com.example.com is rejected.
 function isAllowedRedirect(value: unknown): boolean {
   if (typeof value !== 'string') return false
   try {
@@ -136,9 +121,8 @@ Deno.serve(async req => {
   form.set('line_items[0][quantity]', String(lineQuantity))
   if (customerEmail) form.set('customer_email', customerEmail)
 
-  // Show the promo code box, so a code made in Stripe works without its own price
-  // here. On a subscription Stripe keeps the coupon, so a `forever` code
-  // discounts every renewal, not just the first invoice.
+  // A code made in Stripe works without its own price here. On a subscription Stripe keeps
+  // the coupon, so a `forever` code discounts every renewal, not just the first invoice.
   form.set('allow_promotion_codes', 'true')
 
   // Metadata so the webhook can resolve which membership / booking to update.

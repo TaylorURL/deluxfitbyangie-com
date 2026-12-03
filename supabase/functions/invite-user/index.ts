@@ -1,7 +1,5 @@
-// POST { email, fullName?, role }, role: 'client' | 'staff'
-// Staff only; needs a signed-in caller. Sends a Supabase Auth invite with
-// raw_user_meta_data.role set, so the handle_new_user() trigger gives the new
-// profile that role on first sign-in.
+// POST { email, fullName?, role }, staff only. The invite carries the role in its metadata, so the
+// handle_new_user() trigger gives the new profile that role on first sign-in.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'

@@ -1,6 +1,4 @@
-// POST { id, status }, status: 'pending' | 'confirmed' | 'canceled'.
-// Staff only; needs a signed-in caller. Confirms or cancels a booking from the
-// coach dashboard.
+// POST { id, status }, staff only; status is 'pending', 'confirmed' or 'canceled'.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'

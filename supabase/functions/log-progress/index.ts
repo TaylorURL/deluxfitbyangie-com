@@ -1,6 +1,5 @@
-// POST { entryDate, weight?, bodyFat?, notes?, photoPath?, measurements? }
-// Needs a signed-in caller. Adds a progress_entries row for the caller.
-// `measurements` is any { label: value } map (e.g. { waist: 30 }).
+// POST { entryDate, weight?, bodyFat?, notes?, photoPath?, measurements? }, signed-in caller.
+// `measurements` is any { label: value } map, such as { waist: 30 }.
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'

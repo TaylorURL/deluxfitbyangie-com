@@ -1,26 +1,7 @@
 // deno-lint-ignore-file no-explicit-any -- Stripe objects arrive as untyped JSON.
-// POST { action: 'list' }
-// POST { action: 'create', code, offer, percentOff?, product, lastDay, newClientsOnly? }
-// POST { action: 'turn-off', id }
-// Staff only; needs a signed-in caller.
-//
-// Manages the codes buyers type into the promo code box on Stripe Checkout.
-// Each code is a Stripe promotion code on its own coupon, so Stripe is the
-// only record of what a code gives and how often it was used.
-//
-//   offer:
-//     first_month_free     -> 100% off once: the first invoice is $0, and the
-//                             card is billed from the second month on.
-//     percent_first_month  -> percentOff% off once.
-//     percent_every_month  -> percentOff% off forever, on every renewal.
-//   product: 'membership' | 'coaching'; the coupon applies to that product
-//     only, found from the STRIPE_PRICE_* price create-checkout sells.
-//   lastDay: YYYY-MM-DD, the last day the code works, Houston time. It stops
-//     at midnight that night.
-//   newClientsOnly: Stripe refuses the code to a customer who has paid before.
-//
-// Turning a code off stops new uses. A subscription that already used it
-// keeps its discount.
+
+// POST { action: 'list' | 'create' | 'turn-off', ... }, staff only. Each code is a Stripe promotion code
+// on its own coupon, so Stripe is the only record of what a code gives and how often it was used.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
@@ -73,11 +54,8 @@ function zoneDay(seconds: number): string {
   }).format(new Date(seconds * 1000))
 }
 
-/**
- * The instant Houston's midnight ends `day`, in Stripe's seconds. Midnight
- * there is 05:00 or 06:00 UTC depending on daylight saving, so both are tried
- * and the one that reads as midnight wins.
- */
+// The midnight that ends `day` in Houston, in Stripe's seconds. That is 05:00 or 06:00 UTC
+// depending on daylight saving, so both are tried and the one that reads as midnight wins.
 function endOfZoneDay(day: string): number {
   const [y, m, d] = day.split('-').map(Number)
   const hourIn = new Intl.DateTimeFormat('en-US', {
@@ -194,6 +172,7 @@ Deno.serve(async req => {
   }
 
   if (payload.action === 'turn-off') {
+    // Stops new uses only; a subscription that already used the code keeps its discount.
     if (!payload.id || !/^promo_[A-Za-z0-9]+$/.test(payload.id)) {
       return json({ ok: false, error: 'Missing code id' }, 400)
     }

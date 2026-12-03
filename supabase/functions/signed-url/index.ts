@@ -1,9 +1,5 @@
-// POST { bucket, path }
-// Needs a signed-in caller. The only way the portal opens a private file.
-// Returns a short-lived signed URL only when the caller may see the file:
-//   * staff  -> any file in a known bucket.
-//   * client -> their own upload (under <uid>/), an attachment on a message in
-//               their conversation, or library media assigned or entitled to them.
+// POST { bucket, path }, signed-in caller. The only way the portal opens a private file: it returns
+// a short-lived signed URL only when the caller may see the file.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireUser, serviceClient } from '../_shared/services/auth/AuthService.ts'
@@ -71,9 +67,8 @@ async function isAllowed(
     .maybeSingle()
   if (msg) return true
 
-  // Library media assigned to, or entitled by, the caller. content_items RLS
-  // already encodes "can this user see this item", so query it with the
-  // caller's identity rather than re-deriving entitlement here.
+  // content_items RLS already decides who may see an item, so query it as the
+  // caller instead of working out access again here.
   const { data: item } = await supabase
     .from('content_items')
     .select('id, access_level')
