@@ -2,22 +2,16 @@ import { supabase } from '@/services/supabase/SupabaseService'
 import { dayAfter, dayKey, instantAt, weekdayOf, ZONE } from '@/utils/dates/TimeZoneUtility'
 
 /**
- * Candidate slots are generated client-side from Angie's standing business
- * hours (cheap, no round-trip). Already-booked slots are read from the
- * `booking_slots_taken` view (start times only, no PII) so taken times can be
- * greyed out. The actual booking is written by the `create-booking` edge
- * function, and the database enforces single-occupancy via a partial unique
- * index — so a race that slips past the greyed-out UI still fails closed (409).
+ * Time slots are built in the browser from the coach's hours. Taken slots come
+ * from the `booking_slots_taken` view (start times only, no personal data).
+ * `create-booking` writes the booking, and a unique index in the database
+ * rejects a double booking (409) even if the page showed the slot as free.
  */
 
 /**
- * The hours Angie works when nothing special is going on, used only when her
- * saved schedule cannot be read. She edits the real one in the coach panel and
- * it lives in `coach_availability`; this copy exists so a calendar still draws
- * something bookable if that read fails, rather than showing a closed month.
- *
- * The hours are the studio's, so 6 means six in the morning in the room the
- * session happens in, whatever clock the person booking is looking at.
+ * The default hours, used only when the saved schedule in `coach_availability`
+ * can't be read, so the calendar still shows bookable times instead of a closed month.
+ * Hours are in the studio's time zone: 6 means 6 AM at the studio.
  */
 const FALLBACK_HOURS = {
   0: [], // Sunday — closed
@@ -33,17 +27,10 @@ const FALLBACK_HOURS = {
 const FALLBACK_SCHEDULE = { standing: FALLBACK_HOURS, overrides: {} }
 
 /**
- * Read Angie's published availability.
- *
- * Two tables rather than one, because a week has two kinds of answer in it:
- * `coach_availability` is what a normal week looks like, and
- * `coach_availability_overrides` is what one specific date does instead. An
- * override replaces that date's hours outright — what she sees in the editor
- * is what the calendar draws — and `closed` empties the day.
- *
- * Never throws. A schedule nobody can read falls back to the standing hours
- * above, because a booking page with no slots on it looks like a closed
- * business, and that is a worse failure than slightly stale hours.
+ * Read the coach's published hours: `coach_availability` is the normal week,
+ * and `coach_availability_overrides` replaces the hours of one date (`closed`
+ * empties it). Never throws: if the read fails it returns the default hours,
+ * because a booking page with no slots looks like a closed business.
  *
  * @returns {Promise<{ standing: Record<number, number[]>,
  *   overrides: Record<string, { closed: boolean, hours: number[] }> }>}
@@ -95,10 +82,9 @@ export function toDateKey(date) {
 }
 
 /**
- * The bookable dates: today through the booking window, excluding closed days.
- *
- * Each is held at its midday here, which is far enough from both edges of the
- * day that the hour daylight saving moves cannot carry one onto its neighbour.
+ * The bookable dates: today through the booking window, minus closed days.
+ * Each date is set to midday, so a daylight saving change can't push it onto
+ * the next or previous day.
  */
 export function getBookableDates(schedule = FALLBACK_SCHEDULE) {
   const dates = []
