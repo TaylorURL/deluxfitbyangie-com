@@ -1,9 +1,5 @@
-/**
- * Date and time formatters for the coach dashboard and the client portal. Both
- * return an em dash for null or empty input, so callers can pass raw row
- * values. Times are shown in the studio's time zone, so the coach and a client
- * in another zone see the same time for one booking.
- */
+// Both formatters return "—" for empty input, so callers can pass raw row values. Times use the
+// studio's time zone, so the coach and a client elsewhere see the same time for one booking.
 import { ZONE } from '@/utils/dates/TimeZoneUtility'
 
 const DATE_OPTIONS = { timeZone: ZONE, year: 'numeric', month: 'short', day: 'numeric' }
@@ -16,11 +12,8 @@ const DATE_TIME_OPTIONS = {
 }
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
 
-/**
- * A date like "Jan 5, 2026". Returns "—" for null/empty input.
- * A bare `YYYY-MM-DD` is read and written in UTC; converted to a local zone it
- * would show as the day before.
- */
+// A bare `YYYY-MM-DD` is read and written in UTC; converted to a local zone it
+// would show as the day before.
 export function formatDate(value, options = DATE_OPTIONS) {
   if (!value) return '—'
   if (DATE_ONLY.test(String(value))) {

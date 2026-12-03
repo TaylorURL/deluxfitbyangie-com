@@ -20,34 +20,19 @@ LOGO_WIDTHS = (320, 640)
 ALL_WIDTHS = PHOTO_WIDTHS + LOGO_WIDTHS
 QUALITY = {"photo": 76, "logo": 88}
 
-HEADER = '''/*
- * Every image the site serves, with its size and the smaller widths it comes in,
- * so `srcset` lets a phone download a small file. `scripts/images.py` writes the
- * smaller files and this table; run it after adding a photo to `public/brand`.
- */
+HEADER = '''// Every image the site serves, with its size and smaller widths, so `srcset` lets a phone download
+// a small file. Written by `scripts/images.py`; run it after adding a photo to `public/brand`.
 const SOURCES = {
 '''
 
 FOOTER = '''}
 
-/**
- * The intrinsic box of a source, so an `img` can declare it and hold its space.
- *
- * @param {string} src - a site-absolute path under `public`
- * @returns {{ width: number, height: number } | undefined}
- */
+// The width and height of a path under `public`, so an `img` can hold its space while it loads.
 export function imageBox(src) {
   return SOURCES[src]
 }
 
-/**
- * A `srcset` offering every variant that is smaller than the original, plus the
- * original itself at its own width.
- *
- * @param {string} src - a site-absolute path under `public`
- * @returns {string | undefined} undefined when the source has no variants, which
- *   leaves the `img` with its single `src` rather than a broken candidate list
- */
+// Undefined when the source has no smaller copies, which leaves the `img` with its single `src`.
 export function imageSrcSet(src) {
   const source = SOURCES[src]
   if (!source) return undefined

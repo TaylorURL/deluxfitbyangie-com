@@ -1,8 +1,5 @@
-/**
- * SVG paths for a sparkline over a series of numbers (oldest first), scaled to
- * the given box. Returns the line, a closed area path, and the last point.
- * Callers choose stroke, fill and size.
- */
+// Takes numbers oldest first. Returns the line path, a closed area path and the last point,
+// scaled to the box; callers choose stroke and fill.
 export function buildSparkline(values, { width = 280, height = 48, pad = 4 } = {}) {
   const min = Math.min(...values)
   const max = Math.max(...values)

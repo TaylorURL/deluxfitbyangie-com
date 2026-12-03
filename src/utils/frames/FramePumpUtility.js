@@ -1,14 +1,5 @@
-/**
- * Run a frame callback only while its element is on screen and the tab is
- * visible, so offscreen animations don't keep using the CPU.
- * `visibilitychange` covers hidden tabs, which the intersection observer misses.
- *
- * @param {HTMLElement} element - the element whose visibility gates the loop
- * @param {(t: number, resumed: boolean) => void} draw - the frame callback.
- *   `resumed` is true on the first frame after a pause, so a loop that adds up
- *   per-frame time can reset its clock instead of jumping.
- * @returns {() => void} stops the loop and releases its observers
- */
+// Runs `draw(t, resumed)` only while the element is on screen and the tab is visible; `resumed`
+// is true on the first frame after a pause. Returns a function that stops the loop.
 export function framePump(element, draw) {
   let frame = 0
   let onScreen = false

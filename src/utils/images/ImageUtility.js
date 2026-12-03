@@ -1,8 +1,5 @@
-/*
- * Every image the site serves, with its size and the smaller widths it comes in,
- * so `srcset` lets a phone download a small file. `scripts/images.py` writes the
- * smaller files and this table; run it after adding a photo to `public/brand`.
- */
+// Every image the site serves, with its size and smaller widths, so `srcset` lets a phone download
+// a small file. Written by `scripts/images.py`; run it after adding a photo to `public/brand`.
 const SOURCES = {
   '/brand/gym-back-squat-discipline.webp': {
     width: 1600,
@@ -45,24 +42,12 @@ const SOURCES = {
   '/deluxfit-logo.webp': { width: 946, height: 308, variants: [320, 640] },
 }
 
-/**
- * The intrinsic box of a source, so an `img` can declare it and hold its space.
- *
- * @param {string} src - a site-absolute path under `public`
- * @returns {{ width: number, height: number } | undefined}
- */
+// The width and height of a path under `public`, so an `img` can hold its space while it loads.
 export function imageBox(src) {
   return SOURCES[src]
 }
 
-/**
- * A `srcset` offering every variant that is smaller than the original, plus the
- * original itself at its own width.
- *
- * @param {string} src - a site-absolute path under `public`
- * @returns {string | undefined} undefined when the source has no variants, which
- *   leaves the `img` with its single `src` rather than a broken candidate list
- */
+// Undefined when the source has no smaller copies, which leaves the `img` with its single `src`.
 export function imageSrcSet(src) {
   const source = SOURCES[src]
   if (!source) return undefined
@@ -72,20 +57,8 @@ export function imageSrcSet(src) {
   return [...candidates, `${src} ${source.width}w`].join(', ')
 }
 
-/*
- * A failed `img` request never retries on its own, so the picture stays empty
- * until a reload. This retries with growing delays long enough to outlast a
- * dropped connection, skips tries while the browser is offline, and tries again
- * as soon as it comes back online. Retries are capped, and the cap resets when
- * the connection returns.
- *
- * Each retry asks for the same URL: clearing and restoring the attributes in one
- * step makes the browser fetch again. A changed URL such as `?retry=1` would
- * miss the edge cache and show up in monitoring as a different file.
- *
- * Reports the outcome, not each try: the entry document reports the first
- * failure, and this file reports once if the retries run out.
- */
+// A failed `img` never retries on its own. Each retry asks for the same URL, because a changed one
+// such as `?retry=1` would miss the edge cache and show up in monitoring as a different file.
 const RECOVERY_ATTEMPTS = 4
 
 /** Short at first, then long enough to outlast a connection that is switching networks. */
@@ -112,10 +85,7 @@ function askAgain(image) {
   if (src) image.setAttribute('src', src)
 }
 
-/**
- * Reports once that an image never loaded, with how many tries over how long.
- * Uses `console.error`, which the entry document listens to.
- */
+// Uses `console.error`, which the error reporter in index.html listens to.
 function reportRecoveryFailed(image) {
   if (image.dataset.retryGaveUp !== undefined) return
   image.dataset.retryGaveUp = ''
@@ -126,10 +96,7 @@ function reportRecoveryFailed(image) {
   )
 }
 
-/**
- * Retries every still-empty image when the browser comes back online. Added on
- * the first failure, so a visit with no failures never adds it.
- */
+// Added on the first failure, so a visit with no failures never adds the listener.
 function watchTheConnection() {
   if (watchingTheConnection) return
   watchingTheConnection = true
@@ -147,18 +114,8 @@ function watchTheConnection() {
   })
 }
 
-/*
- * Clear the retry state when the picture loads, so the next drop is treated as
- * a new failure with a full set of retries. Without this, a connection that
- * drops several times would use up the retries and leave the image empty.
- */
-
-/**
- * Clears the retry state from an image that has loaded. Wire it to `onLoad` on
- * any `img` that uses `recoverImage`.
- *
- * @param {{ currentTarget: HTMLImageElement }} event - the element's own load event
- */
+// Wire to `onLoad` on any `img` that uses `recoverImage`. Without it, a connection that drops
+// several times would use up the retries and leave the image empty.
 export function imageArrived(event) {
   const image = event?.currentTarget
   if (!image) return
@@ -170,12 +127,7 @@ export function imageArrived(event) {
   delete image.dataset.retryFromSet
 }
 
-/**
- * Retries an image that failed to load, with growing delays, and again as soon
- * as the connection returns. Wire it to `onError` on any `img` people should see.
- *
- * @param {{ currentTarget: HTMLImageElement }} event - the element's own error event
- */
+// Wire to `onError` on any `img` people should see.
 export function recoverImage(event) {
   const image = event?.currentTarget
   if (!image || !image.isConnected) return

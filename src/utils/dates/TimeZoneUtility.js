@@ -1,8 +1,5 @@
-/**
- * The studio's clock. Bookings use the studio's time zone, not the browser's,
- * so a client booking 6 AM from another zone gets 6 AM at the studio. The zone
- * is named, not a fixed offset, because the offset changes with daylight saving.
- */
+// Bookings use the studio's time zone, so 6 AM booked from anywhere is 6 AM at the studio.
+// It is a named zone, not a fixed offset, because the offset changes with daylight saving.
 export const ZONE = 'America/Chicago'
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
@@ -49,15 +46,8 @@ function offsetAt(instant) {
   return reading - instant.getTime()
 }
 
-/**
- * The instant an hour on a given day happens here. The zone offset is read
- * twice: the first pass is a guess, and the second fixes it when the guess
- * falls on the wrong side of a daylight saving change.
- *
- * @param {string} date A `YYYY-MM-DD` day here.
- * @param {number} [hour] The hour on that day, 0 to 23.
- * @returns {Date | null}
- */
+// The offset is read twice: the first pass is a guess, and the second fixes it when the guess
+// lands on the wrong side of a daylight saving change. Returns null for a bad date.
 export function instantAt(date, hour = 0) {
   if (!DATE_ONLY.test(String(date ?? ''))) return null
   const wall = new Date(`${date}T${String(hour).padStart(2, '0')}:00:00Z`).getTime()
@@ -72,10 +62,7 @@ export function dayAfter(date) {
   return noon ? dayKey(new Date(noon.getTime() + 24 * 60 * 60 * 1000)) : ''
 }
 
-/**
- * The year here. The copyright line names a business in Texas, and the year
- * turns over earlier for readers east of Texas.
- */
+// The year at the studio, since the year turns over earlier for readers east of Texas.
 export function studioYear() {
   return Number(dayKey().slice(0, 4))
 }
