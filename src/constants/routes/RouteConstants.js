@@ -28,7 +28,7 @@ import { ROUTE_PATHS } from './RoutePathConstants'
  */
 const COMPONENTS = {
   '/': Home,
-  '/about': lazyChunk(() => import('../../pages/About')),
+  '/about': lazyChunk(() => import('../../views/company/AboutView')),
   '/membership': lazyChunk(() => import('../../pages/Membership')),
   '/online-coaching': lazyChunk(() => import('../../pages/OnlineCoaching')),
   '/single-session': lazyChunk(() => import('../../pages/SingleSession')),
