@@ -1,14 +1,12 @@
-// upsert-availability
 // POST { standing? } | { override } | { deleteOverride }
-//   standing:       { "0".."6": number[] }  replaces the whole standing week
+//   standing:       { "0".."6": number[] }  replaces the whole normal week
 //   override:       { date: 'YYYY-MM-DD', closed?: boolean, hours?: number[], note?: string }
 //   deleteOverride: 'YYYY-MM-DD'
-// Auth REQUIRED + staff only.
+// Staff only; needs a signed-in caller.
 //
-// The booking calendar reads `coach_availability` and
-// `coach_availability_overrides` directly (they are world-readable, because a
-// visitor has to see open slots before signing in) and writes nothing. This is
-// the only way either table changes.
+// The only way `coach_availability` and `coach_availability_overrides` change.
+// The booking calendar reads both directly; anyone can read them, because
+// visitors see open slots before signing in.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
@@ -43,7 +41,6 @@ Deno.serve(async req => {
     return json({ ok: false, error: 'Invalid JSON body' }, 400)
   }
 
-  // --- one date stops being exceptional -----------------------------------
   if (payload.deleteOverride) {
     if (!DATE_PATTERN.test(payload.deleteOverride)) {
       return json({ ok: false, error: 'Invalid date' }, 400)
@@ -56,7 +53,6 @@ Deno.serve(async req => {
     return json({ ok: true, deletedOverride: payload.deleteOverride }, 200)
   }
 
-  // --- one date does something other than its weekday ---------------------
   if (payload.override) {
     const { date, closed, hours, note } = payload.override
     if (!date || !DATE_PATTERN.test(date)) {
@@ -66,8 +62,8 @@ Deno.serve(async req => {
     const row = {
       override_date: date,
       closed: isClosed,
-      // A closed day keeps no hours, so reopening it later cannot silently
-      // restore a set she last saw months ago.
+      // A closed day keeps no hours, so reopening it later doesn't bring back
+      // hours set months ago.
       hours: isClosed ? [] : cleanHours(hours),
       note: note?.trim() || null,
     }
@@ -83,7 +79,6 @@ Deno.serve(async req => {
     return json({ ok: true, override: data }, 200)
   }
 
-  // --- the standing week --------------------------------------------------
   if (payload.standing && typeof payload.standing === 'object') {
     const rows: { weekday: number; hour: number }[] = []
     for (const [key, value] of Object.entries(payload.standing)) {
@@ -94,11 +89,10 @@ Deno.serve(async req => {
       for (const hour of cleanHours(value)) rows.push({ weekday, hour })
     }
 
-    // Replace rather than merge: the editor sends the whole week, so a row the
-    // payload no longer carries is an hour she just took off the grid. The
-    // delete and the insert are two statements, so a reader between them sees
-    // an empty week — acceptable for a table one person edits by hand, and the
-    // alternative (a transaction) is not reachable through PostgREST.
+    // Replace, don't merge: the editor sends the whole week, so a missing row is
+    // an hour just removed. Delete and insert are two statements, so a read
+    // between them sees an empty week. That is fine for a table one person edits,
+    // and PostgREST offers no transaction.
     const { error: clearError } = await supabase
       .from('coach_availability')
       .delete()
