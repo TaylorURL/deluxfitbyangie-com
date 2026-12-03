@@ -30,7 +30,7 @@ const COMPONENTS = {
   '/': Home,
   '/about': lazyChunk(() => import('../../views/company/AboutView')),
   '/membership': lazyChunk(() => import('../../views/programs/MembershipView')),
-  '/online-coaching': lazyChunk(() => import('../../pages/OnlineCoaching')),
+  '/online-coaching': lazyChunk(() => import('../../views/programs/OnlineCoachingView')),
   '/single-session': lazyChunk(() => import('../../pages/SingleSession')),
   '/training': lazyChunk(() => import('../../views/programs/LiveTrainingProgramView')),
   '/testimonials': lazyChunk(() => import('../../views/company/TestimonialsView')),
