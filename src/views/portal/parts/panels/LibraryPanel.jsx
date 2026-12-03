@@ -8,13 +8,9 @@ import { EmptyState, PanelHeading } from './PanelPrimitives'
 const MEDIA_ICON = { video: PlayCircle, article: BookOpen, pdf: FileText }
 
 /**
- * Group items the way the training is actually followed: program, then week,
- * then day. A program is a sequence, and a flat grid of forty videos hides
- * that — the member has to read titles to work out what comes next.
- *
- * Items with no program are a different thing entirely (a nutrition PDF, a
- * single demo) and collect into one trailing group rather than pretending to
- * be week one of something.
+ * Group items in the order the training is followed: program, then week, then
+ * day. Items with no program (a nutrition PDF, a single demo) go into one
+ * group at the end.
  *
  * @returns {{ key: string, program: string|null,
  *   weeks: { week: number|null, days: { day: number|null, items: object[] }[] }[] }[]}
@@ -134,8 +130,8 @@ function LibraryCard({ item, copy, coachingLabel }) {
 }
 
 /**
- * RLS already filters rows to what the user is entitled to; when the user has
- * no entitlement at all, we show the gated upsell instead of an empty grid.
+ * RLS already limits rows to what the user is entitled to. A user with no
+ * entitlement at all sees the upgrade offer instead of an empty grid.
  */
 export default function LibraryPanel({ content, entitlements }) {
   const { portal } = useContent()
