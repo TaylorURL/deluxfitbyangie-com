@@ -18,7 +18,7 @@ import {
   clientLabel,
 } from '../../views/admin/parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import RepeatableSection from '../authoring/RepeatableSection'
+import RepeatableSection from '../../views/admin/parts/authoring/RepeatableSection'
 import NutritionRow from '../../views/admin/parts/authoring/NutritionRow'
 import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'
 
