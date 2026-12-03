@@ -38,7 +38,6 @@ export default defineConfig([
         'error',
         { varsIgnorePattern: '^_', argsIgnorePattern: '^_', ignoreRestSiblings: true },
       ],
-      // Import UI only from @deluxfit/ds, never from inside its src.
       'no-restricted-imports': [
         'error',
         {
@@ -69,9 +68,8 @@ export default defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
-  // React Bits components (reactbits.dev) are copied-in library code. They are
-  // exempt from the hot-reload rule, and from no-unused-vars, which wrongly flags
-  // `motion.*` names used only in JSX.
+  // React Bits components (reactbits.dev) are copied-in library code, and
+  // no-unused-vars wrongly flags their `motion.*` names used only in JSX.
   {
     files: ['src/components/reactbits/**/*.{js,jsx}'],
     rules: {
@@ -79,7 +77,6 @@ export default defineConfig([
       'no-unused-vars': 'off',
     },
   },
-  // Config files run in Node, not the browser, so give them Node globals.
   {
     files: [
       '**/tailwind-preset.cjs',

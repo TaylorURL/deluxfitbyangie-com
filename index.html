@@ -31,9 +31,8 @@
       content="Memberships and live one-on-one training with certified personal trainer Angie, with personalized online coaching coming soon. Discipline over excuses."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <!-- The shell is served for every path, so this canonical is the entry
-         point's own. App.jsx rewrites it, and the whole share card with it, as
-         the router moves. -->
+    <!-- The shell is served for every path; App.jsx rewrites this canonical and the
+         share card on each route change. -->
     <link rel="canonical" href="https://www.deluxfitbyangie.com/" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -61,9 +60,8 @@
     />
     <meta name="twitter:image" content="https://www.deluxfitbyangie.com/og.png" />
 
-    <!-- One island per statement rather than one @graph holding all of them.
-         A parser that chokes on a single node drops the whole document it came
-         in, so the publisher, the site, and the catalogue are read separately. -->
+    <!-- One script per statement, not one @graph: a parser that chokes on one node
+         drops the whole script it came in. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -211,9 +209,8 @@
       href="/fonts/inter-latin-variable.woff2"
       crossorigin=""
     />
-    <!-- The analytics collector and the Supabase project the portal talks to
-         are both cold origins on first paint; opening them early saves a DNS,
-         TCP, and TLS round trip apiece. -->
+    <!-- The analytics collector and the portal's Supabase project are cold on first paint;
+         opening them early saves a DNS, TCP and TLS round trip each. -->
     <link rel="preconnect" href="https://gujgtjqqurildqurpffh.supabase.co" crossorigin="" />
     <link rel="preconnect" href="https://wmqwcnpiewfujmxaivvy.supabase.co" crossorigin="" />
     <script>

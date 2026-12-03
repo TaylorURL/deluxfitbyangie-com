@@ -8,10 +8,8 @@ const { version } = JSON.parse(readFileSync('./package.json', 'utf8'))
 
 const SITE_URL = 'https://www.deluxfitbyangie.com'
 
-/**
- * Writes `sitemap.xml` at build time from the route list, so every page the
- * app serves is in the sitemap and nothing else is.
- */
+// Builds sitemap.xml from the route list, so every page the app serves is in it
+// and nothing else is.
 function sitemapPlugin() {
   return {
     name: 'deluxfit-sitemap',
@@ -55,10 +53,7 @@ export default defineConfig({
     },
   },
   build: {
-    /*
-     * The oldest browsers to build for. Without this, Vite targets much older
-     * browsers and ships extra code that modern browsers don't need.
-     */
+    // Without this, Vite targets much older browsers and ships code modern ones don't need.
     target: ['es2022', 'chrome111', 'edge111', 'firefox111', 'safari16.4'],
     rollupOptions: {
       output: {
