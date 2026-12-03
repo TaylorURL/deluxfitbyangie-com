@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import ProtectedRoute from '@/components/routing/ProtectedRoute'
+import ProtectedRoute from '@/components/routes/ProtectedRoute'
 import { useContent } from '@/hooks/language/useContent'
 import PortalShell from './parts/PortalShell'
 import PortalDashboardView from './PortalDashboardView'
