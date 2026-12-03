@@ -10,7 +10,7 @@ import {
   getBookableDates,
   getCandidateSlots,
   toDateKey,
-} from '@/lib/api/booking'
+} from '@/services/bookings/BookingService'
 import { FormError, FormSuccess } from './FormFeedback'
 import { dayAfter, dayKey, instantAt, ZONE } from '@/lib/timezone'
 

@@ -16,7 +16,7 @@ import {
 import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
 import { getSignedUrl, logProgress, uploadProgressPhoto } from '@/lib/api/portalApi'
-import { toDateKey } from '@/lib/api/booking'
+import { toDateKey } from '@/services/bookings/BookingService'
 import { FormError } from '@/components/forms/FormFeedback'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 import Sparkline from '@/components/ui/Sparkline'
