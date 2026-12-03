@@ -5,16 +5,10 @@ Run after adding or replacing a photo:
 
     python3 scripts/images.py
 
-The source files are 1600px wide, which is the width a desktop hero needs and
-roughly four times what a phone does. Each one is resized to the widths
-in `PHOTO_WIDTHS` (or `LOGO_WIDTHS`) and written beside the original as `<name>-<width>.webp`, and
-the table in `src/utils/images/ImageUtility.js` is rewritten from what is on disk, so a photo
-with no variants cannot be referenced as though it had them.
-
-The narrowest photo width is for a frame a phone draws at a few hundred points:
-the hero portrait is capped at 15rem, so a phone asks for a little over 400
-device pixels and was handed the 800px file — twice the picture the frame has
-anywhere to put, on the one download the largest paint waits for.
+Each 1600px source is saved beside itself at the widths in `PHOTO_WIDTHS`
+(or `LOGO_WIDTHS`) as `<name>-<width>.webp`. The table in
+`src/utils/images/ImageUtility.js` is rebuilt from what is on disk, so no photo
+can name sizes it does not have.
 """
 
 from __future__ import annotations
