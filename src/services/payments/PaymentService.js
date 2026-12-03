@@ -1,10 +1,9 @@
 import { supabase } from '@/services/supabase/SupabaseService'
 
 /**
- * The browser never talks to Stripe directly. It invokes the edge function,
- * which owns the secret key and price IDs. When Stripe keys are missing the
- * function returns `{ configured: false }` — we surface that honestly instead
- * of faking a charge.
+ * The browser never talks to Stripe directly: an edge function holds the secret
+ * key and price IDs. When Stripe isn't set up, the function returns
+ * `{ configured: false }`, and the app reports that instead of faking a charge.
  *
  * @typedef {'membership'|'coaching'|'single_session'|'live_program'} CheckoutProduct
  */
