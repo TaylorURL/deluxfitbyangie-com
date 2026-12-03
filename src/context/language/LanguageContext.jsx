@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { LanguageContext } from './context'
-import { importChunk } from '../services/routes/ChunkService'
+import { LanguageContext } from '../../i18n/context'
+import { importChunk } from '../../services/routes/ChunkService'
 import {
   DEFAULT_LOCALE,
   LOCALES,
   isSupportedLocale,
   loadContent,
   loadedContent,
-} from '../services/language/LocaleService'
+} from '../../services/language/LocaleService'
 
 const STORAGE_KEY = 'deluxfit:locale'
 
