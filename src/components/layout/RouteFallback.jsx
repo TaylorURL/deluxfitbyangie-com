@@ -14,9 +14,7 @@ import { Container, Skeleton, cn } from '@deluxfit/ds'
 const HEADLINE_LINE = 'h-[calc(clamp(2.25rem,7vw,4.5rem)*0.9)]'
 const STANDFIRST_LINE = 'h-7'
 
-{
-  /* The middle height of the four price tiles, the closest fit for any service page. */
-}
+/* The middle height of the four price tiles, the closest fit for any service page. */
 const ASIDE_HEIGHT = 'h-[33.5rem]'
 
 export default function RouteFallback({ hero = 'wide' }) {
