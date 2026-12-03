@@ -18,7 +18,7 @@ import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
  * back-to-site treatment, no SiteShell chrome.
  */
 const STANDALONE_ROUTES = [
-  { path: '/portal', component: lazyChunk(() => import('./portal/ClientPortal')) },
+  { path: '/portal', component: lazyChunk(() => import('./views/portal/PortalView')) },
   { path: '/admin', component: lazyChunk(() => import('./views/admin/AdminView')) },
   { path: '/login', component: lazyChunk(() => import('./views/auth/LoginView')) },
   { path: '/signup', component: lazyChunk(() => import('./views/auth/SignupView')) },

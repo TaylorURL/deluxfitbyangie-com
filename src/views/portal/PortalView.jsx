@@ -1,8 +1,8 @@
 import { lazy, Suspense } from 'react'
 import ProtectedRoute from '@/components/routing/ProtectedRoute'
 import { useContent } from '@/i18n'
-import PortalShell from './PortalShell'
-import PortalDashboard from './PortalDashboard'
+import PortalShell from '../../portal/PortalShell'
+import PortalDashboard from '../../portal/PortalDashboard'
 
 /**
  * The filled-in account, on the development server alone. The check is a
@@ -11,7 +11,7 @@ import PortalDashboard from './PortalDashboard'
  */
 const DemoDashboard = import.meta.env.DEV
   ? lazy(() =>
-      import('../constants/portal/DemoConstants').then(({ DEMO_DATA, DEMO_USER }) => ({
+      import('../../constants/portal/DemoConstants').then(({ DEMO_DATA, DEMO_USER }) => ({
         default: () => <PortalDashboard demo={{ data: DEMO_DATA, user: DEMO_USER }} />,
       }))
     )
