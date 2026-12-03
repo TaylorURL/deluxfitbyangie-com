@@ -1,15 +1,8 @@
 /*
- * Equivalente en espanol del arbol en `./en.js`. Los precios y los nombres de
- * los servicios son la copia del negocio, no formato que se pueda ajustar:
- *
- *   1. Membresia Delux Fit               - $14.99 / mes, general (no personalizado)
- *   2. Coaching Online Personalizado     - $150 / mes
- *   3. Sesion de Entrenamiento en Vivo   - $75, una sesion de prueba de 45-60 min
- *   4. Programa de Entrenamiento en Vivo - $50 / sesion, continuo, por Zoom
- *
- * Los servicios 3 y 4 son productos distintos y no se unifican a proposito: el
- * 3 es la prueba unica, el 4 el programa continuo. Cada clave de `./en.js` debe
- * existir aqui o el sitio en espanol muestra huecos.
+ * Spanish text, with the same keys as EnglishContentConstants.js; a missing key
+ * shows as a blank on the Spanish site. Prices and service names are the
+ * business's own wording, and services 3 and 4 stay separate products (see the
+ * English file).
  */
 
 import {
@@ -155,13 +148,7 @@ const es = {
       'DeluxFit by Angie ofrece una membresía de fitness por $14.99/mes, coaching online personalizado por $150/mes (próximamente), sesiones de entrenamiento en vivo por $75 y un programa de entrenamiento personal en vivo por $50/sesión con la entrenadora personal certificada Angie.',
   },
 
-  /*
-   * Copia de cabecera por ruta. Cada ruta nombra su propio titulo y descripcion
-   * para que ningun resultado se lea igual que otro; el router recurre a `meta`
-   * para lo que no este listado. Los titulos van de 30 a 60 caracteres y las
-   * descripciones de 120 a 160, que es lo que un resultado muestra antes de
-   * cortar.
-   */
+  /* Page titles and descriptions per route; see the English file for the length limits. */
   routes: {
     '/': {
       title: 'DeluxFit by Angie: Coaching de Fitness Online',
@@ -1042,7 +1029,6 @@ const es = {
     subhead: 'Cuatro formas de entrenar. Cada precio y cada inclusión está en la tarjeta.',
   },
 
-  /* LEGAL — privacidad y terminos, un componente renderiza ambos */
   legal: {
     contentsLabel: 'Contenido',
     lastUpdatedLabel: 'Última actualización',

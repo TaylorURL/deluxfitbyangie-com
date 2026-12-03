@@ -1,15 +1,15 @@
 /*
- * English content tree for the site. The prices and service names here are the
- * business's own copy, not display formatting to be tidied:
+ * English text for the site. Prices and service names are the business's own
+ * wording; don't reword them:
  *
  *   1. Delux Fit Membership          - $14.99 / month, general (not personalized)
  *   2. Personalized Online Coaching  - $150 / month
  *   3. Single Live Training Session  - $75, one 45-60 min trial session
  *   4. Live Online Personal Training - $50 / session, ongoing program over Zoom
  *
- * Services 3 and 4 are separate products and are deliberately not merged: 3 is
- * the one-off trial, 4 is the ongoing program. `./es.js` mirrors this tree, and
- * a key that exists here but not there renders as a blank on the Spanish site.
+ * Services 3 and 4 are separate products: 3 is the one-time trial, 4 the ongoing
+ * program. Keep them apart. SpanishContentConstants.js has the same keys; a key
+ * missing there shows as a blank on the Spanish site.
  */
 
 import {
@@ -34,9 +34,8 @@ import {
 } from 'lucide-react'
 
 /*
- * Every page that surfaces a service reads from this one object, so prices,
- * names and inclusions stay in lockstep. The values are copy rather than
- * placeholders: paraphrasing them changes what the site advertises.
+ * Every page that shows a service reads it from here, so prices, names and
+ * inclusions stay the same everywhere.
  */
 const services = {
   membership: {
@@ -161,10 +160,9 @@ const en = {
   },
 
   /*
-   * Per-route head copy. Every route names its own title and description so no
-   * two results read the same, and the router falls back to `meta` for anything
-   * not listed. Titles run 30-60 characters and descriptions 120-160, which is
-   * what a search result renders before it truncates.
+   * Page titles and descriptions per route; routes not listed use `meta`. Keep
+   * titles to 30-60 characters and descriptions to 120-160, the length a search
+   * result shows before cutting off.
    */
   routes: {
     '/': {
@@ -510,7 +508,6 @@ const en = {
     },
   },
 
-  /* MEMBERSHIP — Service 01 · $14.99 / month */
   membership: {
     hero: {
       eyebrow: 'Delux Fit Membership',
@@ -615,7 +612,6 @@ const en = {
     },
   },
 
-  /* ONLINE COACHING — Service 02 · $150 / month */
   coaching: {
     hero: {
       eyebrow: 'Personalized Online Coaching',
@@ -761,7 +757,6 @@ const en = {
     },
   },
 
-  /* SINGLE LIVE TRAINING SESSION — Service 03 · $75 / session */
   session: {
     hero: {
       eyebrow: 'Single Live Training Session',
@@ -791,7 +786,6 @@ const en = {
     },
   },
 
-  /* LIVE ONLINE PERSONAL TRAINING PROGRAM — Service 04 · $50 / session */
   training: {
     hero: {
       eyebrow: 'Live Online Training Program',
@@ -851,7 +845,6 @@ const en = {
     },
   },
 
-  /* BOOKING — shared copy for the live booking calendar (services 03 & 04) */
   booking: {
     selectDateLabel: 'Select a Date',
     selectTimeLabel: 'Select a Time',
@@ -1029,14 +1022,12 @@ const en = {
     },
   },
 
-  /* PROGRAMS GRID — shared section used on Home + service pages */
   programs: {
     heading: 'Pick the level of support that fits.',
     accent: 'level of support',
     subhead: 'Four ways to train. Every price and every inclusion is listed on the card.',
   },
 
-  /* LEGAL — privacy and terms, one component renders both */
   legal: {
     contentsLabel: 'Contents',
     lastUpdatedLabel: 'Last updated',
@@ -1131,7 +1122,6 @@ const en = {
       'Results vary. DeluxFit by Angie provides fitness coaching for educational purposes and is not a substitute for medical advice. Consult your physician before beginning any exercise or nutrition program.',
   },
 
-  /* CLIENT PORTAL — member dashboard */
   portal: {
     backToSite: 'Back to Site',
     sectionsLabel: 'Portal Sections',
@@ -1349,7 +1339,6 @@ const en = {
     offlineNotice: 'The portal couldn’t reach the server. Some data may be unavailable right now.',
   },
 
-  /* Shared icons exposed for components that want a generic icon by name */
   icons: {
     shield: ShieldCheck,
     users: Users,
