@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import { LanguageContext } from './context'
+import { LanguageContext } from '../../i18n/context'
 
 /**
  * useLanguage — active locale code, locale registry, and setter. For toggles,
