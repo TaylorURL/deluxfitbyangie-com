@@ -4,7 +4,7 @@ import { Link } from '@/router'
 import { useAuth } from '@/hooks/auth/useAuth'
 import { listClients, listAllMemberships, listAllBookings } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
-import { SectionCard, AdminLoading, MetricTile } from '../../views/admin/parts/AdminPrimitives'
+import { SectionCard, AdminLoading, MetricTile } from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import { ADMIN_ROUTES } from '../../constants/routes/AdminRouteConstants'
 
