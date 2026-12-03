@@ -11,7 +11,7 @@
  * reader of one language never downloads or parses the copy for another.
  */
 
-import en from '../constants/language/EnglishContentConstants'
+import en from '../../constants/language/EnglishContentConstants'
 
 export const DEFAULT_LOCALE = 'en'
 
@@ -22,7 +22,8 @@ export const LOCALES = {
 
 const LOADERS = {
   en: () => Promise.resolve(en),
-  es: () => import('../constants/language/SpanishContentConstants').then(module => module.default),
+  es: () =>
+    import('../../constants/language/SpanishContentConstants').then(module => module.default),
 }
 
 const resolved = { en }
