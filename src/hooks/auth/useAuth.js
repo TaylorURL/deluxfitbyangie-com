@@ -1,6 +1,5 @@
-import { createContext, useContext } from 'react'
-
-export const AuthContext = createContext(null)
+import { useContext } from 'react'
+import { AuthContext } from '@/context/auth/AuthContext'
 
 /** Must be called inside <AuthProvider>. */
 export function useAuth() {

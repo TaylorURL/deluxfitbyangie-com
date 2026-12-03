@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AuthContext } from '../../hooks/auth/useAuth'
+import { createContext, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { importChunk } from '@/services/routes/ChunkService'
+
+export const AuthContext = createContext(null)
 
 /*
  * The client is fetched rather than imported.
