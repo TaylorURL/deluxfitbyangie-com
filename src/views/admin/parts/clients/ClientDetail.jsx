@@ -31,9 +31,7 @@ const SERVICE_LABEL = {
   live_program: 'Live program',
 }
 
-{
-  /* The same panel header as the rest of the site, so every block looks like part of one app. */
-}
+/* The same panel header as the rest of the site, so every block looks like part of one app. */
 function Section({ title, intro, children }) {
   return (
     <SectionCard>
@@ -72,9 +70,7 @@ function MembershipSummary({ memberships }) {
   )
 }
 
-{
-  /* The design system's table, which turns into cards on phones. */
-}
+/* The design system's table, which turns into cards on phones instead of scrolling sideways. */
 const BOOKING_COLUMNS = [
   {
     key: 'service',
