@@ -1,4 +1,4 @@
-import ProtectedRoute from '@/auth/ProtectedRoute'
+import ProtectedRoute from '@/components/routing/ProtectedRoute'
 import { ConfirmProvider } from '@/components/ui/ConfirmDialog'
 import AdminShell from './AdminShell'
 
