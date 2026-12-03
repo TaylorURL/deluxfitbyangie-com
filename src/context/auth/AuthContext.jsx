@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { AuthContext } from '../../auth/useAuth'
+import { AuthContext } from '../../hooks/auth/useAuth'
 import { importChunk } from '@/services/routes/ChunkService'
 
 /*

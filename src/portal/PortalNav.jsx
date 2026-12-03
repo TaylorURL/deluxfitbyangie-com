@@ -4,7 +4,7 @@ import { ArrowLeft, LogOut, MoreHorizontal, ShieldCheck, X } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { MicroLabel, cn } from '@deluxfit/ds'
 import { useContent } from '@/i18n'
-import { useAuth } from '@/auth/useAuth'
+import { useAuth } from '@/hooks/auth/useAuth'
 import BrandLogo from '@/components/layout/BrandLogo'
 
 const MotionDiv = motion.div

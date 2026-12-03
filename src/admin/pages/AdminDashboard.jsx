@@ -1,7 +1,7 @@
 import { ArrowUpRight, CalendarClock, CreditCard, Dumbbell, Users } from 'lucide-react'
 import { MicroLabel, Panel } from '@deluxfit/ds'
 import { Link } from '@/router'
-import { useAuth } from '@/auth/useAuth'
+import { useAuth } from '@/hooks/auth/useAuth'
 import { listClients, listAllMemberships, listAllBookings } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
 import { SectionCard, AdminLoading, MetricTile, useAsyncData } from '../AdminPrimitives'

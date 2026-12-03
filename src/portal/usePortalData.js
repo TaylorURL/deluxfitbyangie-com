@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useAuth } from '@/auth/useAuth'
+import { useAuth } from '@/hooks/auth/useAuth'
 import { previewContent, previewEntitlements } from '../utils/portal/PreviewUtility'
 import {
   deriveEntitlements,

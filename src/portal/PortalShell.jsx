@@ -3,7 +3,7 @@ import SplitRail from '@taylorurl/split-rail'
 import { useContent } from '@/i18n'
 import BrandLogo from '@/components/layout/BrandLogo'
 import ShellAction from '@/components/layout/ShellAction'
-import { useAuth } from '@/auth/useAuth'
+import { useAuth } from '@/hooks/auth/useAuth'
 
 /**
  * The frame around the portal. On a laptop the dashboard draws its own rail
