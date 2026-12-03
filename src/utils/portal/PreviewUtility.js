@@ -1,20 +1,9 @@
 /*
- * CLIENT PREVIEW — the coach's view of her own portal, held to a client's
- * access rules.
- *
- * Staff read every library row: `content_items_select_entitled` ends in
- * `or public.is_staff(auth.uid())`, so the coach opening the portal sees the
- * whole library whatever she is entitled to. That is right for authoring and
- * useless for checking, because the one question the portal cannot otherwise
- * answer is "what does a member actually get". The preview answers it by
- * putting the client's own gate back in front of the coach: an access level she
- * picks, the entitlements a client on that level carries, and the rows that
- * level can read.
- *
- * It is a narrower view of her own account, never a wider one. Nothing here
- * reaches another client's rows — her plan, progress, messages and sessions
- * stay hers — so the preview shows the library and the locks, which is what
- * the level decides.
+ * Preview: the coach's own portal, limited to one access level's rules.
+ * Staff can read every library row (`content_items_select_entitled` ends in
+ * `or public.is_staff(auth.uid())`), so without this the coach can't check
+ * what a member gets. It only narrows the coach's own account and never reads
+ * another client's rows.
  */
 
 export const PREVIEW_LEVELS = ['membership', 'coaching']
