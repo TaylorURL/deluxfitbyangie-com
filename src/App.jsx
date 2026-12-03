@@ -4,7 +4,7 @@ import { lazyChunk } from './lib/chunk'
 import RouteFallback from './components/layout/RouteFallback'
 import { matchRoute, NOT_FOUND, normalizePath, useLocation } from './router'
 import { useContent, useLanguage } from './i18n'
-import { absoluteUrl, SITE_SHARE_IMAGE } from './config/site'
+import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
 
 /**
  * Standalone routes — these render outside the SiteShell because they own
