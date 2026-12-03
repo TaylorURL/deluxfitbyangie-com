@@ -15,8 +15,8 @@ import PageHero from '@/components/sections/PageHero'
 import PhotoBand from '@/components/media/PhotoBand'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'
 
-// A transformation's photos share one caption, so its card takes one column per
-// photo and keeps them side by side. Spelled out in full so Tailwind sees them.
+// A transformation's photos share one caption, so its card has one column per
+// photo. The classes are written out in full so Tailwind finds them.
 const TRANSFORMATION_LAYOUT = {
   1: { span: '', columns: '' },
   2: { span: 'sm:col-span-2', columns: 'sm:grid-cols-2' },

@@ -19,7 +19,7 @@ export default function LoginView() {
   const [status, setStatus] = useState('idle')
   const [errorBody, setErrorBody] = useState(null)
 
-  // Once authed AND profile is loaded, route by role (honouring ?next when safe).
+  // Once signed in and the profile has loaded, go to the page for the role (or a safe ?next).
   useEffect(() => {
     if (!user || profileLoading || !role) return
     const params =
@@ -53,8 +53,8 @@ export default function LoginView() {
       await signIn({ email: values.email, password: values.password })
       // The auth listener + role-loading effect navigates from here.
     } catch {
-      // Supabase says which of the two was wrong; the form does not, because
-      // telling an attacker that the address exists is the whole of the answer.
+      // Show one message for either mistake. Saying which was wrong would tell an
+      // attacker the email address has an account.
       setStatus('error')
       setErrorBody(copy.failed)
     }

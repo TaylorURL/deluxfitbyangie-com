@@ -9,12 +9,9 @@ import {
 } from '../../../../constants/content/ContentConstants'
 
 /**
- * Every label sitting beside an icon is wrapped in a span rather than left as
- * bare text. A page translator swaps a loose text node for a <font> of its own
- * while React goes on holding the node it rendered, so the next insert beside
- * it hands the parent a reference that is no longer its child and the row
- * throws mid-redraw instead of updating. Wrapped, the element the reconciler
- * points at stays put and the translator rewrites only what is inside it.
+ * Each label next to an icon is wrapped in a span. A page translator replaces
+ * bare text nodes with its own <font> elements, and React then throws on the
+ * next update because the node it holds is gone. A span keeps React's node in place.
  */
 
 /** "Glute Growth · W2 D3" — only the parts the item actually carries. */

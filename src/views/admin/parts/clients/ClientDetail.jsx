@@ -31,9 +31,9 @@ const SERVICE_LABEL = {
   live_program: 'Live program',
 }
 
-/* The same header every other panel on the site uses, rather than this file's
-   own smaller one: the coach moves between these blocks all day, and a heading
-   that changes shape per block makes each read as a different application. */
+{
+  /* The same panel header as the rest of the site, so every block looks like part of one app. */
+}
 function Section({ title, intro, children }) {
   return (
     <SectionCard>
@@ -72,9 +72,9 @@ function MembershipSummary({ memberships }) {
   )
 }
 
-/* The system's table rather than this file's own: the hand-rolled one had no
-   card fallback, so on a phone four columns became a sideways scroll nobody
-   finds. */
+{
+  /* The design system's table, which turns into cards on phones. */
+}
 const BOOKING_COLUMNS = [
   {
     key: 'service',
@@ -104,10 +104,9 @@ function BookingsList({ bookings }) {
 }
 
 /**
- * The hub reads eight sources, one per section. Settling them separately is
- * what keeps a section's failure inside that section: gathered under a single
- * Promise.all, one unreachable table replaces the whole hub with its error
- * message and the seven readable sections go with it.
+ * The page reads eight sources, one per section, each settled on its own, so
+ * one unreachable table breaks only its own section. Promise.all would let one
+ * failure blank the whole page.
  */
 const settle = result =>
   result.status === 'fulfilled'
@@ -251,9 +250,8 @@ export default function ClientDetail({ clientId, emphasis = 'manage' }) {
       {ordered.map((section, i) => (
         <div key={i}>{section}</div>
       ))}
-      {/* Bookings and memberships are short reference lists rather than things
-          to work in, so they share a row instead of taking a full-width panel
-          each and pushing the editors above them further off the screen. */}
+      {/* Bookings and memberships are short reference lists, so they share a row
+          and keep the editors higher on the screen. */}
       <div className="grid gap-6 xl:grid-cols-2">
         {bookingsSection}
         {membershipsSection}

@@ -5,9 +5,8 @@ import PortalShell from './parts/PortalShell'
 import PortalDashboardView from './PortalDashboardView'
 
 /**
- * The filled-in account, on the development server alone. The check is a
- * build-time constant, so the fixture and this branch are compiled out of the
- * production bundle rather than gated at run time.
+ * The sample account, on the dev server only. The check is a build-time
+ * constant, so the sample data is left out of the production bundle.
  */
 const DemoDashboard = import.meta.env.DEV
   ? lazy(() =>

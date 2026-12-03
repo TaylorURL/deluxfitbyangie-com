@@ -31,8 +31,7 @@ const PRODUCT_LABEL = {
   coaching: 'Coaching',
 }
 
-// What each product actually unlocks, said where the choice is made rather
-// than in a document beside the app.
+// What each product unlocks, shown where the coach makes the choice.
 const PRODUCT_HELPER = {
   membership:
     'The general content library: programs, workout videos and education. Not personalized.',

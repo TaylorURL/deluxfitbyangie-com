@@ -22,10 +22,7 @@ import RepeatableSection from './parts/authoring/RepeatableSection'
 import NutritionRow from './parts/authoring/NutritionRow'
 import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'
 
-/**
- * Every write goes through the staff-only `upsert-nutrition` edge function via
- * the adminApi helpers; the frontend never touches Supabase tables directly.
- */
+/** Writes go through the staff-only `upsert-nutrition` edge function. */
 
 const emptyDraft = () => ({
   id: null,

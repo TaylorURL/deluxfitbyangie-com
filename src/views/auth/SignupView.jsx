@@ -22,9 +22,8 @@ export default function SignupView() {
   useEffect(() => {
     if (status === 'confirm') return
     if (user && !profileLoading && role) {
-      // A visitor sent here to create an account before checking out goes back
-      // to the page that sent them, now signed in, rather than being dropped
-      // in an empty portal to find their way back.
+      // A visitor sent here to make an account before checkout goes back to that
+      // page, now signed in, instead of landing in an empty portal.
       const params =
         typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null
       const next = params?.get('next')
@@ -61,8 +60,8 @@ export default function SignupView() {
       }
       // Otherwise the auth listener + redirect effect take it from here.
     } catch {
-      // Supabase's own message names whether the address is already taken,
-      // which is an account's existence handed to whoever asked.
+      // Supabase's own message says whether the email is already taken, which would
+      // reveal that an account exists, so it isn't shown.
       setStatus('error')
       setErrorBody(copy.failed)
     }

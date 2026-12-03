@@ -46,14 +46,9 @@ const readableDate = key => {
 const loadAvailability = () => Promise.all([getStandingAvailability(), listAvailabilityOverrides()])
 
 /**
- * Availability — the hours a client can book, owned by the coach.
- *
- * Two things on one page because they answer two different questions. The grid
- * is what a normal week looks like and rarely changes. The exceptions are what
- * one date does instead, and they are the part that moves week to week: a
- * closed day, or a day worked at different hours. An exception replaces that
- * date's hours rather than adding to them, so what is ticked here is exactly
- * what the booking calendar offers.
+ * The hours clients can book. The grid is the normal week. Exceptions change
+ * one date (closed, or different hours) and replace that date's hours, so what
+ * is ticked here is exactly what the booking calendar offers.
  */
 export default function AdminAvailabilityView() {
   const { data, loading, error, reload } = useAsyncData(loadAvailability, [], [null, []])
@@ -68,8 +63,8 @@ export default function AdminAvailabilityView() {
   const [savingDraft, setSavingDraft] = useState(false)
   const [busyDate, setBusyDate] = useState(null)
 
-  // The grid is edited locally and saved as a whole, so it seeds from the load
-  // and then belongs to the form until the next reload.
+  // The grid is edited locally and saved whole: it starts from the loaded data,
+  // then the form owns it until the next reload.
   useEffect(() => {
     if (loadedStanding) setGrid(loadedStanding)
   }, [loadedStanding])

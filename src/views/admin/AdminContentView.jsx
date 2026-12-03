@@ -25,9 +25,8 @@ import {
 } from '../../constants/content/ContentConstants'
 
 /**
- * Every write goes through the staff-only `upsert-content` edge function via
- * the adminApi helpers; uploads land in the private `library-media` bucket via
- * `uploadMedia`. The frontend never touches Supabase tables directly.
+ * Writes go through the staff-only `upsert-content` edge function; uploads go
+ * to the private `library-media` bucket through `uploadMedia`.
  */
 export default function AdminContentView() {
   const confirm = useConfirm()
@@ -75,8 +74,8 @@ export default function AdminContentView() {
     setFormError(null)
     setUpload(null)
     setAssigning(false)
-    // Assignments are synced only when the coach opens the panel — leaving it
-    // closed keeps the item's existing assignments untouched on save.
+    // Assignments are saved only if the coach opens the panel, so saving with it
+    // closed keeps the item's current assignments.
     setAssigned(new Set())
     setStatus('idle')
     if (fileInputRef.current) fileInputRef.current.value = ''
@@ -147,8 +146,8 @@ export default function AdminContentView() {
       if (mediaPath) payload.mediaPath = mediaPath
       else if (draft.url.trim()) payload.url = draft.url.trim()
 
-      // Only sync assignments when the coach actively edited them, so editing
-      // other fields never wipes an item's existing assignment list.
+      // Save assignments only when the coach changed them, so editing other fields
+      // never wipes them.
       if (assigning) payload.assignedUserIds = [...assigned]
 
       const saved = await saveContent(payload)
@@ -188,9 +187,8 @@ export default function AdminContentView() {
             intro="Upload videos, PDFs, exercise instructions, and schedules, gate them by access level, and assign them directly to clients. Public is visible to anyone, Membership to members and coaching clients, and Coaching to coaching clients only."
           />
           <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {/* This page shows the whole library because the coach may read
-                every row; the portal preview is where she sees the subset a
-                client is given. */}
+            {/* This page shows the whole library because staff can read every row. The
+                portal preview shows what a client gets. */}
             <Button asChild variant="secondary" className="shrink-0">
               <a href="/portal?preview=membership#library">
                 <Eye className="h-4 w-4" aria-hidden="true" />

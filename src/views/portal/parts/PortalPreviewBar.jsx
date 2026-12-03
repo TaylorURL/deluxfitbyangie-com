@@ -3,12 +3,9 @@ import { Badge, Button } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 
 /**
- * The staff-only strip above the portal. Off, it says why the coach's own view
- * is not a client's and offers the two levels; on, it names the level in force
- * and gets back out.
- *
- * It renders for staff alone — a client has nothing to preview, and the levels
- * it offers are the ones the library is gated on.
+ * The staff-only strip above the portal. Off, it explains that staff see
+ * everything and offers the two levels to preview. On, it names the level and
+ * offers a way out. Clients never see it.
  */
 export default function PortalPreviewBar({ level, onChange }) {
   const { portal } = useContent()

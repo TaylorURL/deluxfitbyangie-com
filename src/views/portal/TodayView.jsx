@@ -50,8 +50,7 @@ const startOfDay = date => {
   return copy
 }
 
-/** The seven days of the current week, Monday first, each carrying whether a
- *  session is booked on it and whether it is today. */
+/** The seven days of this week, Monday first, each marked with whether a session is booked and whether it is today. */
 function weekDays(bookings, locale) {
   const today = startOfDay(new Date())
   const weekday = (today.getDay() + 6) % 7
@@ -97,19 +96,10 @@ function TileLabel({ icon: Icon, children }) {
 }
 
 /**
- * The first screen: what is happening next, how the week is laid out, what is
- * being followed, what was eaten against, where the weight is going, what the
- * coach last said, and what to watch next. Seven questions, one screen, in
- * the order a person actually asks them.
- *
- * The next session is the one thing on the screen set in the brand red. It is
- * the only item here with a time on it, and the time is what a client opens
- * the portal to check.
- *
- * The figures count up from zero on arrival rather than appearing. It is the
- * one place on the site where a number moving is worth the frame: it says the
- * figure was read out of an account rather than printed on a page, and the
- * eye lands on it without being pointed at.
+ * The first screen: next session, the week, the plan, food against targets,
+ * weight trend, the coach's last message, and what to watch next. The next
+ * session is the only item in brand red, because its time is what clients
+ * open the portal to check. The numbers count up from zero when they arrive.
  */
 export default function TodayView({
   bookings,
@@ -146,8 +136,7 @@ export default function TodayView({
   const weights = progress.filter(entry => entry.weight != null).map(entry => Number(entry.weight))
   const trend = [...weights].reverse()
   const latestWeight = weights[0]
-  // The delta is against the entry before this one, which is the comparison a
-  // person logging weekly is making in their head anyway.
+  // Compare with the entry before this one, which is how someone logging weekly thinks about it.
   const previousWeight = weights[1]
   const weightDelta =
     latestWeight != null && previousWeight != null
@@ -167,8 +156,7 @@ export default function TodayView({
         { label: portal.nutrition.fatLabel, value: nutrition.fat_g },
       ].filter(macro => macro.value != null)
     : []
-  // Each macro is drawn against the largest of them, so the three bars compare
-  // with one another rather than each filling its own track to the same width.
+  // Each macro bar is scaled to the largest of the three, so the bars compare with each other.
   const macroCeiling = macros.reduce((max, macro) => Math.max(max, Number(macro.value)), 0)
 
   const lastMessage = messages[messages.length - 1]
@@ -210,7 +198,6 @@ export default function TodayView({
       )}
 
       <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
-        {/* The focus card. */}
         <div className="df-grain relative flex flex-col overflow-hidden rounded-df-xl bg-df-accent bg-df-accent-gradient p-6 text-df-on-accent shadow-df-accent sm:p-8 lg:col-span-7">
           <div
             aria-hidden="true"
@@ -279,7 +266,6 @@ export default function TodayView({
           </div>
         </div>
 
-        {/* Weight and fuel, stacked beside the focus. */}
         <div className="grid gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-5">
           <Card className="flex flex-col">
             <Stat
@@ -352,7 +338,6 @@ export default function TodayView({
           </Card>
         </div>
 
-        {/* The week. */}
         <Card className="lg:col-span-12" padded={false}>
           <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-center gap-6">
@@ -398,7 +383,6 @@ export default function TodayView({
           </div>
         </Card>
 
-        {/* The plan. */}
         <Card className="flex flex-col lg:col-span-7">
           <div className="flex items-start justify-between gap-3">
             <TileLabel icon={ClipboardList}>{copy.currentPlan}</TileLabel>
@@ -445,7 +429,6 @@ export default function TodayView({
           )}
         </Card>
 
-        {/* The coach's last word. */}
         <Card className="flex flex-col lg:col-span-5">
           <TileLabel icon={MessageSquare}>{copy.messagesTitle}</TileLabel>
           {hasCoaching ? (
@@ -477,7 +460,6 @@ export default function TodayView({
           )}
         </Card>
 
-        {/* What to watch next. */}
         <Card className="flex flex-col lg:col-span-12">
           <div className="flex items-center justify-between gap-3">
             <TileLabel icon={PlayCircle}>{copy.libraryTitle}</TileLabel>

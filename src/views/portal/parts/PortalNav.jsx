@@ -10,16 +10,9 @@ import BrandLogo from '@/components/layout/BrandLogo'
 const MotionDiv = motion.div
 
 /**
- * The rail, at the width a laptop has room for: a column down the left edge
- * of the screen that holds the wordmark, the whole map of the portal, and the
- * account it belongs to. It is the frame the work sits in rather than a menu
- * that has to be asked for, which is the difference between knowing where you
- * are and remembering where you were.
- *
- * The marker under the active row is one element that travels between rows on
- * a shared layout id, so the eye follows the move instead of finding it
- * already made. It carries the brand red as a bar down its left edge, which
- * is how the row says "here" without filling itself in.
+ * The laptop side rail: the wordmark, every portal section, and the account.
+ * The active marker is one element that slides between rows on a shared layout
+ * id, with a red bar down its left edge.
  */
 function Rail({ sections, activeId, onSelect, layoutId, label, displayName, entitlements }) {
   const { portal, brand, header } = useContent()
@@ -146,15 +139,9 @@ function Rail({ sections, activeId, onSelect, layoutId, label, displayName, enti
 }
 
 /**
- * The phone gets a different object, not a narrower one. A rail is unreachable
- * at the top of a tall screen and a row of seven chips is a scroll the reader
- * has to discover, so the four sections that carry the daily work sit in a bar
- * against the bottom edge, under the thumb, and the rest are behind one more
- * tap.
- *
- * The bar reserves its own height at the foot of the page rather than floating
- * over the end of it, and it clears the home indicator with the safe-area
- * inset instead of guessing at a gap.
+ * On phones, the four daily sections sit in a bar at the bottom, under the
+ * thumb, and the rest are one more tap away. The bar reserves its own height at
+ * the end of the page and clears the home indicator with the safe-area inset.
  */
 const PHONE_PRIMARY = 4
 
@@ -221,18 +208,12 @@ function TabBar({ sections, activeId, onSelect, onMore, moreActive, label }) {
   )
 }
 
-/**
- * What the bar could not hold, as a sheet that rises from the same edge the
- * bar sits on — so the thing that opened it and the thing it opened are in the
- * same place, and every row is inside thumb reach rather than at the top of
- * the screen.
- */
+/** The sections that don't fit in the bar, in a sheet that slides up from the same edge, within thumb reach. */
 function MoreSheet({ open, onClose, sections, activeId, onSelect }) {
   const { portal } = useContent()
 
-  // The sheet stays in the document once it has been opened, so it is laid out
-  // before it is asked to travel, and `hidden` is what closes it — after the
-  // slide out, not instead of it.
+  // Once opened, the sheet stays in the page so it is laid out before it moves.
+  // `hidden` closes it after the slide-out.
   const [rendered, setRendered] = useState(open)
   if (open && !rendered) setRendered(true)
 
@@ -260,11 +241,9 @@ function MoreSheet({ open, onClose, sections, activeId, onSelect }) {
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         )}
       />
-      {/* The sheet travels on a CSS transition rather than on the motion
-          library, exactly as the site header's does. A spring is driven from
-          animation frames, and a tab the browser has throttled stops handing
-          them out — which strands the sheet halfway up the screen with no way
-          back. A transition is the compositor's own job and always arrives. */}
+      {/* A CSS transition, not the motion library, same as the site header: a
+          throttled tab stops animation frames and would leave the sheet stuck
+          halfway. CSS transitions always finish. */}
       <div
         role="dialog"
         aria-modal="true"

@@ -38,12 +38,9 @@ const emptyEntry = () => ({
 })
 
 /**
- * Logging is the one thing a client does in here every week, so it is the one
- * screen worth making fast. Every number is a stepper rather than a keypad —
- * a weight moves half a pound from last week and a measurement moves a
- * quarter inch, and both are a thumb tap rather than a keyboard that covers
- * the form. The date defaults to today and offers yesterday, which between
- * them are almost every entry ever made.
+ * Logging is the weekly task here, so it is built to be fast: every number has
+ * plus and minus buttons instead of a keyboard, and the date defaults to today
+ * with yesterday one tap away.
  */
 export default function ProgressPanel({ progress, reloadProgress }) {
   const { portal } = useContent()
@@ -103,10 +100,9 @@ export default function ProgressPanel({ progress, reloadProgress }) {
   const trend = [...weights].reverse()
   const delta = weights.length >= 2 ? Number((weights[0] - weights[1]).toFixed(1)) : null
 
-  // What was logged last time, so an empty field shows it as a ghost and the
-  // first nudge lands beside it rather than at zero. A placeholder rather than
-  // a value: a form that arrives pre-filled invites a save that records last
-  // week's numbers again.
+  // Last time's values, shown as placeholders so the first nudge starts from
+  // them. Not pre-filled values: a pre-filled form invites saving last week's
+  // numbers again.
   const previous = progress[0]
   const lastLogged = key => {
     if (key === 'weight') return previous?.weight

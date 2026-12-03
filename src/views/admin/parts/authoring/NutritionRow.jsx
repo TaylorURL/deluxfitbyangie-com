@@ -17,8 +17,8 @@ export default function NutritionRow({ plan, onEdit, onDelete, busy }) {
     <li
       className={cn(
         'flex flex-col gap-4 rounded-df-md p-4',
-        // `bg-df-accent-soft` is already an alpha; putting a further /40 on it
-        // left the active row all but the same colour as the inactive one.
+        // `bg-df-accent-soft` is already see-through; adding /40 on top made the
+        // active row look the same as the others.
         isActive ? 'bg-df-accent-softer shadow-df-glow-soft' : 'bg-df-surface-2 shadow-df-sm'
       )}
     >

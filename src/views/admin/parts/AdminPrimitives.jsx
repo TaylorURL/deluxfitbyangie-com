@@ -17,18 +17,10 @@ export function SectionCard({ children, className }) {
   return <Panel className={className}>{children}</Panel>
 }
 
-/**
- * The coach panel's header and empty state are the client portal's, not a
- * matching pair beside them. Both come from the design system now; these are
- * the names the admin pages already call them by.
- */
+/** The design system's panel header and empty state, under the names the admin pages use. */
 export { PanelHeading as SectionHeading, EmptyState as AdminEmpty }
 
-/**
- * Loading drawn as the shape of the answer rather than as a spinner over a
- * blank. A row count is a guess, but a guess in the right shape keeps the page
- * from jumping when the real rows land.
- */
+/** A loading placeholder shaped like the rows to come, so the page doesn't jump when they arrive. */
 export function AdminLoading({ label = 'Loading…', rows = 4 }) {
   return (
     <div role="status" aria-busy="true" className="space-y-3 py-2">

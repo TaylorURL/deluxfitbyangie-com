@@ -6,12 +6,9 @@ import ShellAction from '@/components/layout/ShellAction'
 import { useAuth } from '@/hooks/auth/useAuth'
 
 /**
- * The frame around the portal. On a laptop the dashboard draws its own rail
- * down the left edge, so the shell holds nothing above the work; on a phone
- * there is no rail, and the bar across the top carries the wordmark and the
- * two doors out. The main slot is the whole viewport either way, which is
- * what makes the portal read as an application rather than as a page of the
- * marketing site with a login in front of it.
+ * The frame around the portal. On a laptop the dashboard draws its own side
+ * rail, so the shell adds nothing above it. On a phone, a top bar holds the
+ * wordmark and the two ways out. Either way the content fills the screen.
  */
 export default function PortalShell({ children }) {
   const { brand, portal, header } = useContent()

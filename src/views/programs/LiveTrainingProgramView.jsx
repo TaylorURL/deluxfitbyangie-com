@@ -8,11 +8,7 @@ import ProgramsGrid from '@/components/sections/ProgramsGrid'
 import BookingCalendar from '@/components/forms/BookingCalendar'
 import ArtPlate from '@/components/media/ArtPlate'
 
-/**
- * The weekly figure is multiplied out of the session price rather than written
- * beside it. The two were separate strings before, so moving the price left
- * the week's total behind, still quoting the old one.
- */
+/** The weekly total is worked out from the session price, so changing the price updates it. */
 const weeklyTotal = (price, sessions) => {
   const [, symbol = '', amount] = String(price).match(/^(\D*)([\d.,]+)/) ?? []
   if (!amount) return null

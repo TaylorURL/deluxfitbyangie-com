@@ -55,9 +55,9 @@ export default function AdminDashboardView() {
   const greetingName = profile?.full_name || user?.email || 'Coach'
   const { data, loading, error } = useAsyncData(loadMetrics, [], null)
 
-  // routes.js imports this component and this component reads routes.js, so a
-  // module-scope read of ADMIN_ROUTES lands in the temporal dead zone. Reading
-  // it here happens after both modules have finished evaluating.
+  // AdminRouteConstants.js imports this component and this component reads it,
+  // so reading ADMIN_ROUTES at module level would hit it before it exists.
+  // Reading it here runs after both modules have loaded.
   const quickLinks = ADMIN_ROUTES.filter(route => route.path !== '/admin')
 
   return (

@@ -67,8 +67,7 @@ export default function BookingsPanel({ bookings }) {
                       {booking.training_focus ? ` · ${booking.training_focus}` : ''}
                     </p>
                   </div>
-                  {/* The status came straight off the row before this, so a
-                      Spanish reader was shown "confirmed" in lower case. */}
+                  {/* Show the status in the reader's language, not the raw value from the row. */}
                   <Badge tone={STATUS_TONE[booking.status] ?? 'neutral'} variant="soft" size="sm">
                     {copy.status[booking.status] ?? booking.status}
                   </Badge>

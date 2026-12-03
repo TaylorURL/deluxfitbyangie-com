@@ -2,10 +2,9 @@ import { Badge } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 
 /**
- * Whose portal this is, said once at the top of it on a phone, where there is
- * no rail to carry it. The monogram is the first letter of the name on the
- * account rather than a photograph: nobody uploads one, and an empty avatar
- * ring is a hole in the page every time it renders.
+ * Whose portal this is, shown at the top on phones, where there is no side
+ * rail. It shows the name's first letter, not a photo: nobody uploads one, and
+ * an empty avatar looks broken.
  */
 export default function PortalIdentity({ displayName, entitlements }) {
   const { portal } = useContent()

@@ -32,9 +32,8 @@ import NutritionPanel from './parts/panels/NutritionPanel'
 const MotionDiv = motion.div
 
 /**
- * The portal's sections, in the order the daily work happens. The first four
- * are the ones the phone's bottom bar carries, so the order is a decision
- * about reach as much as about hierarchy.
+ * The portal's sections, in the order of daily use. The first four go in the
+ * phone's bottom bar.
  */
 const SECTIONS = [
   { id: 'overview', icon: LayoutDashboard, Panel: TodayView },
@@ -49,18 +48,14 @@ const SECTIONS = [
 const DEFAULT_ID = SECTIONS[0].id
 const isKnown = id => SECTIONS.some(section => section.id === id)
 
-/** The section named by the URL fragment, so a link into a panel opens on it
- *  and the back button walks the panels the reader actually visited. */
+/** The section named in the URL hash, so links open a panel and the back button steps through visited panels. */
 function readHash() {
   if (typeof window === 'undefined') return DEFAULT_ID
   const id = window.location.hash.replace('#', '')
   return isKnown(id) ? id : DEFAULT_ID
 }
 
-/**
- * Blocks laid out where the greeting and the first row of tiles land, so what
- * arrives replaces the placeholder rather than displacing it.
- */
+/** A placeholder laid out like the greeting and first row of tiles, so the page doesn't jump on load. */
 function PortalLoadingSkeleton({ label }) {
   return (
     <div role="status" aria-live="polite">
@@ -80,9 +75,8 @@ function PortalLoadingSkeleton({ label }) {
 }
 
 /**
- * The bar across the top of the work: which section this is, today's date,
- * and the two things a client does most — book and log — as keys that are
- * always in reach whichever panel is open.
+ * The bar at the top: the section name, today's date, and the two most common
+ * actions, book and log, always in reach.
  */
 function Topbar({ section, onNavigate, dateLabel }) {
   const { portal } = useContent()
@@ -130,22 +124,20 @@ export default function PortalDashboardView({ demo }) {
   const [activeId, setActiveId] = useState(readHash)
   const [moreOpen, setMoreOpen] = useState(false)
 
-  // The fragment is the source of truth, so the browser's own back and forward
-  // walk the panels rather than leaving the portal entirely.
+  // The URL hash decides the section, so the browser's back and forward buttons
+  // move between panels instead of leaving the portal.
   useEffect(() => {
     const onHashChange = () => {
       setActiveId(readHash())
-      // A back gesture that changes the section leaves the sheet standing over
-      // the panel it was used to leave.
+      // Close the sheet when back changes the section.
       setMoreOpen(false)
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
 
-  // The previewed level lives in the query rather than in state alone, so the
-  // back button leaves the preview the same way it leaves a panel and the URL
-  // reopens on the level it names.
+  // The previewed level is kept in the URL, so back leaves the preview and the
+  // URL reopens on the same level.
   useEffect(() => {
     const onPopState = () => setPreviewLevel(readPreviewLevel())
     window.addEventListener('popstate', onPopState)
@@ -162,8 +154,7 @@ export default function PortalDashboardView({ demo }) {
     if (!isKnown(id)) return
     setActiveId(id)
     window.history.pushState(null, '', `${window.location.search}#${id}`)
-    // A panel swapped in below a scrolled page would otherwise open halfway
-    // down itself.
+    // Scroll to the top, or a new panel would open partway down.
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
@@ -206,9 +197,8 @@ export default function PortalDashboardView({ demo }) {
         entitlements={data.entitlements}
       />
 
-      {/* The tab bar is fixed to the bottom of the viewport, so the end of the
-          page reserves its height as padding rather than as a spacer element:
-          a spacer's own box still finishes underneath the bar. */}
+      {/* The tab bar is fixed to the bottom, so the page ends with padding of its
+          height. A spacer element would still end up under the bar. */}
       <div className="relative isolate min-w-0 px-5 pb-[var(--df-tabbar-clearance)] pt-6 sm:px-8 lg:px-12 lg:pb-16 lg:pt-8">
         <div
           aria-hidden="true"
@@ -229,11 +219,8 @@ export default function PortalDashboardView({ demo }) {
 
               {isStaff && <PortalPreviewBar level={data.previewLevel} onChange={selectPreview} />}
 
-              {/* The outgoing panel is unmounted at once and the incoming one
-                  rises into place. Waiting for an exit animation before
-                  swapping would put the whole navigation behind a frame loop,
-                  and a tab that is throttled or backgrounded mid-transition
-                  stops producing frames. */}
+              {/* Swap panels right away and animate the new one in. Waiting for an exit
+                  animation would stall navigation in a throttled tab. */}
               <MotionDiv
                 key={activeId}
                 initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}

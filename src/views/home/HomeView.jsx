@@ -60,9 +60,8 @@ const MotionH1 = motion.h1
 const MotionSpan = motion.span
 const MotionDiv = motion.div
 
-// The lines rise without a fade: an element first painted at nothing is never
-// reconsidered as the page's largest paint, so a headline that faded in was
-// measured by whatever painted after it.
+// The lines move in without fading: an element that first paints invisible
+// never counts as the page's largest paint.
 const LINE = {
   hidden: { y: '0.4em' },
   visible: { y: 0 },
@@ -81,11 +80,8 @@ export default function HomeView() {
 
   return (
     <>
-      {/* The first screen is a poster: the headline at the largest size the
-          site sets anything, the photograph beside it in the red frame, and
-          the facts under a rule. The ground carries the dot grid and one
-          crimson bloom off the top corner, so the brand is on the page before
-          a word of it is read. */}
+      {/* The first screen: the headline at the site's largest size, the photo in
+          the red frame beside it, and three facts below a line. */}
       <section
         id="top"
         data-theme="dark"
@@ -116,11 +112,9 @@ export default function HomeView() {
                 animate={prefersReducedMotion ? undefined : 'visible'}
               >
                 {hero.headline.map((line, index) => (
-                  // Each line is its own block, so the rendered text runs the
-                  // lines together for anything reading textContent.
-                  // Whitespace between block-level children collapses to
-                  // nothing on screen, which is what separates the words
-                  // without moving the break.
+                  // Each line is its own block, so the text has no spaces between lines for
+                  // anything reading textContent. The space between blocks doesn't show on
+                  // screen, so it separates the words without moving the line break.
                   <Fragment key={line}>
                     {index > 0 ? ' ' : null}
                     <MotionSpan
@@ -153,11 +147,8 @@ export default function HomeView() {
                 </Button>
               </div>
 
-              {/* The three facts a visitor is weighing before they scroll: how
-                  many ways in, what the cheapest one costs, and that the live
-                  option is one-to-one. They sit under a rule rather than in a
-                  row of chips, so they read as the small print of the headline
-                  rather than as three more things asking to be clicked. */}
+              {/* The three facts visitors weigh before scrolling: how many ways to start,
+                  the cheapest price, and that live training is one-on-one. */}
               <dl className="mt-12 grid max-w-2xl grid-cols-3 gap-4 border-t border-df-border pt-7 sm:mt-14 sm:gap-8">
                 {hero.facts.map(({ value, label }) => (
                   <div key={label} className="flex flex-col gap-2">
@@ -184,11 +175,8 @@ export default function HomeView() {
                 aspect="aspect-[4/5]"
                 priority
                 caption={brand.fullName}
-                // The frame this photograph fills is capped well short of the
-                // column that holds it, and the default describes the column.
-                // The head preloads this file against the same widths, so the
-                // two have to name one candidate or the preload is spent on a
-                // file the element then declines to use.
+                // The photo's frame is narrower than its column, so `sizes` must say so. The
+                // preload in index.html uses the same widths; if they differ, the preload is wasted.
                 sizes="(min-width: 1024px) 28rem, (min-width: 640px) 22rem, 16rem"
               />
             </MotionDiv>
@@ -196,8 +184,7 @@ export default function HomeView() {
         </Container>
       </section>
 
-      {/* The ticker: the brand red as a full band between the first screen and
-          the second. It is the one place on the page the red is loud. */}
+      {/* The red ticker band between the first and second screens. */}
       <Marquee tone="accent" items={home.marquee} />
 
       <section className="overflow-hidden bg-df-bg py-16 text-df-text sm:py-32">

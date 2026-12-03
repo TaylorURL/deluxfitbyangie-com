@@ -17,10 +17,7 @@ import {
 } from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
-/**
- * Every write goes through the staff-only `upsert-plan` edge function via the
- * adminApi helpers; the frontend never touches Supabase tables directly.
- */
+/** Writes go through the staff-only `upsert-plan` edge function. */
 
 const PROGRAM_SUGGESTIONS = ['Weight Loss', 'Muscle Gain', 'Glute Growth', 'Strength', 'Beginner']
 

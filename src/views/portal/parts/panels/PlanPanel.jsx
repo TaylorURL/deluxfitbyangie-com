@@ -2,11 +2,7 @@ import { Card, SplitHeading } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import { EmptyState, PanelHeading } from './PanelPrimitives'
 
-/**
- * A client with no coaching entitlement has no plan to show and never will
- * until they buy one, so the empty state points at the application rather than
- * telling them to wait.
- */
+/** A client without coaching has no plan, so the empty state links to the application instead of saying to wait. */
 export default function PlanPanel({ plans, entitlements }) {
   const { portal } = useContent()
   const copy = portal.plan

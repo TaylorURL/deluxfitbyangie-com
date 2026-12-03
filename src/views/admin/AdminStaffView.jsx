@@ -15,9 +15,8 @@ import {
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 
 /**
- * Every invite goes through the `invite-user` edge function, which checks that
- * the caller's profile carries role='staff' before sending the invite email.
- * Nothing here decides who may invite; the function does.
+ * Invites go through the `invite-user` edge function, which checks that the
+ * caller is staff. This page doesn't decide who may invite.
  */
 export default function AdminStaffView() {
   const [values, setValues] = useState({ email: '', fullName: '', role: 'client' })
