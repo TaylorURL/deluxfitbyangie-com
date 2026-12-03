@@ -23,10 +23,6 @@ import AdminMembershipsView from '../../views/admin/AdminMembershipsView'
 import AdminPromoCodesView from '../../views/admin/AdminPromoCodesView'
 import AdminStaffView from '../../views/admin/AdminStaffView'
 
-/**
- * The dashboard's navigation. Each entry links a sidebar item to its page under
- * `/admin`; the shell shows that page and highlights the item.
- */
 export const ADMIN_ROUTES = [
   {
     path: '/admin',
@@ -108,11 +104,7 @@ export const ADMIN_ROUTES = [
   },
 ]
 
-/**
- * Match an admin route against the current path. The dashboard matches only
- * its exact path; the others match by prefix, so a detail page under them
- * keeps its parent highlighted.
- */
+// Routes other than the dashboard match by prefix, so a detail page keeps its parent highlighted.
 export function matchAdminRoute(pathname) {
   const normalized = (pathname || '/admin').replace(/\/+$/, '').toLowerCase() || '/admin'
   // Prefer the longest matching prefix so /admin/clients beats /admin.

@@ -1,8 +1,4 @@
-/**
- * The site's one canonical origin. Canonical links, `og:url`, share images and
- * structured data need absolute URLs on a single host, or the www and bare
- * domain versions compete in search.
- */
+// One host for every absolute URL, or the www and bare domain versions compete in search.
 const SITE_URL = 'https://www.deluxfitbyangie.com'
 
 /** The 1200x630 share card served for any route that does not name its own. */

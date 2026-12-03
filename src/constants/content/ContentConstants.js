@@ -64,10 +64,7 @@ export const draftFromItem = item => ({
   day: item.day ?? '',
 })
 
-/**
- * Sort the library in training order: program, week, day, then the manual sort.
- * Items with no program go after the programs.
- */
+// Training order: program, week, day, then the manual sort. Items with no program go last.
 export const byProgramOrder = (a, b) => {
   const programA = a.program ?? ''
   const programB = b.program ?? ''

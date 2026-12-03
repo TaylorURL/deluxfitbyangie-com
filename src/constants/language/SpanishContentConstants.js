@@ -1,9 +1,5 @@
-/*
- * Spanish text, with the same keys as EnglishContentConstants.js; a missing key
- * shows as a blank on the Spanish site. Prices and service names are the
- * business's own wording, and services 3 and 4 stay separate products (see the
- * English file).
- */
+// Keeps the same keys as EnglishContentConstants.js; a missing key shows as a blank on the Spanish
+// site. The English file's notes on prices and service names apply here too.
 
 import {
   Dumbbell,

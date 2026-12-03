@@ -1,10 +1,6 @@
-/*
- * The questions the coach is asked before a delete or other destructive change.
- * Some are asked from two pages, so each is defined once. Each returns what
- * `confirm()` takes: `await confirm(deleteProgramPrompt(plan))`.
- */
+// Some of these are asked from two pages, so each is defined once. Each returns what
+// `confirm()` takes: `await confirm(deleteProgramPrompt(plan))`.
 
-/** Deleting a training program, with every week inside it. */
 export function deleteProgramPrompt(plan) {
   return {
     title: 'Delete This Program?',
@@ -13,7 +9,6 @@ export function deleteProgramPrompt(plan) {
   }
 }
 
-/** Deleting a nutrition plan, with its macros, meals and notes. */
 export function deleteNutritionPlanPrompt(plan) {
   return {
     title: 'Delete This Nutrition Plan?',
@@ -22,7 +17,6 @@ export function deleteNutritionPlanPrompt(plan) {
   }
 }
 
-/** Deleting a library item, which reaches every client it is assigned to. */
 export function deleteLibraryItemPrompt(item) {
   return {
     title: 'Delete This Item?',
@@ -31,8 +25,6 @@ export function deleteLibraryItemPrompt(item) {
   }
 }
 
-/** Removing a membership, which does not reach the subscription in Stripe. */
-/** Switching a promo code off, which stops it at checkout for good. */
 export function turnOffPromoCodePrompt(code) {
   return {
     title: 'Turn Off This Code?',

@@ -1,16 +1,5 @@
-/*
- * English text for the site. Prices and service names are the business's own
- * wording; don't reword them:
- *
- *   1. Delux Fit Membership          - $14.99 / month, general (not personalized)
- *   2. Personalized Online Coaching  - $150 / month
- *   3. Single Live Training Session  - $75, one 45-60 min trial session
- *   4. Live Online Personal Training - $50 / session, ongoing program over Zoom
- *
- * Services 3 and 4 are separate products: 3 is the one-time trial, 4 the ongoing
- * program. Keep them apart. SpanishContentConstants.js has the same keys; a key
- * missing there shows as a blank on the Spanish site.
- */
+// Prices and service names are the business's own wording. The single session (a one-time trial) and the
+// live program (ongoing) are separate products. A key missing from the Spanish file shows as a blank there.
 
 import {
   Dumbbell,
@@ -33,10 +22,7 @@ import {
   Target,
 } from 'lucide-react'
 
-/*
- * Every page that shows a service reads it from here, so prices, names and
- * inclusions stay the same everywhere.
- */
+// Every page that shows a service reads it from here, so prices, names and inclusions match everywhere.
 const services = {
   membership: {
     id: 'membership',
@@ -159,11 +145,8 @@ const en = {
       'DeluxFit by Angie offers a $14.99/month fitness membership, $150/month personalized online coaching (coming soon), $75 single live training sessions, and a $50/session live online personal training program with certified personal trainer Angie.',
   },
 
-  /*
-   * Page titles and descriptions per route; routes not listed use `meta`. Keep
-   * titles to 30-60 characters and descriptions to 120-160, the length a search
-   * result shows before cutting off.
-   */
+  // Routes not listed use `meta`. Keep titles to 30-60 characters and descriptions
+  // to 120-160, the length a search result shows before cutting off.
   routes: {
     '/': {
       title: 'DeluxFit by Angie: Online Fitness Coaching',

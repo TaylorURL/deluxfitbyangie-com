@@ -1,8 +1,5 @@
-/*
- * A sample account for checking the portal's design on the dev server, at
- * `/portal?demo=1`: a coaching client three weeks into a plan. It is left out of
- * the production build and makes no network calls.
- */
+// A sample account for checking the portal's design at `/portal?demo=1` on the dev server.
+// It is left out of the production build and makes no network calls.
 
 const DAY = 86400000
 

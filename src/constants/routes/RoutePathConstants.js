@@ -1,9 +1,5 @@
-/*
- * The public paths. `RouteConstants.js` gives each one a page, and
- * `vite.config.js` writes `sitemap.xml` from this list. Keep React out of this
- * file so the Vite config can import it. `priority` is a hint for crawlers about
- * pages within this site only.
- */
+// `vite.config.js` writes `sitemap.xml` from this list, so keep React out of this file
+// or the Vite config can't import it.
 export const ROUTE_PATHS = [
   { path: '/', priority: 1.0, changefreq: 'weekly' },
   { path: '/about', priority: 0.8, changefreq: 'monthly' },
