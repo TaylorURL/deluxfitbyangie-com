@@ -27,7 +27,7 @@ import {
   byProgramOrder,
   draftFromItem,
   emptyDraft,
-} from '../content/contentMeta'
+} from '../../constants/content/ContentConstants'
 
 /**
  * Every write goes through the staff-only `upsert-content` edge function via
