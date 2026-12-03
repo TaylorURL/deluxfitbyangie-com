@@ -16,10 +16,10 @@ import {
   SectionCard,
   SectionHeading,
   clientLabel,
-} from '../../views/admin/parts/AdminPrimitives'
+} from './parts/AdminPrimitives'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
-import RepeatableSection from '../../views/admin/parts/authoring/RepeatableSection'
-import NutritionRow from '../../views/admin/parts/authoring/NutritionRow'
+import RepeatableSection from './parts/authoring/RepeatableSection'
+import NutritionRow from './parts/authoring/NutritionRow'
 import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'
 
 /**
