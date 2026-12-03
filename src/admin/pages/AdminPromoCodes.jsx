@@ -5,7 +5,7 @@ import { createPromoCode, listPromoCodes, turnOffPromoCode } from '@/services/ad
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import { dayKey } from '@/utils/dates/TimeZoneUtility'
-import { turnOffPromoCodePrompt } from '../confirmations'
+import { turnOffPromoCodePrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   SectionCard,
   SectionHeading,

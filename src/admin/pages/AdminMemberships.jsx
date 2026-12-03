@@ -9,7 +9,7 @@ import {
 } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { removeMembershipPrompt } from '../confirmations'
+import { removeMembershipPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   SectionCard,
   SectionHeading,

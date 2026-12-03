@@ -4,7 +4,7 @@ import { Button, Field, Input, MicroLabel, Select, Textarea } from '@deluxfit/ds
 import { deletePlan, getClientPlans, listClients, savePlan } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
-import { deleteProgramPrompt } from '../confirmations'
+import { deleteProgramPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   AdminEmpty,
   AdminLoading,

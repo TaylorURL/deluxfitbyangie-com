@@ -20,7 +20,7 @@ import {
 } from '../AdminPrimitives'
 import RepeatableSection from '../authoring/RepeatableSection'
 import NutritionRow from '../authoring/NutritionRow'
-import { deleteNutritionPlanPrompt } from '../confirmations'
+import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'
 
 /**
  * Every write goes through the staff-only `upsert-nutrition` edge function via

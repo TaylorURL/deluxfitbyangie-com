@@ -19,7 +19,7 @@ import {
 } from '../AdminPrimitives'
 import ContentRow from '../content/ContentRow'
 import ClientAssignList from '../content/ClientAssignList'
-import { deleteLibraryItemPrompt } from '../confirmations'
+import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   ACCESS_LEVEL_OPTIONS,
   CATEGORY_OPTIONS,

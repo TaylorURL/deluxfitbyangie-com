@@ -5,7 +5,7 @@ import { deleteNutrition, saveNutrition } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import { AdminEmpty, StatusBadge, fmtDate } from '../AdminPrimitives'
-import { deleteNutritionPlanPrompt } from '../confirmations'
+import { deleteNutritionPlanPrompt } from '../../constants/admin/ConfirmationConstants'
 
 const emptyForm = () => ({
   id: null,
