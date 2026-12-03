@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button, DateField, Field, Input, MicroLabel, Select, Switch } from '@deluxfit/ds'
-import { createPromoCode, listPromoCodes, turnOffPromoCode } from '@/lib/api/adminApi'
+import { createPromoCode, listPromoCodes, turnOffPromoCode } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import { dayKey } from '@/lib/timezone'

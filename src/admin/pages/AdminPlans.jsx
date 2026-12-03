@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { Dumbbell, Loader2, Pencil, Plus, Save, Trash2, X } from 'lucide-react'
 import { Button, Field, Input, MicroLabel, Select, Textarea } from '@deluxfit/ds'
-import { deletePlan, getClientPlans, listClients, savePlan } from '@/lib/api/adminApi'
+import { deletePlan, getClientPlans, listClients, savePlan } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import { deleteProgramPrompt } from '../confirmations'

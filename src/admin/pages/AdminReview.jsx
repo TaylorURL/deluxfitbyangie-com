@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Field } from '@deluxfit/ds'
-import { listClients } from '@/lib/api/adminApi'
+import { listClients } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
 import {
   AdminEmpty,

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { Input, cn } from '@deluxfit/ds'
-import { listClients } from '@/lib/api/adminApi'
+import { listClients } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
 import {
   AdminEmpty,

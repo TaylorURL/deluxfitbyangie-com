@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Button, Card, MicroLabel } from '@deluxfit/ds'
-import { listAllBookings, listClients, updateBookingStatus } from '@/lib/api/adminApi'
+import { listAllBookings, listClients, updateBookingStatus } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
 import {
   SectionCard,

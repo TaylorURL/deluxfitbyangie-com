@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ImageOff } from 'lucide-react'
 import { Badge, Card, MicroLabel, Skeleton } from '@deluxfit/ds'
-import { signedUrl } from '@/lib/api/adminApi'
+import { signedUrl } from '@/services/admin/AdminService'
 import Sparkline from '@/components/ui/Sparkline'
 import { AdminEmpty, fmtDate } from '../AdminPrimitives'
 

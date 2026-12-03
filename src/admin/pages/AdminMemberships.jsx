@@ -6,7 +6,7 @@ import {
   listClients,
   saveMembership,
   removeMembership,
-} from '@/lib/api/adminApi'
+} from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import { removeMembershipPrompt } from '../confirmations'

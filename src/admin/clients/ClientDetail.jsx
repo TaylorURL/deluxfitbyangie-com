@@ -8,7 +8,7 @@ import {
   getClientPlans,
   getClientProfile,
   getClientProgress,
-} from '@/lib/api/adminApi'
+} from '@/services/admin/AdminService'
 import {
   AdminEmpty,
   AdminLoading,

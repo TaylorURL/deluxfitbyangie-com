@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Loader2, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { Button, Card, Field, Input, MicroLabel, Select, Textarea } from '@deluxfit/ds'
-import { deletePlan, savePlan } from '@/lib/api/adminApi'
+import { deletePlan, savePlan } from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import { AdminEmpty, StatusBadge, fmtDate } from '../AdminPrimitives'

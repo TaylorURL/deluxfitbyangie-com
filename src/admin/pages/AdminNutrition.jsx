@@ -1,7 +1,12 @@
 import { useCallback, useState } from 'react'
 import { Loader2, Plus, Save, X } from 'lucide-react'
 import { Button, Field, Input, MicroLabel, Select, Textarea } from '@deluxfit/ds'
-import { deleteNutrition, getClientNutrition, listClients, saveNutrition } from '@/lib/api/adminApi'
+import {
+  deleteNutrition,
+  getClientNutrition,
+  listClients,
+  saveNutrition,
+} from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Loader2, Paperclip, Send } from 'lucide-react'
 import { Button, Textarea, cn } from '@deluxfit/ds'
-import { sendCoachMessage, signedUrl, uploadMedia } from '@/lib/api/adminApi'
+import { sendCoachMessage, signedUrl, uploadMedia } from '@/services/admin/AdminService'
 import { FormError } from '@/components/forms/FormFeedback'
 import { fmtDateTime } from '../AdminPrimitives'
 

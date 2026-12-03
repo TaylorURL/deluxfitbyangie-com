@@ -7,7 +7,7 @@ import {
   listContent,
   saveContent,
   uploadMedia,
-} from '@/lib/api/adminApi'
+} from '@/services/admin/AdminService'
 import { useConfirm } from '@/components/ui/ConfirmDialog'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import {

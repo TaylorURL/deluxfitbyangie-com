@@ -7,7 +7,7 @@ import {
   removeAvailabilityOverride,
   saveAvailabilityOverride,
   saveStandingAvailability,
-} from '@/lib/api/adminApi'
+} from '@/services/admin/AdminService'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import {
   SectionCard,
