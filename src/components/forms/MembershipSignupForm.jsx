@@ -5,7 +5,7 @@ import { useContent } from '@/i18n'
 import { useAuth } from '@/auth/useAuth'
 import { Link } from '@/router'
 import { submitForm } from '@/services/forms/FormSubmissionService'
-import { startCheckout } from '@/lib/api/payments'
+import { startCheckout } from '@/services/payments/PaymentService'
 import { FormError, FormSuccess } from './FormFeedback'
 
 // Where a signed-out visitor is sent to get an account, and what brings them
