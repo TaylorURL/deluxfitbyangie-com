@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { hexToUnitRgb, useTokenColors } from '@deluxfit/ds'
-import { documentDrawsInSoftware } from '@/lib/softwareRenderer'
+import { documentDrawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 import { lazyChunk } from '@/services/routes/ChunkService'
 
 /*

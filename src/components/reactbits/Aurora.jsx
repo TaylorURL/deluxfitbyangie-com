@@ -1,7 +1,7 @@
 import { Renderer, Program, Mesh, Color, Triangle } from 'ogl'
 import { useEffect, useMemo, useRef } from 'react'
 import { framePump } from './framePump'
-import { drawsInSoftware } from '@/lib/softwareRenderer'
+import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const VERT = `#version 300 es
 in vec2 position;

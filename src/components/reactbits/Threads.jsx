@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
 import { framePump } from './framePump'
-import { drawsInSoftware } from '@/lib/softwareRenderer'
+import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const vertexShader = `
 attribute vec2 position;
