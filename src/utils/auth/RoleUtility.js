@@ -1,8 +1,7 @@
 /**
- * Default landing path for a signed-in user, by role. Staff land on /admin;
- * clients land on /portal. Unknown / not-yet-loaded roles default to /portal —
- * the safer surface, which shows an empty state instead of leaking admin
- * scaffolding for a half-loaded session.
+ * Where a signed-in user lands: staff go to /admin, clients to /portal. An
+ * unknown or still-loading role goes to /portal, which shows an empty state
+ * instead of the admin layout.
  */
 export function roleLandingPath(role) {
   if (role === 'staff') return '/admin'
@@ -10,12 +9,9 @@ export function roleLandingPath(role) {
 }
 
 /**
- * Whether a `?next=` path may be followed after signing in or signing up.
- *
- * Only a path inside this site, and only one the role can actually use, so a
- * crafted link cannot bounce a client at `/admin`. A protocol-relative `//host`
- * also starts with a slash and names somewhere else entirely, so it is refused
- * before the role is consulted.
+ * Whether to follow `?next=` after sign-in or sign-up: only a path on this site
+ * that the role can use, so a crafted link can't send a client to `/admin`.
+ * `//host` starts with a slash but points elsewhere, so it is refused first.
  */
 export function nextIsAllowedForRole(next, role) {
   if (typeof next !== 'string') return false

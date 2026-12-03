@@ -1,14 +1,8 @@
 /*
- * I18N — SUPPORTED LOCALES
- *
- * The single source of truth for which languages the site ships. Adding a third
- * language is a matter of authoring its content tree, registering it here with
- * a loader, and adding a tab to LanguageSwitcher — no other file needs to
- * change.
- *
- * Only the default locale's tree is part of the entry bundle. Every other one
- * is a chunk of its own, fetched when a visitor asks for that language, so a
- * reader of one language never downloads or parses the copy for another.
+ * The languages the site ships. To add one: write its content file, add it
+ * here with a loader, and add a tab to LanguageSwitcher. Only the default
+ * language is in the entry bundle; each other one is its own chunk, loaded when
+ * a visitor picks it.
  */
 
 import en from '../../constants/language/EnglishContentConstants'
@@ -33,18 +27,14 @@ export function isSupportedLocale(code) {
 }
 
 /**
- * The content tree for a locale whose chunk is already in memory, or null when
- * it still has to be fetched. Lets a caller render the first screen without a
- * round trip whenever it can.
+ * A language's content if its chunk is already loaded, else null. Lets the
+ * first screen render without waiting on a request.
  */
 export function loadedContent(code) {
   return resolved[code] ?? null
 }
 
-/**
- * The content tree for a locale, fetching its chunk on first use and holding it
- * for every caller after.
- */
+/** A language's content, loading its chunk the first time and keeping it after. */
 export function loadContent(code) {
   const ready = resolved[code]
   if (ready) return Promise.resolve(ready)

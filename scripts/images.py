@@ -36,17 +36,9 @@ ALL_WIDTHS = PHOTO_WIDTHS + LOGO_WIDTHS
 QUALITY = {"photo": 76, "logo": 88}
 
 HEADER = '''/*
- * Every raster the site serves, with the box it occupies and the widths it
- * is offered at.
- *
- * The browser picks a file before layout runs, so the choice is made from
- * `srcset` and `sizes` and from nothing else. A single 1600px file means a
- * 390 point phone downloads the desktop image; the intrinsic dimensions in
- * the same record are what hold the box while it arrives.
- *
- * `scripts/images.py` writes the variants and this table together, so a
- * photo added to `public/brand` without a run of that script is a photo with
- * no small file behind it.
+ * Every image the site serves, with its size and the smaller widths it comes in,
+ * so `srcset` lets a phone download a small file. `scripts/images.py` writes the
+ * smaller files and this table; run it after adding a photo to `public/brand`.
  */
 const SOURCES = {
 '''

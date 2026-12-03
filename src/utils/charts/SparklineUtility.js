@@ -1,9 +1,7 @@
 /**
- * Build the SVG path geometry for a sparkline over a series of numbers (oldest
- * to newest), normalized to the given box. Returns the line path, a closed area
- * path (line down to the baseline and back), and the last point so callers can
- * mark the latest value. Presentation — stroke, fill, size — stays with each
- * caller; only the shared normalize + path math lives here.
+ * SVG paths for a sparkline over a series of numbers (oldest first), scaled to
+ * the given box. Returns the line, a closed area path, and the last point.
+ * Callers choose stroke, fill and size.
  */
 export function buildSparkline(values, { width = 280, height = 48, pad = 4 } = {}) {
   const min = Math.min(...values)

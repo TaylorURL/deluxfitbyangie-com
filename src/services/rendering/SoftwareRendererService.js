@@ -1,14 +1,10 @@
-// A renderer with no GPU behind it names itself: Chrome's SwiftShader, Mesa's
-// llvmpipe, a platform's software fallback. Any of them rasterises a shader on
-// the same thread the page is laid out on.
+// Names a renderer with no GPU uses (Chrome's SwiftShader, Mesa's llvmpipe and
+// the like). They draw shaders on the page's main thread.
 const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i
 
 /**
- * Whether a WebGL context is being drawn in software.
- *
- * A decoration that animates on a GPU for nothing costs, on such a machine,
- * more per frame than the page paints in the same time, so what asks this
- * draws its one frame and holds it.
+ * Whether a WebGL context draws in software. If it does, animating costs more
+ * than the page itself, so callers draw one frame and stop.
  *
  * @param {WebGLRenderingContext | WebGL2RenderingContext} gl
  * @returns {boolean}
@@ -22,13 +18,9 @@ export function drawsInSoftware(gl) {
 }
 
 /**
- * The same answer, as the document already recorded it.
- *
- * The head asks this question of its own context before anything is painted
- * and writes `data-gpu="software"` on the root, which is what the stylesheet
- * paints flat off. Reading the attribute back rather than opening a second
- * context lets code that runs later decide whether to draw at all, and keeps
- * one answer for the page rather than one per canvas.
+ * The same answer, read from `data-gpu="software"`, which a script in
+ * index.html sets on the root before first paint (the stylesheet uses it too).
+ * Reading it avoids opening a second WebGL context.
  *
  * @returns {boolean}
  */

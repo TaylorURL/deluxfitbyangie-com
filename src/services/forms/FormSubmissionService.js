@@ -1,18 +1,11 @@
 /*
- * Backs the application, contact and booking forms. While FORM_ENDPOINT is
- * null nothing leaves the browser: submit() waits out a short delay and
- * resolves as if it succeeded, so the funnel stays clickable end-to-end but
- * every submission is dropped. Treat these forms as non-delivering until an
- * endpoint is set.
- *
- * `deluxfit-intake` is not that endpoint — it takes FormData with a file
- * attached and cannot carry these JSON payloads.
+ * Used by the application, contact and booking forms. While FORM_ENDPOINT is
+ * null, nothing leaves the browser: submit() waits briefly and reports success,
+ * so every submission is dropped. `deluxfit-intake` can't be this endpoint: it
+ * takes FormData with a file, not these JSON payloads.
  */
 
-/**
- * Point at a real endpoint URL (or a Supabase function URL) to start
- * delivering submissions. While `null`, nothing leaves the browser.
- */
+/** Set to an endpoint URL (or a Supabase function URL) to start delivering submissions. */
 const FORM_ENDPOINT = null
 
 const ARTIFICIAL_LATENCY_MS = 650
