@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Camera, Geometry, Program, Mesh } from 'ogl'
-import { framePump } from './framePump'
+import { framePump } from '../../utils/frames/FramePumpUtility'
 import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const defaultColors = ['var(--df-accent-bright)', 'var(--df-accent)', 'var(--df-text)']

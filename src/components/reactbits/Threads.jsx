@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Renderer, Program, Mesh, Triangle, Color } from 'ogl'
-import { framePump } from './framePump'
+import { framePump } from '../../utils/frames/FramePumpUtility'
 import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const vertexShader = `

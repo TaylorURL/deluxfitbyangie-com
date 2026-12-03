@@ -1,6 +1,6 @@
 import { Renderer, Program, Mesh, Color, Triangle } from 'ogl'
 import { useEffect, useMemo, useRef } from 'react'
-import { framePump } from './framePump'
+import { framePump } from '../../utils/frames/FramePumpUtility'
 import { drawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 
 const VERT = `#version 300 es
