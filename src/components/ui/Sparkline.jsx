@@ -1,11 +1,7 @@
 import { useId } from 'react'
 import { buildSparkline } from '@/utils/charts/SparklineUtility'
 
-/**
- * A chart of a number over time, used by both the portal and the coach
- * dashboard, so the coach and client see the same picture. The gradient id is
- * unique per chart, because two charts sharing an id would share one fill.
- */
+// The gradient id is unique per chart, because two charts sharing an id would share one fill.
 export default function Sparkline({ values, width = 280, height = 48, label }) {
   const fillId = useId()
   if (!Array.isArray(values) || values.length < 2) return null

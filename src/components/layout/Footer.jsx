@@ -9,11 +9,6 @@ import { studioYear } from '@/utils/dates/TimeZoneUtility'
 
 const CURRENT_YEAR = studioYear()
 
-/**
- * The footer opens with the slogan in large type next to the main action, then
- * the wordmark, links and small print below a line. The brand name runs off
- * the bottom as a large outline.
- */
 export default function Footer({ children, className }) {
   const { brand, footer, nav } = useContent()
 

@@ -1,18 +1,5 @@
 import { Reveal, Section, SplitHeading, cn } from '@deluxfit/ds'
 
-/**
- * What a program includes, as a numbered list under thin lines, in two columns,
- * with a small icon at the end of each row. `children` are drawings shown
- * under the list.
- *
- * @param {object} props
- * @param {string} props.eyebrow
- * @param {string} props.heading
- * @param {string} [props.accent]
- * @param {string} [props.id]
- * @param {Array<{icon: React.ComponentType, title: string, description?: string}>} props.items
- * @param {React.ReactNode} [props.children]
- */
 export default function IncludesGrid({ id, eyebrow, heading, accent, items = [], children }) {
   return (
     <Section id={id} eyebrow={eyebrow} heading={heading} accent={accent}>

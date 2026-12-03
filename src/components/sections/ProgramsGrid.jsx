@@ -40,10 +40,7 @@ export default function ProgramsGrid({ id = 'programs', highlightServiceId }) {
   )
 }
 
-/**
- * Turns a service into a PricingCard. The bullets come from `includes`, or from
- * `perfectFor` for the single session, which lists who it suits.
- */
+// The single session has no `includes`, so its bullets come from `perfectFor`.
 function PricingCardLink({ service, highlighted, className }) {
   return (
     <PricingCard

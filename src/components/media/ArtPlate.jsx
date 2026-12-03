@@ -1,16 +1,7 @@
 import { cn } from '@deluxfit/ds'
 import { imageArrived, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * A drawing from `public/art` that shows structure a photo can't, like how a
- * training week is laid out. It has no background, so the section picks one.
- * The SVG's own title is its accessible name. A failed load retries the same
- * way photos do.
- *
- * @param {object} props
- * @param {string} props.src - a file under /art
- * @param {string} props.alt - what the drawing shows
- */
+// The drawing has no background, so the section picks one.
 export default function ArtPlate({ src, alt, className }) {
   return (
     <img

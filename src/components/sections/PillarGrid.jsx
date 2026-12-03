@@ -1,12 +1,5 @@
 import { Reveal, SplitHeading } from '@deluxfit/ds'
 
-/**
- * Three numbered cards on one shared background, each with its number in large
- * type and its icon in a red circle.
- *
- * @param {object} props
- * @param {Array<{icon: React.ComponentType, title: string, description: string}>} props.items
- */
 export default function PillarGrid({ items = [], className }) {
   return (
     <div className={className}>

@@ -4,11 +4,8 @@ import { hexToUnitRgb, useTokenColors } from '@deluxfit/ds'
 import { documentDrawsInSoftware } from '@/services/rendering/SoftwareRendererService'
 import { lazyChunk } from '@/services/routes/ChunkService'
 
-/*
- * The canvases bring in `ogl` and shaders (about 64KB) for a decorative layer.
- * Loading them with `lazy` lets the page render first; a static import would
- * make the page wait for them.
- */
+/* The canvases bring in `ogl` and shaders (about 64KB) for decoration. Loading them
+   lazily lets the page render first instead of waiting for them. */
 const Aurora = lazyChunk(() => import('@/components/reactbits/Aurora'))
 const Particles = lazyChunk(() => import('@/components/reactbits/Particles'))
 const Threads = lazyChunk(() => import('@/components/reactbits/Threads'))
@@ -20,22 +17,14 @@ const AURORA_TOKENS = ['--df-aurora-deep', '--df-aurora-mid', '--df-aurora-black
 const PARTICLE_TOKENS = ['--df-accent-bright', '--df-accent', '--df-text']
 const THREAD_TOKENS = ['--df-accent-deep']
 
-/**
- * @param {object} props
- * @param {'aurora'|'particles'|'threads'} [props.variant='aurora']
- * @param {string} [props.className] - extra classes on the positioning layer
- * @param {number} [props.opacity=0.6] - overall canvas opacity
- */
 export default function AnimatedBackdrop({ variant = 'aurora', className = '', opacity = 0.6 }) {
   const prefersReducedMotion = useReducedMotion()
   const auroraStops = useTokenColors(AURORA_TOKENS)
   const particleColors = useTokenColors(PARTICLE_TOKENS)
   const [threadColor] = useTokenColors(THREAD_TOKENS)
 
-  /*
-   * The stylesheet already flattens the page without a GPU, but it can't reach a
-   * canvas. Skipping the backdrop here means its chunk is never even loaded.
-   */
+  // The stylesheet flattens the page without a GPU but can't reach a canvas.
+  // Skipping the backdrop here means its chunk is never loaded.
   if (prefersReducedMotion || SOFTWARE) return null
 
   return (

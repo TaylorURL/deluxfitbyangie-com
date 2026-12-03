@@ -3,16 +3,7 @@ import { useLocation } from '@/hooks/routes/useLocation'
 import { useAuth } from '../../hooks/auth/useAuth'
 import { roleLandingPath } from '../../utils/auth/RoleUtility'
 
-/**
- * @param {object} props
- * @param {React.ReactNode} props.children - rendered when access is allowed
- * @param {Array<'staff' | 'client'>} [props.allow] - roles that may enter.
- *        Omit to allow any authenticated user.
- * @param {string} [props.redirectTo='/login'] - where to send unauthenticated
- *        callers.
- * @param {React.ReactNode} [props.fallback] - shown while auth/profile are
- *        still hydrating (defaults to a quiet loading line).
- */
+// Leave `allow` out to let in any signed-in user.
 export default function ProtectedRoute({ children, allow, redirectTo = '/login', fallback }) {
   const { user, role, loading, profileLoading } = useAuth()
   const { pathname, navigate } = useLocation()

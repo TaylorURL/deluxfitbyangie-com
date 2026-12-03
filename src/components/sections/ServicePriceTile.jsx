@@ -2,17 +2,7 @@ import { ArrowRight, Check } from 'lucide-react'
 import { Badge, Button, MicroLabel, SplitHeading, cn } from '@deluxfit/ds'
 import { Link } from '@/components/routes/Link'
 
-/**
- * The price tile beside a service page's headline: what it is, the price, the
- * first few inclusions, and the button. Its top band (red if recommended, thin
- * otherwise) matches the pricing cards lower on the page.
- *
- * @param {object} props
- * @param {object} props.service - an entry from the content tree's `services`
- * @param {string[]} props.includes - the bullets to show, already chosen
- * @param {string} [props.note] - one line under the price (a duration, a fit)
- * @param {boolean} [props.recommended] - draws the accent band and the solid badge
- */
+// The top band matches the pricing cards lower on the page.
 export default function ServicePriceTile({ service, includes, note, recommended = false }) {
   return (
     <div

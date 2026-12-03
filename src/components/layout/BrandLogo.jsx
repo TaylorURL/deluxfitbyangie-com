@@ -3,17 +3,8 @@ import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/image
 
 const LOGO = '/deluxfit-logo.webp'
 
-/**
- * The wordmark, used in the site header, the footer and each signed-in shell.
- * The file is black text with a red accent. On a dark background a filter turns
- * it white and keeps the red. Both states use the same filter list, so the
- * change animates smoothly.
- *
- * @param {object} props
- * @param {string} props.alt - empty when a sibling already names the link
- * @param {boolean} [props.inverted] - true over a dark ground
- * @param {string} [props.className] - the height it renders at
- */
+// The file is black text with a red accent; on a dark background a filter turns it white and
+// keeps the red. Both states use the same filter list, so the change animates smoothly.
 export default function BrandLogo({ alt, inverted = true, className }) {
   const box = imageBox(LOGO)
   return (

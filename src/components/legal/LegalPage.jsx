@@ -4,14 +4,8 @@ import { useContent } from '@/hooks/language/useContent'
 import { Link } from '@/components/routes/Link'
 import PageHero from '@/components/sections/PageHero'
 
-/**
- * Draws the privacy policy or the terms of service. On wide screens a list of
- * section headings stays pinned on the left while the text scrolls, because
- * people read a legal page for one section.
- *
- * @param {object} props
- * @param {'privacy'|'terms'} props.document - which document under `legal`
- */
+// On wide screens the section headings stay pinned while the text scrolls, because
+// people read a legal page for one section.
 export default function LegalPage({ document }) {
   const { legal } = useContent()
   const doc = legal[document]

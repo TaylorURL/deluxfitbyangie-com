@@ -1,10 +1,7 @@
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
 import { cn } from '@deluxfit/ds'
 
-/**
- * The success and error messages a form shows, in one shared style. They have
- * no outer margin, so the form decides where they sit.
- */
+// No outer margin, so the form decides where the message sits.
 const SHELL = 'flex items-start gap-3 rounded-df-md border px-4 py-3.5 text-sm leading-relaxed'
 
 export function FormSuccess({ heading, body, className }) {

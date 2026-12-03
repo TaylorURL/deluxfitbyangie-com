@@ -2,12 +2,8 @@ import { Component } from 'react'
 import { Button } from '@deluxfit/ds'
 import { isChunkLoadError, reloadForCurrentBuild } from '@/services/routes/ChunkService'
 
-/*
- * Catches a render error so the page isn't left blank. It's mainly for a chunk
- * removed by a newer deploy: it reloads onto the current build, and draws a
- * fallback only if it can't. It sits above the language provider, so its two
- * strings are picked by the document's language instead of the content files.
- */
+// Mainly for a chunk removed by a newer deploy. It sits above the language provider, so its
+// two strings are picked by the document's language instead of the content files.
 
 const COPY = {
   en: {
@@ -38,11 +34,8 @@ export default class AppErrorBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    /*
-     * A missing chunk is the one error that can be fixed by reloading, so it
-     * doesn't draw. `reloadForCurrentBuild` reloads once per visit; after that
-     * the fallback shows, and its button reloads by hand.
-     */
+    // A missing chunk is the one error a reload fixes. That reload happens once per visit;
+    // after that the fallback shows, and its button reloads by hand.
     if (isChunkLoadError(error)) reloadForCurrentBuild()
   }
 

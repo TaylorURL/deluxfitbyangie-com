@@ -17,10 +17,6 @@ import { dayAfter, dayKey, instantAt, ZONE } from '@/utils/dates/TimeZoneUtility
 const WEEKDAY = { timeZone: ZONE, weekday: 'short' }
 const MONTH_DAY = { timeZone: ZONE, month: 'short', day: 'numeric' }
 
-/**
- * @param {object} props
- * @param {'single_session'|'live_program'} props.service
- */
 export default function BookingCalendar({ service }) {
   const { booking, forms } = useContent()
   const { user } = useAuth()

@@ -1,20 +1,8 @@
 import { cn } from '@deluxfit/ds'
 import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * A full-width photo between two sections, tinted toward the brand red so
- * photos from different shoots match. A fade at each edge blends it into the
- * black sections.
- *
- * @param {object} props
- * @param {string} props.src - image source path
- * @param {string} props.alt - accessible image description
- * @param {string} [props.objectPosition] - tailwind object-position class (e.g. 'object-[50%_30%]')
- * @param {('short'|'tall')} [props.height]
- * @param {boolean} [props.priority] - set when the band is the page's first
- *   image, so the largest paint isn't delayed
- * @param {string} [props.caption] - a short line set over the photograph
- */
+// Tinted toward the brand red so photos from different shoots match. Set `priority` when the
+// band is the page's first image, so the largest paint isn't delayed.
 export default function PhotoBand({
   src,
   alt,

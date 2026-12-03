@@ -1,20 +1,7 @@
 import { cn } from '@deluxfit/ds'
 import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * A photo with a thin border and a red frame offset behind one corner.
- *
- * @param {object} props
- * @param {string} props.src - image source path
- * @param {string} props.alt - accessible image description
- * @param {string} [props.aspect] - tailwind aspect-ratio class (e.g. 'aspect-[4/5]')
- * @param {boolean} [props.priority] - set on the first photo a visitor sees,
- *   so lazy loading doesn't delay the largest paint
- * @param {string} [props.sizes] - the rendered width, for the candidate the
- *   browser picks before layout runs
- * @param {'left'|'right'} [props.offset='right'] - which way the red frame steps
- * @param {string} [props.caption] - a short label in the lower corner
- */
+// Set `priority` on the first photo a visitor sees, so lazy loading doesn't delay the largest paint.
 export default function FramedPhoto({
   src,
   alt,

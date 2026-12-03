@@ -1,19 +1,8 @@
 import { cn } from '@deluxfit/ds'
 import { Link } from '@/components/routes/Link'
 
-/**
- * The chip in the corner of a signed-in shell: sign out, back to the site, or
- * into the dashboard. Below `sm` only the icon shows, so `label` is always the
- * accessible name. `native` uses a plain anchor, so leaving a signed-in shell
- * does a full page load and drops the portal or dashboard code.
- *
- * @param {object} props
- * @param {React.ComponentType} props.icon
- * @param {string} props.label - drawn from `sm` up, and the accessible name
- * @param {string} [props.href] - renders a link rather than a button
- * @param {boolean} [props.native] - a document load instead of a routed one
- * @param {'neutral'|'accent'} [props.tone]
- */
+// Below `sm` only the icon shows, so `label` is always the accessible name. `native` does a full
+// page load, so leaving a signed-in shell drops the portal or dashboard code.
 export default function ShellAction({
   icon: Icon,
   label,

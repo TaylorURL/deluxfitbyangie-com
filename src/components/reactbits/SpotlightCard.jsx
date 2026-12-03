@@ -1,11 +1,7 @@
 import { useCallback, useRef } from 'react'
 import { cn } from '@deluxfit/ds'
 
-/**
- * A card with a soft glow under the pointer. The pointer position goes straight
- * into a CSS variable, not React state, so mouse moves don't re-render. It uses
- * the system's normal card style.
- */
+// The pointer position goes straight into a CSS variable, not React state, so mouse moves don't re-render.
 const SpotlightCard = ({
   children,
   className = '',

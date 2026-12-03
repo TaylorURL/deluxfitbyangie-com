@@ -13,13 +13,8 @@ const SIGNUP_HREF = `/signup?next=${encodeURIComponent('/membership#sign-up')}`
 
 const STATUS = { idle: 'idle', working: 'working', success: 'success', error: 'error' }
 
-/**
- * Collects the basics, then sends the visitor to Stripe Checkout for the
- * subscription. If Stripe isn't set up, it records the interest and shows a
- * notice instead of faking a charge. The visitor must sign in first:
- * `stripe-webhook` opens access for the user that `create-checkout` attached,
- * so a payment made signed out would take the money and unlock nothing.
- */
+// The visitor must sign in first: `stripe-webhook` opens access for the user `create-checkout`
+// attached, so a payment made signed out would take the money and unlock nothing.
 export default function MembershipSignupForm() {
   const { membership, forms } = useContent()
   const copy = membership.signupForm
@@ -49,7 +44,7 @@ export default function MembershipSignupForm() {
     setErrorBody(null)
     try {
       const result = await startCheckout('membership')
-      if (result.status === 'redirecting') return // The browser is now going to Stripe.
+      if (result.status === 'redirecting') return
       // No redirect means Stripe isn't set up, so record the interest and say so
       // instead of confirming a subscription that doesn't exist.
       await submitForm('membership-signup', values)

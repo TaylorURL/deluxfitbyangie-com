@@ -35,9 +35,8 @@ export default function AuthShell({ children }) {
         </Container>
       </header>
 
-      {/* On desktop, the left five columns show a photo under the slogan, so
-          sign-in looks like part of the site. Phones get the card alone, so the
-          first field stays on screen. */}
+      {/* The desktop photo makes sign-in look like part of the site. Phones get the
+          card alone, so the first field stays on screen. */}
       <main className="flex flex-1">
         <div className="grid w-full lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <aside

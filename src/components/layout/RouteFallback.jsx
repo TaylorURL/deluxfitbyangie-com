@@ -1,16 +1,7 @@
 import { Container, Skeleton, cn } from '@deluxfit/ds'
 
-/**
- * The loading placeholder shown while a page's chunk downloads. It copies
- * PageHero's layout without the words, so the real page lands in the same
- * place instead of pushing content down. Only the hero is drawn, because the
- * rest differs by page.
- *
- * @param {object} props
- * @param {'wide'|'aside'} [props.hero] - the shape of the page's hero. The four
- *   service pages have a price tile beside the text, which puts the headline
- *   lower; without it the placeholder headline would sit far too high.
- */
+// Copies PageHero's layout without the words, so the real page lands in the same place.
+// `hero="aside"` adds the service pages' price tile, which puts the headline lower.
 const HEADLINE_LINE = 'h-[calc(clamp(2.25rem,7vw,4.5rem)*0.9)]'
 const STANDFIRST_LINE = 'h-7'
 

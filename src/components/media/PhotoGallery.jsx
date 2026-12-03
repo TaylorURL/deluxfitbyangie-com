@@ -1,13 +1,6 @@
 import { cn } from '@deluxfit/ds'
 import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
 
-/**
- * A masonry-style gallery of tall portraits and wide shots, with the same thin
- * border as FramedPhoto.
- *
- * @param {object} props
- * @param {Array<{src: string, alt: string, span?: ('regular'|'wide'|'tall'), objectPosition?: string}>} props.items
- */
 export default function PhotoGallery({ items, className }) {
   return (
     <div

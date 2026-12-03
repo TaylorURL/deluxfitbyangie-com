@@ -17,11 +17,8 @@ const ClickSpark = ({
   const startTimeRef = useRef(null)
   const wakeRef = useRef(null)
 
-  /*
-   * The canvas covers the viewport, not the whole page: sparks last under half a
-   * second at the click, and a page-sized canvas would use tens of megabytes and
-   * be redrawn each time the page grows.
-   */
+  // The canvas covers the viewport, not the page: a page-sized canvas would use tens of
+  // megabytes and be redrawn each time the page grows.
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -118,10 +115,8 @@ const ClickSpark = ({
     }
   }, [sparkColor, sparkSize, sparkRadius, duration, easeFunc, extraScale])
 
-  /*
-   * Listen on the wrapper instead of using an onClick prop, so screen readers
-   * don't treat this decorative div as something to click.
-   */
+  // Listen on the wrapper instead of using an onClick prop, so screen readers
+  // don't treat this decorative div as something to click.
   useEffect(() => {
     const surface = surfaceRef.current
     const canvas = canvasRef.current

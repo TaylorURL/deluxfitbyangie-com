@@ -16,9 +16,8 @@ export default function SiteShell({ children }) {
         {a11y.skipToContent}
       </a>
       <Header />
-      {/* At least a screen tall, so the footer always starts below the fold.
-          `flex-1` alone isn't enough, because on phones the footer is taller than
-          the screen. */}
+      {/* At least a screen tall, so the footer starts below the fold. `flex-1` alone isn't
+          enough, because on phones the footer is taller than the screen. */}
       <main id="main" tabIndex={-1} className="min-h-dvh flex-1 focus:outline-none">
         {children}
       </main>

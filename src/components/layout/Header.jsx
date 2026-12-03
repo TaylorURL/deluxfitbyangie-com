@@ -17,11 +17,8 @@ const PORTAL_HREF = '/portal'
 /** Staff-only backend. The link is gated on the signed-in role being 'staff'. */
 const ADMIN_HREF = '/admin'
 
-/**
- * The four main links. The three service pages aren't listed: picking one is a
- * single choice, so they sit together in the `programs` panel, where each
- * shows what sets it apart and its price.
- */
+// The service pages sit together in the `programs` panel instead, so each shows
+// what sets it apart and its price beside the others.
 const DESTINATIONS = [
   { key: 'about', href: '/about' },
   { key: 'programs', panel: true },
@@ -31,10 +28,7 @@ const DESTINATIONS = [
 
 const PANEL_SERVICES = ['membership', 'coaching', 'singleSession', 'liveProgram']
 
-/**
- * Whether anything has scrolled under the bar. Read from a motion value, not a
- * scroll listener, so React only hears about it when the value flips.
- */
+// Read from a motion value, not a scroll listener, so React only hears about it when the value flips.
 function useScrolled(threshold = 12) {
   const { scrollY } = useScroll()
   const [scrolled, setScrolled] = useState(() =>
@@ -47,11 +41,8 @@ function useScrolled(threshold = 12) {
   return scrolled
 }
 
-/**
- * Body scroll lock that works on iOS. `overflow: hidden` doesn't stop momentum
- * scrolling on mobile Safari and can jump the page to the top on close, so the
- * body is pinned with `position: fixed` and a negative top offset.
- */
+// On iOS, `overflow: hidden` doesn't stop momentum scrolling and can jump the page to the top
+// on close, so the body is pinned with `position: fixed` and a negative top offset.
 function useBodyScrollLock(locked) {
   const scrollYRef = useRef(0)
   useEffect(() => {
@@ -188,8 +179,6 @@ export default function Header() {
 
   return (
     <>
-      {/* A floating pill. Below `lg` it holds only the wordmark; the links and
-          main action move to a bar at the bottom of the screen. */}
       {/* Dim the page behind the open panel, so its text doesn't compete with the menu. */}
       <div
         aria-hidden="true"
@@ -211,9 +200,8 @@ export default function Header() {
           onMouseLeave={() => setPanelOpen(false)}
           className={cn(
             'pointer-events-auto w-auto max-w-full overflow-hidden rounded-df-xl transition-[background-color,box-shadow] duration-df-base ease-df-out',
-            // At the top of the page the bar has no background. Once anything scrolls
-            // under it, it gets one, and with the panel open it is fully solid so page
-            // text doesn't show through the menu.
+            // With the panel open the bar is fully solid, so page text doesn't show
+            // through the menu.
             scrolled
               ? 'bg-df-glass-fill shadow-df-lg [-webkit-backdrop-filter:blur(20px)] [backdrop-filter:blur(20px)]'
               : 'bg-transparent',
@@ -291,10 +279,8 @@ export default function Header() {
             </div>
           </div>
 
-          {/* The panel grows inside the bar itself. It stays in the page even when
-              closed, so the id in aria-controls always exists. It opens with a grid
-              row going from 0fr to 1fr, a CSS transition that still finishes in a
-              throttled background tab. */}
+          {/* Stays in the page when closed, so the id in aria-controls always exists. A CSS
+              grid-row transition still finishes in a throttled background tab. */}
           <div
             id="programs-panel"
             className={cn(
@@ -361,11 +347,8 @@ export default function Header() {
   )
 }
 
-/**
- * The menu slides up from the edge its button is on, so every row is in thumb
- * reach. It scrolls inside the visible viewport, so the last row isn't hidden
- * under the browser's own toolbar.
- */
+// Slides up from the bottom so every row is in thumb reach, and scrolls inside the
+// visible viewport so the last row isn't under the browser's own toolbar.
 function MobileNav({ open, onClose, nav, services, header, brand, isStaff, isActive }) {
   // Once opened, the sheet stays in the page, so the trigger's id points at it.
   // `hidden` closes it, after the slide-out finishes.
@@ -392,9 +375,8 @@ function MobileNav({ open, onClose, nav, services, header, brand, isStaff, isAct
           open ? 'opacity-100' : 'pointer-events-none opacity-0'
         )}
       />
-      {/* Animated with a CSS transition, not the motion library: a throttled
-          background tab stops animation frames, which would leave the sheet stuck
-          halfway. CSS transitions always finish. */}
+      {/* A CSS transition, not the motion library: a throttled background tab stops
+          animation frames, which would leave the sheet stuck halfway. */}
       <div
         id="site-navigation"
         role="dialog"
