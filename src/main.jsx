@@ -4,7 +4,7 @@ import { MotionConfig } from 'framer-motion'
 import './styles/index.css'
 import App from './App'
 import { LanguageProvider } from './i18n'
-import AuthProvider from './context/auth/AuthContext'
+import { AuthProvider } from './context/auth/AuthContext'
 import AppErrorBoundary from '@/components/layout/AppErrorBoundary'
 import ClickSparkLayer from '@/components/effects/ClickSparkLayer'
 

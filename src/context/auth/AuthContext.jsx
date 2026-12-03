@@ -92,7 +92,7 @@ function hasAccountToResolve() {
  * announced. Role and privilege changes never go through this provider; they
  * live in the `invite-user` edge function.
  */
-export default function AuthProvider({ children }) {
+export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [user, setUser] = useState(null)
   const [profile, setProfile] = useState(null)
