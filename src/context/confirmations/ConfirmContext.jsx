@@ -3,12 +3,8 @@ import { createPortal } from 'react-dom'
 import { AlertTriangle } from 'lucide-react'
 import { Button, Panel, cn } from '@deluxfit/ds'
 
-/**
- * The app's own confirm dialog for destructive actions, used instead of
- * `window.confirm` so the dangerous button is labelled clearly. The safe
- * button has focus when it opens and Escape picks it, so the quickest
- * response changes nothing.
- */
+// Used instead of `window.confirm` so the dangerous button is labelled clearly. The safe
+// button has focus and Escape picks it, so the quickest response changes nothing.
 export const ConfirmContext = createContext(null)
 
 export function ConfirmProvider({ children }) {

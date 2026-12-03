@@ -3,11 +3,8 @@ import { importChunk } from '@/services/routes/ChunkService'
 
 export const AuthContext = createContext(null)
 
-/*
- * The Supabase client is loaded on demand, not imported, so its 57KB SDK stays
- * out of the first-load bundle of pages with no account. The promise is cached
- * and shared by every caller.
- */
+// Loaded on demand, not imported, so the 57KB Supabase SDK stays out of the first load
+// on pages with no account. Every caller shares one cached promise.
 let clientPromise = null
 const clientWaiters = []
 
@@ -26,10 +23,8 @@ function client() {
   return clientPromise
 }
 
-/*
- * Every auth event starts with a call below asking for the client, so a
- * listener added before that first call can't miss one.
- */
+// Every auth event starts with a call asking for the client, so a listener
+// added before that first call can't miss one.
 function onClientRequested(notify) {
   if (clientPromise) {
     notify()
@@ -44,11 +39,8 @@ function onClientRequested(notify) {
 
 const AUTH_STORAGE_KEY = 'deluxfit:auth'
 
-/*
- * Whether this visit has an account to check: a stored session, or a token or
- * code in the URL from an auth email. Without either, the visitor is signed
- * out, and the SDK isn't loaded until something needs it.
- */
+// A stored session, or a token or code in the URL from an auth email. Without either the
+// visitor is signed out, and the SDK isn't loaded until something needs it.
 function hasAccountToResolve() {
   if (typeof window === 'undefined') return true
   const { hash, search } = window.location
@@ -62,13 +54,8 @@ function hasAccountToResolve() {
   }
 }
 
-/**
- * Identity comes from getUser(), which asks the auth server, on mount and on
- * every auth event. getSession() only reads browser storage, so nothing about
- * access is taken from it. The profile (id, role, full_name, email) loads when
- * the user id changes, under `profiles_select_own`, so the database decides the
- * role. Role changes go through the `invite-user` edge function, never here.
- */
+// Identity comes from getUser(), which asks the auth server. getSession() only reads browser
+// storage, so access is never decided from it. The role comes from the database's profile row.
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [user, setUser] = useState(null)
@@ -111,9 +98,8 @@ export function AuthProvider({ children }) {
           }).data
         })
         .catch(() => {
-          // The SDK couldn't load, so treat the visitor as signed out. Leaving `loading`
-          // set would keep the header and portal spinning for the whole visit. Nothing
-          // here grants access, and a signed-in user gets their session back on reload.
+          // The SDK couldn't load: treat the visitor as signed out, or the header and portal
+          // spin all visit. Nothing here grants access; a reload brings the session back.
           if (!active) return
           setSession(null)
           setUser(null)
@@ -188,11 +174,8 @@ export function AuthProvider({ children }) {
     if (error) throw error
   }, [])
 
-  /**
-   * Public signup only ever creates a `client`: the `role` column defaults to
-   * `'client'` and the `handle_new_user()` trigger turns unknown roles into
-   * `'client'`. Staff are created through the `invite-user` edge function.
-   */
+  // Public signup only ever makes a client: the database turns any other role into 'client'.
+  // Staff are created through the `invite-user` edge function.
   const signUp = useCallback(async ({ email, password, fullName }) => {
     const supabase = await client()
     const { data, error } = await supabase.auth.signUp({
@@ -209,10 +192,7 @@ export function AuthProvider({ children }) {
     await supabase.auth.signOut()
   }, [])
 
-  /**
-   * Send a password-reset email. Its link opens `/update-password`, where the
-   * user sets a new password.
-   */
+  // The email's link opens `/update-password`, where the user sets a new password.
   const requestPasswordReset = useCallback(async ({ email }) => {
     const origin = typeof window !== 'undefined' ? window.location.origin : ''
     const supabase = await client()

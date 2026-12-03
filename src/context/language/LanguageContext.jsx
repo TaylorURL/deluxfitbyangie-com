@@ -10,10 +10,7 @@ import {
 
 const STORAGE_KEY = 'deluxfit:locale'
 
-/**
- * The starting language: the saved choice, then the browser's language, then
- * English. Returns the default when window or navigator is missing.
- */
+// The saved choice, then the browser's language, then English.
 function detectInitialLocale() {
   if (typeof window === 'undefined') return DEFAULT_LOCALE
 
@@ -39,9 +36,8 @@ function detectInitialLocale() {
 
 const INITIAL_LOCALE = detectInitialLocale()
 
-// Start loading a non-default language as soon as this file runs, not when the
-// provider mounts, so it loads alongside the rest of startup. The effects below
-// handle the result, so a failure here is ignored.
+// Start loading a non-default language when this file runs, not when the provider mounts, so it
+// loads alongside the rest of startup. The effects below handle a failure, so it is ignored here.
 if (INITIAL_LOCALE !== DEFAULT_LOCALE) loadContent(INITIAL_LOCALE).catch(() => {})
 
 export const LanguageContext = createContext(null)
@@ -50,10 +46,8 @@ export function LanguageProvider({ children }) {
   const [locale, setLocaleState] = useState(INITIAL_LOCALE)
   const [content, setContent] = useState(() => loadedContent(locale))
 
-  /*
-   * The language and its content change together, only once the content has
-   * loaded, so no page shows one language labelled as another.
-   */
+  // The language and its content change together, once the content has loaded,
+  // so no page shows one language labelled as another.
   useEffect(() => {
     if (content) return
     let active = true
@@ -64,12 +58,8 @@ export function LanguageProvider({ children }) {
         if (active) setContent(next)
       })
       .catch(() => {
-        /*
-         * The reload happens only once per visit, so after that the content can stay
-         * missing and the page blank. Errors from a rejected promise don't reach the
-         * error boundary. So fall back to English, which is always loaded, and switch
-         * the language with it so nothing is mislabelled.
-         */
+        // The reload happens once per visit, and this error never reaches the error boundary,
+        // so fall back to English, which is always loaded, rather than leave the page blank.
         if (!active) return
         setContent(loadedContent(DEFAULT_LOCALE))
         setLocaleState(DEFAULT_LOCALE)
