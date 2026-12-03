@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '@/auth/useAuth'
-import { previewContent, previewEntitlements } from './preview'
+import { previewContent, previewEntitlements } from '../utils/portal/PreviewUtility'
 import {
   deriveEntitlements,
   getBookings,
