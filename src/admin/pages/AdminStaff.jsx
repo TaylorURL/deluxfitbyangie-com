@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Loader2, Send } from 'lucide-react'
 import { Button, Field, Input, Panel, Select } from '@deluxfit/ds'
-import { inviteUser } from '@/lib/api/inviteApi'
+import { inviteUser } from '@/services/invites/InviteService'
 import { listStaff } from '@/services/admin/AdminService'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 import {
