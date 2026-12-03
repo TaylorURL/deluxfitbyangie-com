@@ -22,7 +22,7 @@ export const LOCALES = {
 
 const LOADERS = {
   en: () => Promise.resolve(en),
-  es: () => import('./content/es').then(module => module.default),
+  es: () => import('../constants/language/SpanishContentConstants').then(module => module.default),
 }
 
 const resolved = { en }

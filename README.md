@@ -31,7 +31,7 @@ Staff can see the whole library, which makes it useless for checking what a memb
 
 - There's no router library. `src/constants/routes/RouteConstants.js` is an exact-match path table, and the same list writes `sitemap.xml`.
 - `?next=` after sign-in is only followed if it's on this site and the role can use it. `//host` is refused.
-- Spanish is its own content tree in `src/i18n/content/es.js`, loaded on demand. English ships in the entry bundle.
+- Spanish is its own content tree in `src/constants/language/SpanishContentConstants.js`, loaded on demand. English ships in the entry bundle.
 - `scripts/first-screen.js` writes the home hero into the served HTML so it draws before the bundle lands. Other routes and Spanish get the bare root rather than a flash of the wrong page.
 - WebGL backgrounds draw a single frame on a software renderer.
 - UI components come from `packages/deluxfit-design-system`, used from source with no build step.
