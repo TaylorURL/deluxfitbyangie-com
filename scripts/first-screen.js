@@ -1,8 +1,5 @@
-/*
- * Writes the home page's first screen into the served HTML so it shows before the bundle runs.
- * It lives in a template and runs only on the English home page, so other pages fetch none of its images.
- * The markup mirrors HomeView.jsx's hero; change both together or the app lands a few pixels off.
- */
+// Writes the English home page's first screen into a template in the served HTML, so it shows before the bundle runs.
+// The markup mirrors HomeView.jsx's hero; change both together or the app lands a few pixels off.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import Beasties from 'beasties'
@@ -70,10 +67,8 @@ const guard = `<script>(function(){try{var p=location.pathname.replace(/\\/+$/,"
 /* Clones the template into the root as soon as it is parsed, so the first frame shows it. */
 const insert = `<script>(function(){try{if(document.documentElement.classList.contains("df-no-first-screen"))return;var t=document.getElementById("df-first-screen-source");var r=document.getElementById("root");if(t&&r)r.appendChild(t.content.cloneNode(true))}catch(e){}})()</script>`
 
-/*
- * The shell's hero is the one image the app does not render, so it copies ImageUtility.js's retry
- * as an onerror attribute and reports only if the image never loads.
- */
+/* The app does not render the shell's hero image, so this copies ImageUtility.js's retry as an onerror
+   attribute and reports only if the image never loads. */
 const photoGuard =
   `<script>(function(){` +
   `var DELAYS=[350,1400,5000,15000];var waiting=[];var watching=false;` +
@@ -148,10 +143,8 @@ const boot =
   `    }))</script>\n`
 html = html.replace(tag, boot)
 
-/*
- * Inlines the rules the shell needs so the first frame does not wait on the stylesheet.
- * Rules on data- and aria- attributes and the font faces go too, since nothing in the build matches them yet.
- */
+/* Inlines the shell's rules so the first frame does not wait on the stylesheet. Rules on data- and aria-
+   attributes and the font faces go too, since nothing in the build matches them yet. */
 const inlined = await new Beasties({
   path: distDir,
   publicPath: '/',
@@ -165,10 +158,8 @@ const inlined = await new Beasties({
   logLevel: 'silent',
 }).process(html)
 
-/*
- * A failed stylesheet retries once, then reads the current document for the new hashed name instead of
- * reloading, since the one reload per visit may already be spent. It reports only when that runs out.
- */
+/* A failed stylesheet retries once, then reads the current document for the new hashed name instead of
+   reloading, since the one reload per visit may already be spent. */
 const sheetGuard =
   `<script>window.__dfStylesheetGone=(function(){` +
   `var asks={};var reading={};var filed={};` +

@@ -1,15 +1,6 @@
 #!/usr/bin/env python3
-"""Resize every raster in `public` and write the table the components read.
-
-Run after adding or replacing a photo:
-
-    python3 scripts/images.py
-
-Each 1600px source is saved beside itself at the widths in `PHOTO_WIDTHS`
-(or `LOGO_WIDTHS`) as `<name>-<width>.webp`. The table in
-`src/utils/images/ImageUtility.js` is rebuilt from what is on disk, so no photo
-can name sizes it does not have.
-"""
+"""Run after adding or replacing a photo. Saves smaller copies beside each source and rebuilds the size
+table in src/utils/images/ImageUtility.js from what is on disk, so no photo names a size it lacks."""
 
 from __future__ import annotations
 
