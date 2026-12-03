@@ -10,7 +10,7 @@ import {
 } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import { imageArrived, imageBox, imageSrcSet, recoverImage } from '@/utils/images/ImageUtility'
-import { Link } from '@/router'
+import { Link } from '@/components/routing/Link'
 import PageHero from '@/components/sections/PageHero'
 import PhotoBand from '@/components/media/PhotoBand'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'

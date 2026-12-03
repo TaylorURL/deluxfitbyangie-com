@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Button, Container, SectionEyebrow, SplitHeading } from '@deluxfit/ds'
-import { Link } from '@/router'
+import { Link } from '@/components/routing/Link'
 import AnimatedBackdrop from '@/components/effects/AnimatedBackdrop'
 
 /**

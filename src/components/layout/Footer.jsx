@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Button, Container, SplitHeading, cn } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
-import { Link } from '@/router'
+import { Link } from '@/components/routing/Link'
 import BrandLogo from './BrandLogo'
 import LanguageSwitcher from './LanguageSwitcher'
 import SocialLinks from './SocialLinks'

@@ -6,7 +6,7 @@ import { useAuth } from '@/hooks/auth/useAuth'
 import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'
 import { nextIsAllowedForRole } from '@/utils/auth/RoleUtility'
-import { useLocation } from '@/router'
+import { useLocation } from '@/hooks/routing/useLocation'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
 export default function Signup() {

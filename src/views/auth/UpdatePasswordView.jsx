@@ -5,7 +5,7 @@ import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import AuthShell from '@/components/auth/AuthShell'
 import AuthCard from '@/components/auth/AuthCard'
-import { useLocation } from '@/router'
+import { useLocation } from '@/hooks/routing/useLocation'
 import { roleLandingPath } from '@/utils/auth/RoleUtility'
 import { FormError, FormSuccess } from '@/components/forms/FormFeedback'
 
