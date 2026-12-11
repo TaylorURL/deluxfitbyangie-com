@@ -499,9 +499,9 @@
         var SRC = 'https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker'
         var SITE = 'sa_e65b4412338d559454807a3c2fd2b362'
         var asks = 0
-        function held(why) {
+        function held(what) {
           if (window.__reporter && window.__reporter.hold)
-            window.__reporter.hold('tag', 'No answer from ' + SRC + ', ' + why)
+            window.__reporter.hold('tag', what + ': ' + SRC)
         }
         // The wording the collector groups this fault under, unchanged.
         function file() {
@@ -522,28 +522,68 @@
           tag.src = SRC
           document.head.appendChild(tag)
         }
-        // After two refused asks a plain opaque request decides. It answers for any status there
-        // is, so anything back means the address is reachable and the script still would not run -
-        // this site's own fault, filed. Nothing back at all is this browser or network refusing
-        // the host, which nothing here can change, so it is held for the live console instead.
+        // Asked the way a script is asked for, so a client that allows a request for data from this
+        // host and refuses a request for code from it answers these two differently. A preload is a
+        // hint the reporter ignores by design, so this ask reports nothing of its own. A refusal
+        // comes back at once; an address that answers nothing here has already answered the request
+        // above, so a silent probe is read as permitted rather than left undecided.
+        function permitted(decide) {
+          var settled = false
+          var probe = document.createElement('link')
+          function done(yes) {
+            if (settled) return
+            settled = true
+            if (probe.parentNode) probe.parentNode.removeChild(probe)
+            decide(yes)
+          }
+          probe.rel = 'preload'
+          probe.as = 'script'
+          probe.addEventListener('load', function () {
+            done(true)
+          })
+          probe.addEventListener('error', function () {
+            done(false)
+          })
+          window.setTimeout(function () {
+            done(true)
+          }, 4000)
+          probe.href = SRC
+          document.head.appendChild(probe)
+        }
+        // After two refused asks the address is asked twice more. The first ask's status is
+        // readable: a status that is not ok is the endpoint failing every visitor, and it is filed.
+        // An ok status leaves the question of whether this client allows a script from the host at
+        // all, which the second ask settles in the same terms the refused asks were made in -
+        // refused there is this browser or network, which nothing here can change, so it is held for
+        // the live console, and allowed there is the site's own fault and is filed. Nothing coming
+        // back to the first ask is the host unreachable from here, and is held.
         function lost() {
           if (asks < 2) {
             ask()
             return
           }
-          var plain = null
+          var reply = null
           try {
             if (window.__reporter && window.__reporter.plain)
-              plain = window.__reporter.plain(SRC, { mode: 'no-cors', cache: 'no-store' })
+              reply = window.__reporter.plain(SRC, { cache: 'no-store' })
           } catch (ignored) {
-            plain = null
+            reply = null
           }
-          if (!plain || typeof plain.then !== 'function') {
+          if (!reply || typeof reply.then !== 'function') {
             file()
             return
           }
-          plain.then(file, function () {
-            held('refused on every ask, including a plain one that never got an answer')
+          reply.then(function (response) {
+            if (!response || !response.ok) {
+              file()
+              return
+            }
+            permitted(function (yes) {
+              if (yes) file()
+              else held('The address answers, but this browser will not take a script from it')
+            })
+          }, function () {
+            held('No answer on any ask, including one whose status would have been readable')
           })
         }
         addEventListener('load', ask)
