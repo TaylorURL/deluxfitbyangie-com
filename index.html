@@ -293,10 +293,19 @@
           if (held.length < 50)
             held.push({ kind: kind, message: String(message), stack: String(stack || '') })
         }
+        // Captured before the wrapper below replaces it: a plain request made to decide whether
+        // an address answers at all must not be filed as a fault of its own.
+        var nativeFetch = window.fetch
         window.__reporter = {
           held: held,
           replay: function () {
             return held.slice()
+          },
+          hold: hold,
+          file: report,
+          plain: function (url, init) {
+            if (!nativeFetch) return null
+            return nativeFetch.call(window, url, init)
           },
         }
         function report(kind, message, stack) {
@@ -392,11 +401,13 @@
                   return
                 }
                 // The deferred stylesheet retries in its own onerror (scripts/first-screen.js) and reports only
-                // when that runs out, so a single failed ask is held, not filed.
+                // when that runs out, so a single failed ask is held, not filed. The measurement
+                // script marked data-tracker does the same in its own handler below.
                 var recovers =
-                  tag === 'link' &&
-                  rel === 'stylesheet' &&
-                  event.target.hasAttribute('data-df-recovers')
+                  (tag === 'link' &&
+                    rel === 'stylesheet' &&
+                    event.target.hasAttribute('data-df-recovers')) ||
+                  (tag === 'script' && event.target.hasAttribute('data-tracker'))
                 if (recovers) {
                   hold('resource', 'Failed to load ' + tag + ': ' + where + ' (asking again)')
                   return
@@ -484,14 +495,59 @@
     <!-- The site key is public by design; the collector accepts it only from this site's origins.
          Appended after load so it does not compete with the first paint. -->
     <script>
-      addEventListener('load', function () {
-        var tracker = document.createElement('script')
-        tracker.src = 'https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker'
-        tracker.dataset.site = 'sa_e65b4412338d559454807a3c2fd2b362'
-        tracker.crossOrigin = 'anonymous'
-        tracker.async = true
-        document.head.appendChild(tracker)
-      })
+      ;(function () {
+        var SRC = 'https://gujgtjqqurildqurpffh.supabase.co/functions/v1/analytics-tracker'
+        var SITE = 'sa_e65b4412338d559454807a3c2fd2b362'
+        var asks = 0
+        function held(why) {
+          if (window.__reporter && window.__reporter.hold)
+            window.__reporter.hold('tag', 'No answer from ' + SRC + ', ' + why)
+        }
+        // The wording the collector groups this fault under, unchanged.
+        function file() {
+          if (window.__reporter && window.__reporter.file)
+            window.__reporter.file('resource', 'Failed to load script: ' + SRC)
+        }
+        function ask() {
+          asks += 1
+          var tag = document.createElement('script')
+          tag.async = true
+          tag.dataset.site = SITE
+          // Marked so the reporter holds each refused ask; this handler files the last one.
+          tag.setAttribute('data-tracker', '')
+          // CORS on the first ask so a throw inside the measurement script names its own file.
+          // The second ask drops it, for a proxy that serves the script but not the CORS ask.
+          if (asks === 1) tag.crossOrigin = 'anonymous'
+          tag.addEventListener('error', lost)
+          tag.src = SRC
+          document.head.appendChild(tag)
+        }
+        // After two refused asks a plain opaque request decides. It answers for any status there
+        // is, so anything back means the address is reachable and the script still would not run -
+        // this site's own fault, filed. Nothing back at all is this browser or network refusing
+        // the host, which nothing here can change, so it is held for the live console instead.
+        function lost() {
+          if (asks < 2) {
+            ask()
+            return
+          }
+          var plain = null
+          try {
+            if (window.__reporter && window.__reporter.plain)
+              plain = window.__reporter.plain(SRC, { mode: 'no-cors', cache: 'no-store' })
+          } catch (ignored) {
+            plain = null
+          }
+          if (!plain || typeof plain.then !== 'function') {
+            file()
+            return
+          }
+          plain.then(file, function () {
+            held('refused on every ask, including a plain one that never got an answer')
+          })
+        }
+        addEventListener('load', ask)
+      })()
     </script>
   </head>
   <body>
