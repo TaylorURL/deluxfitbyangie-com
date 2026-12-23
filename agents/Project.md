@@ -1,6 +1,6 @@
 # DeluxFit
 
-One Vite build serves three things: the public site, the client portal at `/portal`, and the coach dashboard at `/admin`. Clients buy a membership or training, then sign in to see their plan, nutrition, progress, bookings and a message thread with the coach. Supabase handles auth, Postgres, private storage and the backend.
+One Vite build serves three things: the public site, the client portal at `/portal`, and the coach dashboard at `/admin`. Clients buy a membership or book training, then sign in to see their plan, nutrition, progress, bookings and a message thread with the coach. Supabase handles auth, Postgres, private storage and the backend.
 
 ## Commands
 
