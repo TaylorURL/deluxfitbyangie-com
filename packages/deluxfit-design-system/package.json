@@ -12,8 +12,7 @@
   "exports": {
     ".": "./index.js",
     "./styles/tokens.css": "./src/styles/tokens.css",
-    "./tailwind-preset": "./tailwind-preset.cjs",
-    "./tailwind-preset.cjs": "./tailwind-preset.cjs"
+    "./tailwind-preset": "./TailwindPresetConfig.cjs"
   },
   "peerDependencies": {
     "@radix-ui/react-slot": ">=1",

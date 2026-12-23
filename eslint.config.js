@@ -79,7 +79,7 @@ export default defineConfig([
   },
   {
     files: [
-      '**/tailwind-preset.cjs',
+      '**/TailwindPresetConfig.cjs',
       '**/postcss.config.js',
       '**/tailwind.config.js',
       '**/vite.config.js',

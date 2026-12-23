@@ -1,5 +1,5 @@
 export default {
-  presets: [require('./packages/deluxfit-design-system/tailwind-preset.cjs')],
+  presets: [require('./packages/deluxfit-design-system/TailwindPresetConfig.cjs')],
   content: [
     './index.html',
     './src/**/*.{js,jsx}',

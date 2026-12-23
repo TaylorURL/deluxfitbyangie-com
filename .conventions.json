@@ -3,11 +3,14 @@
     "src",
     "packages/deluxfit-design-system/src",
     "supabase/functions",
-    "api"
+    "api",
+    "packages/deluxfit-design-system"
   ],
   "entry": [
     "src/main.jsx",
-    "src/App.jsx"
+    "src/App.jsx",
+    "packages/deluxfit-design-system/index.js",
+    "packages/deluxfit-design-system/TailwindPresetConfig.cjs"
   ],
   "acronyms": [
     "SEO",

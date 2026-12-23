@@ -9,7 +9,7 @@
   - Values that don't change with the color theme (radii, motion, elevation, header height, layering) sit on `:root`.
   - Colors are set per theme, so `data-theme="dark|light|gray"` on any element changes every color below it.
   - `.df-root` holds the dark colors and the base element styles.
-- `tailwind-preset.cjs` turns those variables into `df-*` Tailwind classes, plus a fixed `red-*` / `brand-*` crimson scale. The app's `tailwind.config.js` builds on it. Read the stylesheet and the preset for the full token list.
+- `TailwindPresetConfig.cjs` turns those variables into `df-*` Tailwind classes, plus a fixed `red-*` / `brand-*` crimson scale. The app's `tailwind.config.js` builds on it. Read the stylesheet and the preset for the full token list.
 - To stress a word in a headline, use the accent color in the same font at the same size. Never switch to an italic serif: two fonts at two widths won't sit on one line.
 - Raised surfaces show a ring first: every shadow starts with a thin line in the surface's own border color, then adds soft shadows. Buttons get a tight contact shadow, never a colored glow.
 - Use the brand red for only three things: the filled button, the band across the recommended pricing tier, and the one focus card on the dashboard.
