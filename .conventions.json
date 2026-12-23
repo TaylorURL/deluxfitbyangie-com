@@ -20,6 +20,7 @@
     "Taylor",
     "Angie"
   ],
+  "business": "DeluxFit by Angie",
   "keep": [
     "api",
     "supabase/functions/_shared",
