@@ -1,0 +1,50 @@
+project_id = "wmqwcnpiewfujmxaivvy"
+
+# verify_jwt decides whether Supabase turns away a request without a valid token before the function runs.
+[functions.coach-message]
+verify_jwt = false
+
+[functions.create-booking]
+verify_jwt = true
+
+[functions.create-checkout]
+verify_jwt = true
+
+[functions.invite-user]
+verify_jwt = true
+
+[functions.log-progress]
+verify_jwt = true
+
+[functions.promo-codes]
+verify_jwt = false
+
+[functions.send-message]
+verify_jwt = true
+
+[functions.signed-url]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.update-booking]
+verify_jwt = false
+
+[functions.update-membership]
+verify_jwt = false
+
+[functions.upload-media]
+verify_jwt = false
+
+[functions.upsert-availability]
+verify_jwt = false
+
+[functions.upsert-content]
+verify_jwt = false
+
+[functions.upsert-nutrition]
+verify_jwt = false
+
+[functions.upsert-plan]
+verify_jwt = false
