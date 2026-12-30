@@ -4,7 +4,7 @@
 
 ## Rules
 
-- Each folder name is the function's live URL. Merging to `main` does not deploy functions, and Stripe's dashboard holds the `stripe-webhook` URL. So never rename a function folder: the live front end would call a function that doesn't exist until someone deploys by hand.
+- Each folder name is the function's live URL. Stripe's dashboard holds the `stripe-webhook` URL, so never rename a function folder.
 - Each function is a `Deno.serve` handler that:
   1. answers the `OPTIONS` CORS preflight,
   2. creates a service-role client (this bypasses RLS),
@@ -19,20 +19,9 @@
 
 ## Deploy and run
 
+A merge to `main` deploys each function that changed. `supabase/config.toml` holds each one's `verify_jwt`, and a new function needs its entry there. Stripe calls `stripe-webhook` without a token, so JWT checking is off for it.
+
 ```bash
-supabase link --project-ref wmqwcnpiewfujmxaivvy
-
-for fn in create-booking send-message log-progress signed-url invite-user \
-          create-checkout upsert-plan upsert-nutrition upsert-content \
-          upsert-availability promo-codes \
-          upload-media coach-message update-membership update-booking; do
-  supabase functions deploy "$fn"
-done
-
-# Stripe calls the webhook without a JWT, so JWT checking is off for it.
-supabase functions deploy stripe-webhook --no-verify-jwt
-
-# Run locally
 supabase functions serve --env-file supabase/functions/.env.local
 ```
 
