@@ -1,7 +1,8 @@
-// POST { id?, userId, title, summary?, status?, content?, delete? }, staff only.
-// `content` is any JSON, such as { weeks: [...] }.
+// POST { id?, previous?, userId, title, summary?, status?, content?, delete? }, staff only. `content` is any
+// JSON, such as { weeks: [...] }. `previous` is the row the editor loaded; a save over a newer one is refused.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { refusalByContent, updateUnchanged } from '../_shared/services/rows/RowConflictService.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 Deno.serve(async req => {
@@ -19,6 +20,7 @@ Deno.serve(async req => {
     summary?: string
     status?: string
     content?: unknown
+    previous?: Record<string, unknown>
     delete?: boolean
   }
   try {
@@ -45,11 +47,22 @@ Deno.serve(async req => {
     content: payload.content ?? {},
   }
 
-  const query = payload.id
-    ? supabase.from('plans').update(row).eq('id', payload.id).select().single()
-    : supabase.from('plans').insert(row).select().single()
+  if (payload.id) {
+    const { id, previous } = payload
+    const refusal = previous && (await refusalByContent(supabase, 'plans', id, row, previous))
+    if (refusal) return json({ ok: false, error: refusal.error }, refusal.status)
+    // `summary` and `content` are too long for a filter, so a save that lands between the check above and
+    // this update is caught only when it changed the title or the status.
+    const loaded =
+      previous && 'title' in previous && 'status' in previous
+        ? { title: previous.title, status: previous.status }
+        : {}
+    const saved = await updateUnchanged(supabase, 'plans', id, row, loaded)
+    if (!saved.data) return json({ ok: false, error: saved.error }, saved.status)
+    return json({ ok: true, plan: saved.data }, 200)
+  }
 
-  const { data, error } = await query
+  const { data, error } = await supabase.from('plans').insert(row).select().single()
   if (error) return json({ ok: false, error: error.message }, 400)
   return json({ ok: true, plan: data }, 200)
 })

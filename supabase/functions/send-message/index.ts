@@ -3,6 +3,13 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { conversationIdFor } from '../_shared/services/conversations/ConversationService.ts'
+
+function isOwnPath(path: unknown, userId: string): boolean {
+  if (typeof path !== 'string') return false
+  const [folder, ...rest] = path.split('/')
+  return folder === userId && rest.length > 0 && !rest.some(part => ['', '.', '..'].includes(part))
+}
 
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') {
@@ -41,32 +48,18 @@ Deno.serve(async req => {
     return json({ ok: false, error: 'Message body or attachment required' }, 400)
   }
 
-  // Upsert the conversation (user_id is unique). Use the existing one if present.
-  let conversationId: string | undefined
-  const { data: existing } = await supabase
-    .from('conversations')
-    .select('id')
-    .eq('user_id', userId)
-    .maybeSingle()
-
-  if (existing) {
-    conversationId = existing.id
-  } else {
-    const { data: created, error: convError } = await supabase
-      .from('conversations')
-      .insert({ user_id: userId })
-      .select('id')
-      .single()
-    if (convError || !created) {
-      return json({ ok: false, error: convError?.message ?? 'Failed to create conversation' }, 400)
-    }
-    conversationId = created.id
+  // Files are uploaded to the sender's own `<user id>/` folder.
+  if (attachmentPath && !isOwnPath(attachmentPath, userId)) {
+    return json({ ok: false, error: 'Invalid attachment' }, 400)
   }
+
+  const conversation = await conversationIdFor(supabase, userId)
+  if (conversation.error) return json({ ok: false, error: conversation.error }, 400)
 
   const { data: message, error: msgError } = await supabase
     .from('messages')
     .insert({
-      conversation_id: conversationId,
+      conversation_id: conversation.id,
       sender: 'client',
       body: body ?? null,
       attachment_path: attachmentPath ?? null,

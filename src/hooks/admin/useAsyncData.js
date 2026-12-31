@@ -1,39 +1,33 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLatestCall } from '@/hooks/state/useLatestCall'
 
 // Runs `loader` when `deps` change. Returns { data, loading, error, reload }; `data` stays
 // `initial` while loading and after a failure.
 export function useAsyncData(loader, deps, initial = null) {
-  const [state, setState] = useState({ data: initial, loading: true, error: null })
+  const [blank] = useState(initial)
+  const [state, setState] = useState({ data: blank, loading: true, error: null })
+  const startLoad = useLatestCall()
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const run = useCallback(loader, deps)
+  // A save that ends after `deps` changed still calls `reload`, which must load the current `deps`.
+  const loaderRef = useRef(loader)
+  loaderRef.current = loader
 
   const load = useCallback(async () => {
+    const isLatest = startLoad()
     setState(prev => ({ ...prev, loading: true, error: null }))
     try {
-      const data = await run()
-      setState({ data, loading: false, error: null })
+      const data = await loaderRef.current()
+      if (isLatest()) setState({ data, loading: false, error: null })
     } catch (error) {
-      setState({ data: initial, loading: false, error: error?.message || 'Failed to load.' })
+      if (!isLatest()) return
+      setState({ data: blank, loading: false, error: error?.message || 'Failed to load.' })
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [run])
+  }, [blank, startLoad])
 
   useEffect(() => {
-    let active = true
-    setState(prev => ({ ...prev, loading: true, error: null }))
-    run()
-      .then(data => active && setState({ data, loading: false, error: null }))
-      .catch(
-        error =>
-          active &&
-          setState({ data: initial, loading: false, error: error?.message || 'Failed to load.' })
-      )
-    return () => {
-      active = false
-    }
+    load()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [run])
+  }, deps)
 
   return { ...state, reload: load }
 }

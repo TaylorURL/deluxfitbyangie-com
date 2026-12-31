@@ -2,6 +2,7 @@
 // the private `library-media` bucket (sent by `upload-media`); clients open them through `signed-url`.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { conversationIdFor } from '../_shared/services/conversations/ConversationService.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 Deno.serve(async req => {
@@ -32,31 +33,13 @@ Deno.serve(async req => {
   const attachmentBucket =
     payload.attachmentBucket === 'library-media' ? 'library-media' : 'message-attachments'
 
-  // Upsert the client's conversation (user_id is unique).
-  let conversationId: string | undefined
-  const { data: existing } = await supabase
-    .from('conversations')
-    .select('id')
-    .eq('user_id', userId)
-    .maybeSingle()
-  if (existing) {
-    conversationId = existing.id
-  } else {
-    const { data: created, error: convError } = await supabase
-      .from('conversations')
-      .insert({ user_id: userId })
-      .select('id')
-      .single()
-    if (convError || !created) {
-      return json({ ok: false, error: convError?.message ?? 'Failed to create conversation' }, 400)
-    }
-    conversationId = created.id
-  }
+  const conversation = await conversationIdFor(supabase, userId)
+  if (conversation.error) return json({ ok: false, error: conversation.error }, 400)
 
   const { data: message, error } = await supabase
     .from('messages')
     .insert({
-      conversation_id: conversationId,
+      conversation_id: conversation.id,
       sender: 'coach',
       body: body?.trim() || null,
       attachment_path: attachmentPath ?? null,

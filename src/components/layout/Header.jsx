@@ -7,7 +7,7 @@ import { useContent } from '@/hooks/language/useContent'
 import { useAuth } from '@/hooks/auth/useAuth'
 import { Link } from '@/components/routes/Link'
 import { useLocation } from '@/hooks/routes/useLocation'
-import { normalizePath } from '@/constants/routes/RouteConstants'
+import { normalizePath } from '@/utils/routes/RouteUtility'
 import BrandLogo from '@/components/layout/BrandLogo'
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher'
 

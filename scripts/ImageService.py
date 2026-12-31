@@ -20,28 +20,8 @@ LOGO_WIDTHS = (320, 640)
 ALL_WIDTHS = PHOTO_WIDTHS + LOGO_WIDTHS
 QUALITY = {"photo": 76, "logo": 88}
 
-HEADER = '''// Every image the site serves, with its size and smaller widths, so `srcset` lets a phone download
-// a small file. Written by `scripts/images.py`; run it after adding a photo to `public/brand`.
-const SOURCES = {
-'''
-
-FOOTER = '''}
-
-// The width and height of a path under `public`, so an `img` can hold its space while it loads.
-export function imageBox(src) {
-  return SOURCES[src]
-}
-
-// Undefined when the source has no smaller copies, which leaves the `img` with its single `src`.
-export function imageSrcSet(src) {
-  const source = SOURCES[src]
-  if (!source) return undefined
-  const stem = src.replace(/\\.webp$/, '')
-  const candidates = source.variants.map(width => `${stem}-${width}.webp ${width}w`)
-  if (!candidates.length) return undefined
-  return [...candidates, `${src} ${source.width}w`].join(', ')
-}
-'''
+TABLE_START = "const SOURCES = {\n"
+TABLE_END = "}\n"
 
 
 def is_variant(path: pathlib.Path) -> bool:
@@ -80,7 +60,10 @@ def main() -> int:
         f"  '{src}': {{ width: {width}, height: {height}, variants: {variants} }},\n"
         for src, width, height, variants in records
     )
-    TABLE.write_text(HEADER + body + FOOTER)
+    # Only the table is replaced; the functions around it are written by hand.
+    before, rest = TABLE.read_text().split(TABLE_START, 1)
+    after = rest.split(TABLE_END, 1)[1]
+    TABLE.write_text(before + TABLE_START + body + TABLE_END + after)
     print(f"{len(records)} source(s) resized; wrote {TABLE.relative_to(ROOT)}")
     return 0
 

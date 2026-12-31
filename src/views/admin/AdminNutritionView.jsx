@@ -37,6 +37,7 @@ const emptyDraft = () => ({
 
 const draftFromPlan = plan => ({
   id: plan.id,
+  previous: plan,
   title: plan.title ?? '',
   calorieTarget: plan.calorie_target != null ? String(plan.calorie_target) : '',
   proteinG: plan.protein_g != null ? String(plan.protein_g) : '',
@@ -171,6 +172,7 @@ export default function AdminNutritionView() {
 
       const saved = await saveNutrition({
         id: draft.id ?? undefined,
+        previous: draft.previous,
         userId: clientId,
         title: draft.title.trim(),
         calorieTarget: toNumberOrUndefined(draft.calorieTarget),

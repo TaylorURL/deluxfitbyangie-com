@@ -31,7 +31,7 @@ export async function requireUser(req: Request, supabase: SupabaseClient): Promi
 /** Like requireUser, but additionally requires the caller's profile.role = 'staff'. */
 export async function requireStaff(req: Request, supabase: SupabaseClient): Promise<AuthResult> {
   const result = await requireUser(req, supabase)
-  if (result.error) return result
+  if (!result.user) return result
 
   const { data: profile, error } = await supabase
     .from('profiles')

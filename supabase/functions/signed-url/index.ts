@@ -13,7 +13,7 @@ Deno.serve(async req => {
 
   const supabase = serviceClient()
   const auth = await requireUser(req, supabase)
-  if (auth.error) return json({ ok: false, error: auth.error }, auth.status)
+  if (!auth.user) return json({ ok: false, error: auth.error }, auth.status)
   const userId = auth.user.id
 
   let payload: { bucket?: string; path?: string }
@@ -67,8 +67,7 @@ async function isAllowed(
     .maybeSingle()
   if (msg) return true
 
-  // content_items RLS already decides who may see an item, so query it as the
-  // caller instead of working out access again here.
+  // This client skips RLS, so the access rule for library items is checked here.
   const { data: item } = await supabase
     .from('content_items')
     .select('id, access_level')

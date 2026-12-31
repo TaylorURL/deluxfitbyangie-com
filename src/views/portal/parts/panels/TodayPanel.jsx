@@ -1,15 +1,15 @@
 import { Dumbbell, ShieldCheck } from 'lucide-react'
 import { Badge, EmptyState } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
-import FuelTile from './parts/today/FuelTile'
-import LibraryTile from './parts/today/LibraryTile'
-import MessagesTile from './parts/today/MessagesTile'
-import NextSessionTile from './parts/today/NextSessionTile'
-import PlanTile from './parts/today/PlanTile'
-import WeekTile from './parts/today/WeekTile'
-import WeightTile from './parts/today/WeightTile'
+import FuelTile from '../today/FuelTile'
+import LibraryTile from '../today/LibraryTile'
+import MessagesTile from '../today/MessagesTile'
+import NextSessionTile from '../today/NextSessionTile'
+import PlanTile from '../today/PlanTile'
+import WeekTile from '../today/WeekTile'
+import WeightTile from '../today/WeightTile'
 
-export default function TodayView({
+export default function TodayPanel({
   bookings,
   plans,
   nutrition,

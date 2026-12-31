@@ -1,12 +1,12 @@
 import { ExternalLink, FileUp, Pencil, Trash2 } from 'lucide-react'
 import { Badge, Button, MicroLabel } from '@deluxfit/ds'
+import { MEDIA_ICON } from '../../../../constants/content/ContentConstants'
 import {
-  MEDIA_ICON,
   accessLevelLabel,
   accessTone,
   categoryLabel,
   mediaTypeLabel,
-} from '../../../../constants/content/ContentConstants'
+} from '../../../../utils/content/ContentUtility'
 
 // Labels next to icons sit in a span: a page translator swaps bare text for <font> elements,
 // and React throws on its next update when the text node it held is gone.

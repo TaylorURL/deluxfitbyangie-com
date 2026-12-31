@@ -1,0 +1,40 @@
+{
+  "runs": [
+    {
+      "ran": "2026-12-31",
+      "read": 218,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    },
+    {
+      "ran": "2026-12-31",
+      "read": 218,
+      "skipped": 0,
+      "spotted": 0,
+      "left": 0
+    }
+  ],
+  "decisions": {
+    "ContentUtility.js, RouteUtility.js, AdminRouteUtility.js, SiteUtility.js": "the functions left the constants files, which now hold fixed values only.",
+    "ChunkService.js": "a language switch and a decorative background retry without a reload, so a half-filled form is kept. The first load of a language still reloads, because no page is shown yet.",
+    "AdminContentView.jsx": "a file already sent is not sent twice when Save is pressed again.",
+    "RowConflictService.ts": "a row that already equals the save counts as saved, so a lost answer or a half-finished save can be sent again.",
+    "MembershipService.ts limit": "the row holds one subscription. When one client has two active subscriptions to one product and one of them ends, the client can lose access until the other one's next event. An end that arrives before its own checkout is not kept. Closing this needs a database change.",
+    "MembershipService.ts period end": "an older event fills an empty current_period_end and changes nothing else. A purchase that replaces another subscription clears the old date.",
+    "memberships takeover": "a row that holds another active subscription is replaced only by an active one that began after the row last changed. A renewal or cancel notice from an older subscription never takes it.",
+    "index.html": "comments and scripts left alone apart from the two renamed script paths.",
+    "signed-url comment on library items": "said the query runs as the caller; it runs with the service role.",
+    "scripts/ImageService.py": "rewrites only the size table. It used to write the whole of ImageUtility.js from a copy that lacks the image retry functions.",
+    "AuthService.ts and signed-url/index.ts": "the check is `!user` in place of `error`, same behaviour; the type check failed on both before.",
+    "conflict message": "tells the coach to refresh, because the list on the page is the old one.",
+    "upsert-plan, upsert-content, upsert-nutrition, upsert-availability": "`previous` is optional, because a tab opened before the deploy does not send it. Such a save behaves as before.",
+    "memberships.updated_at": "now holds the time Stripe made the event, not the time it arrived. Comparing arrival times would drop an event made just before the last one was handled.",
+    "src/components/charts/Sparkline.jsx": "three views use it and its math is in utils/charts, so ui/ said less than charts/.",
+    "src/views/portal/parts/today": "stays beside panels, its tiles are used by TodayPanel only.",
+    "src/components/reactbits": "copied from reactbits.dev, kept as one folder because its index.js names the source and what a fresh copy needs.",
+    "supabase/functions/stripe-webhook": "name stays, Stripe's dashboard holds the address.",
+    "supabase/functions/<name>": "folder names stay. Each is a live address called from src/services, and a tab opened before a deploy keeps calling the old name. Callers are in keepWhy."
+  },
+  "misses": []
+}

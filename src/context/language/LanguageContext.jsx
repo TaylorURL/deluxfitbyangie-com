@@ -1,5 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from 'react'
-import { importChunk } from '../../services/routes/ChunkService'
+import { useLatestCall } from '../../hooks/state/useLatestCall'
+import { importChunk, retryImport } from '../../services/routes/ChunkService'
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -82,23 +83,29 @@ export function LanguageProvider({ children }) {
     }
   }, [locale])
 
-  const setLocale = useCallback(code => {
-    if (!isSupportedLocale(code)) return
-    const ready = loadedContent(code)
-    if (ready) {
-      setContent(ready)
-      setLocaleState(code)
-      return
-    }
-    importChunk(() => loadContent(code))
-      .then(next => {
-        setContent(next)
+  const startSwitch = useLatestCall()
+  const setLocale = useCallback(
+    code => {
+      if (!isSupportedLocale(code)) return
+      const isLatest = startSwitch()
+      const ready = loadedContent(code)
+      if (ready) {
+        setContent(ready)
         setLocaleState(code)
-      })
-      .catch(() => {
-        // The language couldn't load: stay on the current one instead of letting the error reach the page.
-      })
-  }, [])
+        return
+      }
+      retryImport(() => loadContent(code))
+        .then(next => {
+          if (!isLatest()) return
+          setContent(next)
+          setLocaleState(code)
+        })
+        .catch(() => {
+          // The language couldn't load: stay on the current one instead of letting the error reach the page.
+        })
+    },
+    [startSwitch]
+  )
 
   const value = useMemo(() => {
     const entry = LOCALES[locale] ?? LOCALES[DEFAULT_LOCALE]

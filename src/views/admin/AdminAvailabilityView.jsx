@@ -99,7 +99,7 @@ export default function AdminAvailabilityView() {
     setWriteError(null)
     setGridSaved(false)
     try {
-      await saveStandingAvailability(grid)
+      await saveStandingAvailability(grid, loadedStanding)
       setGridSaved(true)
       await reload()
     } catch (err) {

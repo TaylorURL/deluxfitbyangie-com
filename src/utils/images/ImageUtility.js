@@ -1,5 +1,5 @@
 // Every image the site serves, with its size and smaller widths, so `srcset` lets a phone download
-// a small file. Written by `scripts/images.py`; run it after adding a photo to `public/brand`.
+// a small file. Written by `scripts/ImageService.py`; run it after adding a photo to `public/brand`.
 const SOURCES = {
   '/brand/gym-back-squat-discipline.webp': {
     width: 1600,

@@ -29,22 +29,10 @@ const HERO_SHAPE = {
   '/training': 'aside',
 }
 
-const ROUTES = ROUTE_PATHS.map(({ path }) => ({
+export const ROUTES = ROUTE_PATHS.map(({ path }) => ({
   path,
   component: COMPONENTS[path],
   hero: HERO_SHAPE[path] ?? 'wide',
 }))
 
 export const NOT_FOUND = lazyChunk(() => import('../../views/errors/NotFoundView'))
-
-// So `/About/` and `/about` resolve to the same route.
-export function normalizePath(pathname) {
-  if (typeof pathname !== 'string' || pathname.length === 0) return '/'
-  const trimmed = pathname.replace(/\/+$/, '').toLowerCase()
-  return trimmed === '' ? '/' : trimmed
-}
-
-export function matchRoute(pathname) {
-  const normalized = normalizePath(pathname)
-  return ROUTES.find(route => normalizePath(route.path) === normalized) ?? null
-}

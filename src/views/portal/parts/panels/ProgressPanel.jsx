@@ -19,7 +19,7 @@ import { getSignedUrl, logProgress, uploadProgressPhoto } from '@/services/porta
 import { toDateKey } from '@/services/bookings/BookingService'
 import { FormError } from '@/components/forms/FormError'
 import { EmptyState, PanelHeading } from '@deluxfit/ds'
-import Sparkline from '@/components/ui/Sparkline'
+import Sparkline from '@/components/charts/Sparkline'
 
 const MotionDiv = motion.div
 
