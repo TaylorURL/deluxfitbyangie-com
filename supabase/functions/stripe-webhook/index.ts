@@ -3,6 +3,7 @@
 
 import { createClient } from 'jsr:@supabase/supabase-js@2'
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { applySubscription } from '../_shared/services/memberships/MembershipService.ts'
 
 // For a subscription made outside checkout, with no `product` metadata. If these STRIPE_PRICE_*
 // variables differ from create-checkout's, it returns null and the subscription counts as no membership.
@@ -120,6 +121,7 @@ Deno.serve(async req => {
 
   const type = event.type as string
   const dataObject = (event.data as { object?: Record<string, unknown> })?.object ?? {}
+  const at = new Date((event.created as number) * 1000).toISOString()
 
   try {
     if (type === 'checkout.session.completed') {
@@ -137,17 +139,14 @@ Deno.serve(async req => {
         (product === 'membership' || product === 'coaching') &&
         mode === 'subscription'
       ) {
-        await supabase.from('memberships').upsert(
-          {
-            user_id: userId,
-            product,
-            status: 'active',
-            stripe_customer_id: (session.customer as string) ?? null,
-            stripe_subscription_id: (session.subscription as string) ?? null,
-            updated_at: new Date().toISOString(),
-          },
-          { onConflict: 'user_id,product' }
-        )
+        await applySubscription(supabase, {
+          userId,
+          product,
+          subscriptionId: (session.subscription as string) ?? null,
+          at,
+          startedAt: at,
+          fields: { status: 'active', stripe_customer_id: (session.customer as string) ?? null },
+        })
       }
     } else if (
       type === 'customer.subscription.updated' ||
@@ -167,38 +166,23 @@ Deno.serve(async req => {
         ? new Date((sub.current_period_end as number) * 1000).toISOString()
         : null
 
-      // Prefer matching by stripe_subscription_id; fall back to user_id+product.
-      const stripeSubId = sub.id as string
-      const update = {
-        status,
-        current_period_end: periodEnd,
-        stripe_customer_id: (sub.customer as string) ?? null,
-        updated_at: new Date().toISOString(),
-      }
-
-      const { data: bySub } = await supabase
-        .from('memberships')
-        .update(update)
-        .eq('stripe_subscription_id', stripeSubId)
-        .select('id')
-
-      if ((!bySub || bySub.length === 0) && userId && product) {
-        await supabase.from('memberships').upsert(
-          {
-            user_id: userId,
-            product,
-            stripe_subscription_id: stripeSubId,
-            ...update,
-          },
-          { onConflict: 'user_id,product' }
-        )
-      }
+      await applySubscription(supabase, {
+        userId,
+        product,
+        subscriptionId: sub.id as string,
+        at,
+        startedAt: sub.created ? new Date((sub.created as number) * 1000).toISOString() : at,
+        fields: {
+          status,
+          current_period_end: periodEnd,
+          stripe_customer_id: (sub.customer as string) ?? null,
+        },
+      })
     }
   } catch (e) {
-    // Log it and still return 200, so Stripe doesn't keep retrying an error that
-    // is already recorded.
+    // Stripe sends the event again after a 500. A repeat is safe: every write checks the event's time.
     console.error('stripe-webhook handler error:', e)
-    return json({ received: true, warning: String(e) }, 200)
+    return json({ received: false, error: 'Could not save the change' }, 500)
   }
 
   return json({ received: true }, 200)

@@ -7,7 +7,8 @@ import { useLocation } from '@/hooks/routes/useLocation'
 import { useAuth } from '@/hooks/auth/useAuth'
 import BrandLogo from '@/components/layout/BrandLogo'
 import ShellAction from '@/components/layout/ShellAction'
-import { ADMIN_ROUTES, matchAdminRoute } from '../../../constants/routes/AdminRouteConstants'
+import { ADMIN_ROUTES } from '../../../constants/routes/AdminRouteConstants'
+import { matchAdminRoute } from '../../../utils/routes/AdminRouteUtility'
 
 const MotionSpan = motion.span
 

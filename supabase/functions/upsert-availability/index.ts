@@ -1,7 +1,10 @@
-// POST { standing } | { override } | { deleteOverride }, staff only. The only way the coach's hours change;
-// anyone can read those tables, because visitors see open slots before signing in.
+// POST { standing, previous? } | { override } | { deleteOverride }, staff only. The only way the coach's hours change;
+// anyone can read those tables, because visitors see open slots before signing in. `previous` is the week
+// the editor loaded; a save over a newer one is refused.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { CONFLICT_MESSAGE } from '../_shared/services/rows/RowConflictService.ts'
+import { difference, sameEntries } from '../_shared/utils/collections/DifferenceUtility.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
@@ -15,6 +18,63 @@ function cleanHours(value: unknown): number[] {
   return [...new Set(hours)].sort((a, b) => a - b)
 }
 
+type Slot = { weekday: number; hour: number }
+
+const slotKey = ({ weekday, hour }: Slot) => `${weekday}:${hour}`
+
+const slotFromKey = (key: string): Slot => {
+  const [weekday, hour] = key.split(':').map(Number)
+  return { weekday, hour }
+}
+
+/** Every open hour of a week keyed by weekday, 0 to 6, as `weekday:hour` keys. */
+const weekKeys = (week: Record<string, unknown>): string[] =>
+  Object.entries(week).flatMap(([weekday, hours]) =>
+    cleanHours(hours).map(hour => slotKey({ weekday: Number(weekday), hour }))
+  )
+
+/** Makes `wanted` the whole standing week. Returns what went wrong, or null. */
+async function saveWeek(
+  supabase: ReturnType<typeof serviceClient>,
+  wanted: string[],
+  previous: string[] | null
+): Promise<string | null> {
+  const week = () => supabase.from('coach_availability')
+  const read = () => week().select('weekday, hour')
+
+  const before = await read()
+  if (before.error) return before.error.message
+  const current = before.data.map(slotKey)
+  // Every hour must be as the editor loaded it or already as this save wants it, so a save that stopped
+  // halfway can be sent again.
+  if (previous) {
+    const loaded = difference(previous, current)
+    const left = difference(current, wanted)
+    const clash =
+      loaded.added.some(slot => left.removed.includes(slot)) ||
+      loaded.removed.some(slot => left.added.includes(slot))
+    if (clash) return CONFLICT_MESSAGE
+  }
+
+  // Only the difference is written, so a visitor never reads a week with its kept hours missing.
+  const { added, removed } = difference(current, wanted)
+  if (added.length) {
+    const { error } = await week().insert(added.map(slotFromKey))
+    if (error) return error.message
+  }
+  const removedSlots = removed.map(slotFromKey)
+  for (const weekday of new Set(removedSlots.map(slot => slot.weekday))) {
+    const hours = removedSlots.filter(slot => slot.weekday === weekday).map(slot => slot.hour)
+    const { error } = await week().delete().eq('weekday', weekday).in('hour', hours)
+    if (error) return error.message
+  }
+
+  // Two saves at once can leave a mix of both weeks, so the last one to finish checks the result.
+  const after = await read()
+  if (after.error) return after.error.message
+  return sameEntries(after.data.map(slotKey), wanted) ? null : CONFLICT_MESSAGE
+}
+
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405)
@@ -25,6 +85,7 @@ Deno.serve(async req => {
 
   let payload: {
     standing?: Record<string, unknown>
+    previous?: Record<string, unknown>
     override?: { date?: string; closed?: boolean; hours?: unknown; note?: string }
     deleteOverride?: string
   }
@@ -73,28 +134,18 @@ Deno.serve(async req => {
   }
 
   if (payload.standing && typeof payload.standing === 'object') {
-    const rows: { weekday: number; hour: number }[] = []
-    for (const [key, value] of Object.entries(payload.standing)) {
+    for (const key of Object.keys(payload.standing)) {
       const weekday = Number(key)
       if (!Number.isInteger(weekday) || weekday < 0 || weekday > 6) {
         return json({ ok: false, error: `Invalid weekday: ${key}` }, 400)
       }
-      for (const hour of cleanHours(value)) rows.push({ weekday, hour })
     }
 
-    // Replace, don't merge: the editor sends the whole week, so a missing row is an hour just removed.
-    // PostgREST has no transaction, so a read between delete and insert sees an empty week; fine for one editor.
-    const { error: clearError } = await supabase
-      .from('coach_availability')
-      .delete()
-      .gte('weekday', 0)
-    if (clearError) return json({ ok: false, error: clearError.message }, 400)
-
-    if (rows.length) {
-      const { error: insertError } = await supabase.from('coach_availability').insert(rows)
-      if (insertError) return json({ ok: false, error: insertError.message }, 400)
-    }
-    return json({ ok: true, standingHours: rows.length }, 200)
+    const wanted = weekKeys(payload.standing)
+    const previous = payload.previous ? weekKeys(payload.previous) : null
+    const weekError = await saveWeek(supabase, wanted, previous)
+    if (weekError) return json({ ok: false, error: weekError }, 409)
+    return json({ ok: true, standingHours: wanted.length }, 200)
   }
 
   return json({ ok: false, error: 'Nothing to update' }, 400)

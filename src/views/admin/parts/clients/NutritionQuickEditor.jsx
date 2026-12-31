@@ -75,6 +75,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
   const startEdit = plan => {
     setForm({
       id: plan.id,
+      previous: plan,
       title: plan.title ?? '',
       calorieTarget: plan.calorie_target ?? '',
       proteinG: plan.protein_g ?? '',
@@ -105,6 +106,7 @@ export default function NutritionQuickEditor({ clientId, nutrition, reload }) {
       const resources = form.resources.filter(r => r.label.trim() || r.url.trim())
       await saveNutrition({
         id: form.id || undefined,
+        previous: form.previous,
         userId: clientId,
         title: form.title.trim() || undefined,
         calorieTarget: numOrUndef(form.calorieTarget),

@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth } from '@/hooks/auth/useAuth'
+import { useLatestCall } from '@/hooks/state/useLatestCall'
 import { previewContent, previewEntitlements } from '../../utils/portal/PreviewUtility'
 import {
   deriveEntitlements,
@@ -32,7 +33,18 @@ export function usePortalData({ previewLevel = null } = {}) {
     nutritionError: null,
   })
 
+  const startAll = useLatestCall()
+  const startProgress = useLatestCall()
+  const startMessages = useLatestCall()
+
+  // A save that ends after the account changed still calls its reload, which must load the current account.
+  const userIdRef = useRef(userId)
+  userIdRef.current = userId
+
   const loadAll = useCallback(async () => {
+    const isLatest = startAll()
+    const isLatestProgress = startProgress()
+    const isLatestMessages = startMessages()
     if (!userId) return
     const [profile, memberships, plans, progress, bookings, messages, content, nutrition] =
       await Promise.all([
@@ -45,19 +57,22 @@ export function usePortalData({ previewLevel = null } = {}) {
         getContentItems(),
         getNutritionPlan(userId),
       ])
-    setState({
+    if (!isLatest()) return
+    const keepProgress = !isLatestProgress()
+    const keepMessages = !isLatestMessages()
+    setState(prev => ({
       loading: false,
       profile,
       memberships,
       plans,
-      progress,
+      progress: keepProgress ? prev.progress : progress,
       bookings,
-      messages,
+      messages: keepMessages ? prev.messages : messages,
       content,
       nutrition: nutrition.plan,
       nutritionError: nutrition.error,
-    })
-  }, [userId])
+    }))
+  }, [userId, startAll, startProgress, startMessages])
 
   useEffect(() => {
     setState(prev => ({ ...prev, loading: true }))
@@ -65,16 +80,18 @@ export function usePortalData({ previewLevel = null } = {}) {
   }, [loadAll])
 
   const reloadProgress = useCallback(async () => {
-    if (!userId) return
-    const progress = await getProgressEntries(userId)
-    setState(prev => ({ ...prev, progress }))
-  }, [userId])
+    if (!userIdRef.current) return
+    const isLatest = startProgress()
+    const progress = await getProgressEntries(userIdRef.current)
+    if (isLatest()) setState(prev => ({ ...prev, progress }))
+  }, [startProgress])
 
   const reloadMessages = useCallback(async () => {
-    if (!userId) return
-    const messages = await getMessages(userId)
-    setState(prev => ({ ...prev, messages }))
-  }, [userId])
+    if (!userIdRef.current) return
+    const isLatest = startMessages()
+    const messages = await getMessages(userIdRef.current)
+    if (isLatest()) setState(prev => ({ ...prev, messages }))
+  }, [startMessages])
 
   // Staff can read every library row, so the preview applies the chosen level's
   // entitlements and filters the rows to what that level can read.

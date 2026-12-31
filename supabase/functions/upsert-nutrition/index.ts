@@ -1,7 +1,9 @@
 // POST a client's nutrition plan, staff only. `mealStructure` is an array of { meal, suggestion };
-// `resources` is an array of { label, url }.
+// `resources` is an array of { label, url }. `previous` is the row the editor loaded; a save over a newer
+// one is refused.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
+import { updateUnchanged } from '../_shared/services/rows/RowConflictService.ts'
 import { requireStaff, serviceClient } from '../_shared/services/auth/AuthService.ts'
 
 const toInt = (value: unknown): number | null => {
@@ -33,6 +35,7 @@ Deno.serve(async req => {
     notes?: string
     status?: string
     delete?: boolean
+    previous?: { updated_at?: string }
   }
   try {
     payload = await req.json()
@@ -63,11 +66,15 @@ Deno.serve(async req => {
     updated_at: new Date().toISOString(),
   }
 
-  const query = payload.id
-    ? supabase.from('nutrition_plans').update(row).eq('id', payload.id).select().single()
-    : supabase.from('nutrition_plans').insert(row).select().single()
+  if (payload.id) {
+    const loadedAt = payload.previous?.updated_at
+    const loaded = loadedAt ? { updated_at: loadedAt } : {}
+    const saved = await updateUnchanged(supabase, 'nutrition_plans', payload.id, row, loaded)
+    if (!saved.data) return json({ ok: false, error: saved.error }, saved.status)
+    return json({ ok: true, plan: saved.data }, 200)
+  }
 
-  const { data, error } = await query
+  const { data, error } = await supabase.from('nutrition_plans').insert(row).select().single()
   if (error) return json({ ok: false, error: error.message }, 400)
   return json({ ok: true, plan: data }, 200)
 })

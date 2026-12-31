@@ -156,7 +156,9 @@ export const listAvailabilityOverrides = () =>
   )
 
 /** Replace the whole standing week. The payload is the grid, not a delta. */
-export const saveStandingAvailability = standing => invoke('upsert-availability', { standing })
+/** `previous` is the week the editor loaded, so a save can tell if it changed since. */
+export const saveStandingAvailability = (standing, previous) =>
+  invoke('upsert-availability', { standing, previous })
 
 export const saveAvailabilityOverride = override =>
   invoke('upsert-availability', { override }).then(d => d.override)

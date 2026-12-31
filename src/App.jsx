@@ -2,11 +2,13 @@ import { Suspense, useEffect } from 'react'
 import SiteShell from './components/layout/SiteShell'
 import { lazyChunk } from './services/routes/ChunkService'
 import RouteFallback from './components/layout/RouteFallback'
-import { matchRoute, NOT_FOUND, normalizePath } from '@/constants/routes/RouteConstants'
+import { NOT_FOUND } from '@/constants/routes/RouteConstants'
+import { matchRoute, normalizePath } from '@/utils/routes/RouteUtility'
 import { useLocation } from '@/hooks/routes/useLocation'
 import { useContent } from '@/hooks/language/useContent'
 import { useLanguage } from '@/hooks/language/useLanguage'
-import { absoluteUrl, SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
+import { SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
+import { absoluteUrl } from './utils/site/SiteUtility'
 
 // Pages with their own header and footer. These match by prefix, so every `/admin/*` page lands
 // in AdminView, which checks for staff (and the database checks again with RLS).

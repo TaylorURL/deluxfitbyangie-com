@@ -48,6 +48,7 @@ export default function PlanQuickEditor({ clientId, plans, reload }) {
   const startEdit = plan => {
     setForm({
       id: plan.id,
+      previous: plan,
       title: plan.title ?? '',
       summary: plan.summary ?? '',
       status: plan.status ?? 'draft',
@@ -76,6 +77,7 @@ export default function PlanQuickEditor({ clientId, plans, reload }) {
       const weeks = textToWeeks(form.weeks)
       await savePlan({
         id: form.id || undefined,
+        previous: form.previous,
         userId: clientId,
         title: form.title.trim(),
         summary: form.summary.trim() || undefined,

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { ImageOff } from 'lucide-react'
 import { Badge, Card, MicroLabel, Skeleton } from '@deluxfit/ds'
 import { signedUrl } from '@/services/admin/AdminService'
-import Sparkline from '@/components/ui/Sparkline'
+import Sparkline from '@/components/charts/Sparkline'
 import { EmptyState as AdminEmpty } from '@deluxfit/ds'
 import { formatDate as fmtDate } from '@/utils/dates/DateTimeUtility'
 

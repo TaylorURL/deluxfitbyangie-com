@@ -24,7 +24,7 @@ import { TabBar } from './parts/TabBar'
 import PortalIdentity from './parts/PortalIdentity'
 import PortalPreviewBar from './parts/PortalPreviewBar'
 import { previewHref, readPreviewLevel } from '../../utils/portal/PreviewUtility'
-import TodayView from './TodayView'
+import TodayPanel from './parts/panels/TodayPanel'
 import PlanPanel from './parts/panels/PlanPanel'
 import ProgressPanel from './parts/panels/ProgressPanel'
 import BookingsPanel from './parts/panels/BookingsPanel'
@@ -36,7 +36,7 @@ const MotionDiv = motion.div
 
 // In the order of daily use. The first four go in the phone's bottom bar.
 const SECTIONS = [
-  { id: 'overview', icon: LayoutDashboard, Panel: TodayView },
+  { id: 'overview', icon: LayoutDashboard, Panel: TodayPanel },
   { id: 'plan', icon: ClipboardList, Panel: PlanPanel },
   { id: 'progress', icon: LineChart, Panel: ProgressPanel },
   { id: 'messages', icon: MessageSquare, Panel: MessagesPanel },

@@ -2,7 +2,7 @@ import { LineChart } from 'lucide-react'
 import { Card, Stat } from '@deluxfit/ds'
 import { useContent } from '@/hooks/language/useContent'
 import CountUp from '@/components/reactbits/CountUp'
-import Sparkline from '@/components/ui/Sparkline'
+import Sparkline from '@/components/charts/Sparkline'
 import TileLink from './TileLink'
 
 export default function WeightTile({ progress, onNavigate }) {

@@ -22,10 +22,8 @@ import {
   ACCESS_LEVEL_OPTIONS,
   CATEGORY_OPTIONS,
   MEDIA_TYPE_OPTIONS,
-  byProgramOrder,
-  draftFromItem,
-  emptyDraft,
 } from '../../constants/content/ContentConstants'
+import { byProgramOrder, draftFromItem, emptyDraft } from '../../utils/content/ContentUtility'
 
 // Writes go through the staff-only `upsert-content` edge function; uploads go to the private
 // `library-media` bucket.
@@ -43,6 +41,8 @@ export default function AdminContentView() {
   const [success, setSuccess] = useState(null)
   const [busyId, setBusyId] = useState(null)
   const fileInputRef = useRef(null)
+  // The last file sent and its path, so pressing Save again doesn't upload it twice.
+  const uploadedRef = useRef(null)
 
   const isEditing = Boolean(draft?.id)
   const isWorking = status === 'saving' || status === 'uploading'
@@ -60,6 +60,7 @@ export default function AdminContentView() {
   }, [])
 
   const openCreate = () => {
+    uploadedRef.current = null
     setSuccess(null)
     setFormError(null)
     setUpload(null)
@@ -71,6 +72,7 @@ export default function AdminContentView() {
   }
 
   const openEdit = item => {
+    uploadedRef.current = null
     setSuccess(null)
     setFormError(null)
     setUpload(null)
@@ -91,6 +93,7 @@ export default function AdminContentView() {
   const handleFileChange = event => {
     const file = event.target.files?.[0] ?? null
     setUpload(file)
+    uploadedRef.current = null
     setFormError(null)
   }
 
@@ -124,9 +127,12 @@ export default function AdminContentView() {
       //    does not exist until the file has landed.
       let mediaPath
       if (upload) {
-        setStatus('uploading')
-        const { path } = await uploadMedia(upload, 'library')
-        mediaPath = path
+        if (uploadedRef.current?.file !== upload) {
+          setStatus('uploading')
+          const { path } = await uploadMedia(upload, 'library')
+          uploadedRef.current = { file: upload, path }
+        }
+        mediaPath = uploadedRef.current.path
       }
 
       // 2. Persist the item. A fresh upload's path wins; otherwise fall back to
@@ -134,6 +140,7 @@ export default function AdminContentView() {
       setStatus('saving')
       const payload = {
         id: draft.id ?? undefined,
+        previous: draft.previous,
         title: draft.title.trim(),
         description: draft.description.trim() || undefined,
         category: draft.category,

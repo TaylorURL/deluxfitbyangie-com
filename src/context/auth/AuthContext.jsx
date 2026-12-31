@@ -75,7 +75,12 @@ export function AuthProvider({ children }) {
       hydrated = true
       client()
         .then(async supabase => {
+          // Only the newest event counts: a check still running when the user signs out must not
+          // sign them back in.
+          let latest = 0
           const verify = async nextSession => {
+            latest += 1
+            const mine = latest
             if (!nextSession) {
               if (!active) return
               setSession(null)
@@ -84,7 +89,7 @@ export function AuthProvider({ children }) {
               return
             }
             const { data, error } = await supabase.auth.getUser()
-            if (!active) return
+            if (!active || mine !== latest) return
             setSession(error ? null : nextSession)
             setUser(error ? null : (data.user ?? null))
             setLoading(false)

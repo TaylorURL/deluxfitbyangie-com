@@ -29,6 +29,7 @@ const emptyDraft = () => ({
 
 const draftFromPlan = plan => ({
   id: plan.id,
+  previous: plan,
   title: plan.title ?? '',
   summary: plan.summary ?? '',
   status: plan.status ?? 'active',
@@ -125,6 +126,7 @@ export default function AdminPlansView() {
     try {
       const saved = await savePlan({
         id: draft.id ?? undefined,
+        previous: draft.previous,
         userId: clientId,
         title: draft.title.trim(),
         summary: draft.summary.trim() || undefined,

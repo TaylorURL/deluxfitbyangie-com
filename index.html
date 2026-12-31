@@ -185,7 +185,7 @@
     </script>
 
     <!-- Preloads the hero photo, which sits in a lazy chunk, ahead of the fonts. The href waits
-         in data- attributes so other routes skip it; scripts/first-screen.js restores them on the hero page. -->
+         in data- attributes so other routes skip it; scripts/FirstScreenService.js restores them on the hero page. -->
     <link
       rel="preload"
       as="image"
@@ -400,7 +400,7 @@
                   }, 0)
                   return
                 }
-                // The deferred stylesheet retries in its own onerror (scripts/first-screen.js) and reports only
+                // The deferred stylesheet retries in its own onerror (scripts/FirstScreenService.js) and reports only
                 // when that runs out, so a single failed ask is held, not filed. The measurement
                 // script marked data-tracker does the same in its own handler below.
                 var recovers =

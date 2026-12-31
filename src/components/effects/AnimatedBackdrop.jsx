@@ -2,13 +2,13 @@ import { Suspense } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { hexToUnitRgb, useTokenColors } from '@deluxfit/ds'
 import { documentDrawsInSoftware } from '@/services/rendering/SoftwareRendererService'
-import { lazyChunk } from '@/services/routes/ChunkService'
+import { lazyDecoration } from '@/services/routes/ChunkService'
 
 /* The canvases bring in `ogl` and shaders (about 64KB) for decoration. Loading them
    lazily lets the page render first instead of waiting for them. */
-const Aurora = lazyChunk(() => import('@/components/reactbits/Aurora'))
-const Particles = lazyChunk(() => import('@/components/reactbits/Particles'))
-const Threads = lazyChunk(() => import('@/components/reactbits/Threads'))
+const Aurora = lazyDecoration(() => import('@/components/reactbits/Aurora'))
+const Particles = lazyDecoration(() => import('@/components/reactbits/Particles'))
+const Threads = lazyDecoration(() => import('@/components/reactbits/Threads'))
 
 /* Whether this machine draws in software. index.html decides it before first paint, and it can't change. */
 const SOFTWARE = documentDrawsInSoftware()

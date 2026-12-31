@@ -37,20 +37,29 @@ export function reloadForCurrentBuild() {
   return true
 }
 
+// Retries once and never reloads: for a file the page can do without, since a reload would
+// clear a form the visitor is filling in.
+export function retryImport(load) {
+  return load().catch(error => {
+    if (!isChunkLoadError(error)) throw error
+    return new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS)).then(load)
+  })
+}
+
 // Wraps the `import()` itself, so it also covers loaders that aren't components
 // (the Spanish content, the auth client).
 export function importChunk(load) {
-  return load().catch(error => {
-    if (!isChunkLoadError(error)) throw error
-    return new Promise(resolve => setTimeout(resolve, RETRY_DELAY_MS))
-      .then(load)
-      .catch(retryFailure => {
-        reloadForCurrentBuild()
-        throw retryFailure
-      })
+  return retryImport(load).catch(error => {
+    if (isChunkLoadError(error)) reloadForCurrentBuild()
+    throw error
   })
 }
 
 export function lazyChunk(load) {
   return lazy(() => importChunk(load))
+}
+
+/** A component that is only decoration: when its file can't load, nothing is drawn in its place. */
+export function lazyDecoration(load) {
+  return lazy(() => retryImport(load).catch(() => ({ default: () => null })))
 }
