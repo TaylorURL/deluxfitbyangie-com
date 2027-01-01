@@ -117,6 +117,8 @@ export const saveNutrition = payload => invoke('upsert-nutrition', payload).then
 export const deleteNutrition = id => invoke('upsert-nutrition', { id, delete: true })
 
 export const saveContent = payload => invoke('upsert-content', payload).then(d => d.item)
+/** `{ program, coverPath }`; a null path goes back to the default photo. */
+export const saveProgramCover = programCover => invoke('upsert-content', { programCover })
 export const deleteContent = id => invoke('upsert-content', { id, delete: true })
 
 export const sendCoachMessage = payload => invoke('coach-message', payload).then(d => d.message)

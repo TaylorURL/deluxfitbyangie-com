@@ -17,6 +17,7 @@ import { SectionCard } from '@/views/admin/parts/SectionCard'
 import { useAsyncData } from '@/hooks/admin/useAsyncData'
 import ContentRow from './parts/content/ContentRow'
 import ClientAssignList from './parts/content/ClientAssignList'
+import ProgramCovers from './parts/content/ProgramCovers'
 import { deleteLibraryItemPrompt } from '../../constants/admin/ConfirmationConstants'
 import {
   ACCESS_LEVEL_OPTIONS,
@@ -448,6 +449,8 @@ export default function AdminContentView() {
           </form>
         )}
       </SectionCard>
+
+      <ProgramCovers items={items ?? []} locked={Boolean(draft)} onSaved={reload} />
 
       <SectionCard>
         <SectionHeading title="Library items" />

@@ -48,11 +48,17 @@ const SECTIONS = [
 const DEFAULT_ID = SECTIONS[0].id
 const isKnown = id => SECTIONS.some(section => section.id === id)
 
-/** The section named in the URL hash, so links open a panel and the back button steps through visited panels. */
+// `#library` opens a section and `#library/<program>` opens something inside it, so links work and
+// the back button steps through what was visited.
 function readHash() {
-  if (typeof window === 'undefined') return DEFAULT_ID
-  const id = window.location.hash.replace('#', '')
-  return isKnown(id) ? id : DEFAULT_ID
+  if (typeof window === 'undefined') return { id: DEFAULT_ID, detail: null }
+  const [id, encoded] = window.location.hash.replace('#', '').split('/')
+  if (!isKnown(id)) return { id: DEFAULT_ID, detail: null }
+  try {
+    return { id, detail: encoded ? decodeURIComponent(encoded) : null }
+  } catch {
+    return { id, detail: null }
+  }
 }
 
 /** A placeholder laid out like the greeting and first row of tiles, so the page doesn't jump on load. */
@@ -114,14 +120,14 @@ export default function PortalDashboardView({ demo }) {
   const live = usePortalData({ previewLevel })
   const data = demo?.data ?? live
   const prefersReducedMotion = useReducedMotion()
-  const [activeId, setActiveId] = useState(readHash)
+  const [{ id: activeId, detail }, setActive] = useState(readHash)
   const [moreOpen, setMoreOpen] = useState(false)
 
   // The URL hash decides the section, so the browser's back and forward buttons
   // move between panels instead of leaving the portal.
   useEffect(() => {
     const onHashChange = () => {
-      setActiveId(readHash())
+      setActive(readHash())
       // Close the sheet when back changes the section.
       setMoreOpen(false)
     }
@@ -143,10 +149,11 @@ export default function PortalDashboardView({ demo }) {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
 
-  const select = useCallback(id => {
+  const select = useCallback((id, nextDetail = null) => {
     if (!isKnown(id)) return
-    setActiveId(id)
-    window.history.pushState(null, '', `${window.location.search}#${id}`)
+    setActive({ id, detail: nextDetail })
+    const hash = nextDetail ? `${id}/${encodeURIComponent(nextDetail)}` : id
+    window.history.pushState(null, '', `${window.location.search}#${hash}`)
     // Scroll to the top, or a new panel would open partway down.
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [])
@@ -166,6 +173,7 @@ export default function PortalDashboardView({ demo }) {
     bookings: data.bookings,
     messages: data.messages,
     content: data.content,
+    detail,
     reloadProgress: data.reloadProgress,
     reloadMessages: data.reloadMessages,
     onNavigate: select,

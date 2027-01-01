@@ -1,6 +1,8 @@
 // POST a library item (fields in `payload` below), staff only. Set either `mediaPath`, a file in the
 // private `library-media` bucket sent by `upload-media`, or `url`, an outside link. `previous` is the row
 // the editor loaded; a save over a newer one is refused. An edit with neither keeps the stored file.
+// POST { programCover: { program, coverPath } } sets a program's cover picture instead. It is stored
+// as `thumbnail_url` on each of the program's items: a `library-media` path, never a web address.
 
 import { corsHeaders, json } from '../_shared/utils/responses/CORSUtility.ts'
 import { CONFLICT_MESSAGE, updateUnchanged } from '../_shared/services/rows/RowConflictService.ts'
@@ -47,6 +49,65 @@ async function saveAssignments(
   return sameEntries(stored, wanted) ? null : CONFLICT_MESSAGE
 }
 
+const COVER_FOLDER = 'covers/'
+
+/** Puts one cover on every item of a program, or clears it when `coverPath` is null. */
+async function saveProgramCover(
+  supabase: ReturnType<typeof serviceClient>,
+  cover: { program?: unknown; coverPath?: unknown }
+): Promise<Response> {
+  const program = typeof cover.program === 'string' ? cover.program.trim() : ''
+  const coverPath = cover.coverPath ?? null
+  if (!program) return json({ ok: false, error: 'Missing program' }, 400)
+  if (
+    coverPath !== null &&
+    (typeof coverPath !== 'string' || !coverPath.startsWith(COVER_FOLDER))
+  ) {
+    return json({ ok: false, error: 'Invalid cover' }, 400)
+  }
+
+  const items = () => supabase.from('content_items')
+  const before = await items().select('thumbnail_url').eq('program', program)
+  if (before.error) return json({ ok: false, error: before.error.message }, 400)
+
+  const { data, error } = await items()
+    .update({ thumbnail_url: coverPath })
+    .eq('program', program)
+    .select('id')
+  if (error) return json({ ok: false, error: error.message }, 400)
+  if (!data.length) return json({ ok: false, error: 'No program has that name' }, 404)
+
+  // The replaced picture is deleted unless an item moved to another program still shows it.
+  const replaced = new Set(before.data.map(row => row.thumbnail_url as string | null))
+  for (const path of replaced) {
+    if (!path || path === coverPath || !path.startsWith(COVER_FOLDER)) continue
+    const used = await items().select('id').eq('thumbnail_url', path).limit(1)
+    if (!used.error && !used.data.length) {
+      await supabase.storage.from('library-media').remove([path])
+    }
+  }
+  return json({ ok: true, program, coverPath }, 200)
+}
+
+/**
+ * The cover an item takes from its program. Undefined leaves the stored one alone, so a program
+ * renamed one item at a time keeps its cover.
+ */
+async function coverFor(
+  supabase: ReturnType<typeof serviceClient>,
+  program: string | null
+): Promise<string | null | undefined> {
+  if (!program) return null
+  const { data } = await supabase
+    .from('content_items')
+    .select('thumbnail_url')
+    .eq('program', program)
+    .not('thumbnail_url', 'is', null)
+    .limit(1)
+    .maybeSingle()
+  return data?.thumbnail_url ?? undefined
+}
+
 Deno.serve(async req => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   if (req.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405)
@@ -72,12 +133,15 @@ Deno.serve(async req => {
     day?: number
     delete?: boolean
     previous?: Record<string, unknown>
+    programCover?: { program?: unknown; coverPath?: unknown }
   }
   try {
     payload = await req.json()
   } catch {
     return json({ ok: false, error: 'Invalid JSON body' }, 400)
   }
+
+  if (payload.programCover) return await saveProgramCover(supabase, payload.programCover)
 
   if (payload.delete) {
     if (!payload.id) return json({ ok: false, error: 'Missing id' }, 400)
@@ -107,6 +171,9 @@ Deno.serve(async req => {
 
   const keepsFile = Boolean(payload.id) && !payload.mediaPath && !payload.url
 
+  const program = payload.program?.trim() || null
+  const cover = await coverFor(supabase, program)
+
   const row = {
     title: payload.title.trim(),
     description: payload.description ?? null,
@@ -117,7 +184,8 @@ Deno.serve(async req => {
     access_level: accessLevel,
     locale: payload.locale || 'en',
     sort: Number.isFinite(payload.sort) ? payload.sort : 0,
-    program: payload.program?.trim() || null,
+    program,
+    ...(cover === undefined ? {} : { thumbnail_url: cover }),
     week: toPosition(payload.week),
     day: toPosition(payload.day),
   }

@@ -153,6 +153,12 @@ export const portal = {
     weekLabel: 'Semana',
     dayLabel: 'Día',
     resourcesGroup: 'Recursos',
+    allPrograms: 'Todos los programas',
+    workoutOne: 'entrenamiento',
+    workoutMany: 'entrenamientos',
+    resourceOne: 'recurso',
+    resourceMany: 'recursos',
+    weekMany: 'semanas',
   },
   nutrition: {
     title: 'Nutrición',
