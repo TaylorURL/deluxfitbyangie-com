@@ -10,7 +10,7 @@ export const home = {
     primaryCtaHref: '#programs',
     secondaryCta: 'Coaching Coming Soon',
     secondaryCtaHref: '/online-coaching#apply',
-    imageAlt: 'Angie mid-squat at a Smith machine, shot from behind',
+    imageAlt: 'Angie holding a dumbbell at each shoulder in a studio portrait',
     facts: [
       { value: '4', label: 'Programs' },
       { value: '$14.99', label: 'A month to start' },
@@ -36,7 +36,7 @@ export const home = {
     ],
     ctaLabel: 'Read My Story',
     ctaHref: '/about',
-    imageAlt: 'Angie coaching a client through a leg-press set',
+    imageAlt: 'Angie seated with both hands on a kettlebell in a studio portrait',
   },
 
   transformationCallout: {

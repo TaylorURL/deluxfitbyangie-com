@@ -7,7 +7,7 @@ export const about = {
     accent: 'siempre quise',
     subhead:
       'Soy Angie, entrenadora personal certificada. Construí DeluxFit para entrenar a las personas como me habría gustado que me entrenaran a mí.',
-    imageAlt: 'Angie acompañando a una clienta en una serie de prensa de piernas',
+    imageAlt: 'Angie sentada sobre un bloque blanco en un retrato de estudio',
   },
   mission: {
     heading: 'Disciplina sobre excusas.',

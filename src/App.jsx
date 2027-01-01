@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import SiteShell from './components/layout/SiteShell'
 import { lazyChunk } from './services/routes/ChunkService'
 import RouteFallback from './components/layout/RouteFallback'
@@ -8,7 +8,7 @@ import { useLocation } from '@/hooks/routes/useLocation'
 import { useContent } from '@/hooks/language/useContent'
 import { useLanguage } from '@/hooks/language/useLanguage'
 import { SITE_SHARE_IMAGE } from './constants/site/SiteConstants'
-import { absoluteUrl } from './utils/site/SiteUtility'
+import { pageHead } from './utils/site/PageHeadUtility'
 
 // Pages with their own header and footer. These match by prefix, so every `/admin/*` page lands
 // in AdminView, which checks for staff (and the database checks again with RLS).
@@ -35,8 +35,8 @@ function matchStandalone(pathname) {
   )
 }
 
-// One static `index.html` serves every path, so the title, description, canonical URL
-// and share card are rewritten here on each route change.
+// The build writes each page's head into its own file. A route change inside the app loads no
+// file, so the title, description, canonical URL and share card are rewritten here.
 function upsertMeta(attribute, name, content) {
   const head = document.head
   let tag = head.querySelector(`meta[${attribute}="${name}"]`)
@@ -76,33 +76,19 @@ function upsertJsonLd(id, data) {
   tag.textContent = JSON.stringify(data)
 }
 
-function breadcrumbFor(routeMeta, canonical, homeName) {
-  if (!routeMeta?.breadcrumb || canonical === absoluteUrl('/')) return null
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: homeName, item: absoluteUrl('/') },
-      { '@type': 'ListItem', position: 2, name: routeMeta.breadcrumb, item: canonical },
-    ],
-  }
-}
-
 function useDocumentMeta(content, pathname, locale) {
-  const normalized = normalizePath(pathname)
-  const routeMeta = content.routes?.[normalized]
-  const isKnownRoute = Boolean(routeMeta) || Boolean(matchStandalone(pathname))
-  const resolved =
-    routeMeta ?? (isKnownRoute ? content.meta : content.routes?.notFound) ?? content.meta
-  const { title, description } = resolved
+  const isStandalone = Boolean(matchStandalone(pathname))
 
   useEffect(() => {
     if (typeof document === 'undefined') return
-    const canonical = absoluteUrl(normalized)
+    const { title, description, canonical, robots, breadcrumb } = pageHead(content, pathname, {
+      isStandalone,
+    })
 
     document.title = title
 
     upsertMeta('name', 'description', description)
+    upsertMeta('name', 'robots', robots)
     upsertLink('canonical', canonical)
 
     upsertMeta('property', 'og:type', 'website')
@@ -118,14 +104,18 @@ function useDocumentMeta(content, pathname, locale) {
     upsertMeta('name', 'twitter:description', description)
     upsertMeta('name', 'twitter:image', SITE_SHARE_IMAGE)
 
-    upsertJsonLd('breadcrumb', breadcrumbFor(routeMeta, canonical, content.nav[0].label))
-  }, [title, description, normalized, locale, routeMeta, content])
+    upsertJsonLd('breadcrumb', breadcrumb)
+  }, [content, pathname, isStandalone, locale])
 }
 
 // A hash is left alone: the Link component scrolls to the anchor itself.
+// The first page is left alone too: it was on screen, and may have been scrolled, before the app ran.
 function useScrollToTopOnNavigate(pathname, hash) {
+  const shownPath = useRef(pathname)
   useEffect(() => {
     if (typeof window === 'undefined') return
+    if (shownPath.current === pathname) return
+    shownPath.current = pathname
     if (hash) return
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' })
     // Scrolling alone leaves a screen reader where the last page was, so focus moves too.

@@ -342,19 +342,31 @@ export default function DecryptedText({
       {...animateProps}
       {...props}
     >
-      <span className="sr-only">{displayText}</span>
-
-      <span aria-hidden="true">
-        {displayText.split('').map((char, index) => {
-          const isRevealedOrDone = revealedIndices.has(index) || (!isAnimating && isDecrypted)
-
-          return (
-            <span key={index} className={isRevealedOrDone ? className : encryptedClassName}>
-              {char}
-            </span>
-          )
-        })}
-      </span>
+      {!isAnimating && isDecrypted ? (
+        <span className={className}>{text}</span>
+      ) : (
+        <>
+          <span className="sr-only">{text}</span>
+          {/* The real letters hold the line and each scrambled one is drawn over its own. Scrambled
+              letters have other widths, so in the line themselves they would move the page. */}
+          <span aria-hidden="true">
+            {text.split('').map((char, index) =>
+              revealedIndices.has(index) ? (
+                <span key={index} className={className}>
+                  {char}
+                </span>
+              ) : (
+                <span key={index} className={`relative ${encryptedClassName}`}>
+                  <span className="invisible">{char}</span>
+                  <span className="absolute left-0 top-0 [line-height:normal]">
+                    {displayText[index]}
+                  </span>
+                </span>
+              )
+            )}
+          </span>
+        </>
+      )}
     </motion.span>
   )
 }

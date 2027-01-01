@@ -18,10 +18,11 @@ npm run format:check
 
 ## How the app works
 
-- There is no router library. Public paths are listed in `src/constants/routes/RoutePathConstants.js`. `RouteConstants.js` gives each path a page, `src/utils/routes/RouteUtility.js` matches paths exactly, and `vite.config.js` writes `sitemap.xml` from the same list. To add a page, add a line to both files.
+- There is no router library. Public paths are listed in `src/constants/routes/RoutePathConstants.js`. `RouteConstants.js` gives each path a page, `src/utils/routes/RouteUtility.js` matches paths exactly, and `vite.config.js` writes `sitemap.xml` from the same list. To add a page, add a line to both files, and its title and description to `routes` in both languages' `SiteContentConstants.js`.
 - After sign-in, `?next=` is followed only when it points to this site and the user's role can open it. `//host` is refused.
 - English ships in the entry bundle. Spanish (`src/constants/language/SpanishContentConstants.js`) loads on demand through a dynamic import in `src/services/language/LocaleService.js`. If that import path is wrong, only the Spanish site breaks, and only when it runs, so the build still passes. Load the site in Spanish after moving either file.
-- `scripts/FirstScreenService.js` writes the home hero into the served HTML so it shows before the bundle loads. It copies the markup of `HomeView.jsx`'s hero, so change both together. Other routes and Spanish get a bare root.
+- The build draws every public page into its own HTML file (`scripts/FirstScreenService.js`, through `src/services/rendering/PageRenderService.jsx`), with its own head from `src/utils/site/PageHeadUtility.js`. The app then draws the same page over it, so a component's first render can't depend on `window`. The files are in English; a visitor in another language starts from an empty root.
+- An unknown address gets `404.html` with a 404 status. The signed-in pages get `app.html`, an empty shell marked `noindex`. `vercel.json` lists their paths, so a new path in `STANDALONE_ROUTES` (`src/App.jsx`) needs adding there too.
 - WebGL backgrounds draw a single frame when the browser renders in software (`src/services/rendering/SoftwareRendererService.js`).
 - UI components come from `packages/deluxfit-design-system` through the `@deluxfit/ds` alias. They are used straight from source, with no build step.
 

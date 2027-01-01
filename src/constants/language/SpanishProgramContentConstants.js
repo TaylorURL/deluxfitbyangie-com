@@ -305,7 +305,7 @@ export const session = {
 export const training = {
   hero: {
     eyebrow: 'Programa de Entrenamiento en Vivo',
-    heading: 'Lo más cercano a lo presencial.',
+    heading: 'Entrenamiento en vivo, lo más cercano a lo presencial.',
     accent: 'a lo presencial',
     subhead: 'Entrenamiento en vivo por Zoom, con Angie presente toda la sesión, a $50 por sesión.',
     primaryCta: 'Empezar',

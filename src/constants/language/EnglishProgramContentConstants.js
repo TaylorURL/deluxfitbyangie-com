@@ -295,7 +295,7 @@ export const session = {
 export const training = {
   hero: {
     eyebrow: 'Live Online Training Program',
-    heading: 'The closest thing to in-person.',
+    heading: 'Live training, the closest thing to in-person.',
     accent: 'in-person',
     subhead:
       'Ongoing live training over Zoom, with Angie present for the whole session, at $50 a session.',
