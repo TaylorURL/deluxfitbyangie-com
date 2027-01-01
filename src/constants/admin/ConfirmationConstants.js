@@ -25,6 +25,14 @@ export function deleteLibraryItemPrompt(item) {
   }
 }
 
+export function removeCoverPrompt(program) {
+  return {
+    title: 'Remove This Cover?',
+    body: `“${program.name}” goes back to a DeluxFit photo. Its workouts are not changed.`,
+    confirmLabel: 'Remove Cover',
+  }
+}
+
 export function turnOffPromoCodePrompt(code) {
   return {
     title: 'Turn Off This Code?',

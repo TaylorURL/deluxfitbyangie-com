@@ -17,6 +17,7 @@ The browser talks to Postgres directly. Row level security (RLS) is the only thi
 ## Storage
 
 - Every storage bucket is private. `signed-url` is the only way to reach a file. It gives a 30-minute link, and only for files the caller may see: their own uploads, attachments in their own thread, or library media assigned to them or covered by `has_entitlement()`.
+- A program is a name shared by library items, not a table. Its cover is a `library-media` path under `covers/`, stored in `thumbnail_url` on every item with that name. `upsert-content` sets it, and a new item takes its program's cover.
 
 ## Payments
 

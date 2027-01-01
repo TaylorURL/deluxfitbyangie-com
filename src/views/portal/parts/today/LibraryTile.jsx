@@ -34,7 +34,7 @@ export default function LibraryTile({ content, hasAccess, onNavigate }) {
                 <li key={item.id}>
                   <button
                     type="button"
-                    onClick={() => onNavigate('library')}
+                    onClick={() => onNavigate('library', item.program)}
                     className="group flex h-full w-full items-start gap-3 rounded-df-md bg-df-surface-2 p-4 text-left shadow-df-sm transition-shadow duration-df-base ease-df-out hover:shadow-df-md"
                   >
                     <span

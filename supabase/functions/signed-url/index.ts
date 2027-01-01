@@ -68,25 +68,29 @@ async function isAllowed(
   if (msg) return true
 
   // This client skips RLS, so the access rule for library items is checked here.
-  const { data: item } = await supabase
+  // A file belongs to one item; a program's cover is shared by all of its items.
+  const { data: files } = await supabase
     .from('content_items')
     .select('id, access_level')
     .eq('media_path', path)
-    .maybeSingle()
-  if (item) {
-    if (item.access_level === 'public') return true
-    const { data: assignment } = await supabase
+  const { data: covered } = await supabase
+    .from('content_items')
+    .select('id, access_level')
+    .eq('thumbnail_url', path)
+  const items = [...(files ?? []), ...(covered ?? [])]
+  if (items.length) {
+    const levels = new Set(items.map(item => item.access_level))
+    if (levels.has('public')) return true
+    const { data: assigned } = await supabase
       .from('content_assignments')
-      .select('id')
-      .eq('content_id', item.id)
+      .select('content_id')
       .eq('user_id', userId)
-      .maybeSingle()
-    if (assignment) return true
-    const { data: entitled } = await supabase.rpc('has_entitlement', {
-      uid: userId,
-      needed: item.access_level,
-    })
-    if (entitled === true) return true
+    const ids = new Set(items.map(item => item.id))
+    if (assigned?.some(row => ids.has(row.content_id))) return true
+    for (const needed of levels) {
+      const { data: entitled } = await supabase.rpc('has_entitlement', { uid: userId, needed })
+      if (entitled === true) return true
+    }
   }
 
   return false
