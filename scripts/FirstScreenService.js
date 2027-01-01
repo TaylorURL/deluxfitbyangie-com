@@ -1,27 +1,32 @@
-// Writes the English home page's first screen into a template in the served HTML, so it shows before the bundle runs.
-// The markup mirrors HomeView.jsx's hero; change both together or the app lands a few pixels off.
-import { readFileSync, writeFileSync } from 'node:fs'
+// Writes every public page into its own file under dist, with its own head and its content already in
+// the HTML, so a search engine or a slow phone has the page before the bundle runs. The app then draws
+// the same page over it. `404.html` answers unknown addresses, and `app.html` is the empty shell the
+// signed-in pages load (see the rewrites in vercel.json).
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import Beasties from 'beasties'
 import { createServer } from 'vite'
 
 const distDir = fileURLToPath(new URL('../dist/', import.meta.url))
-const dist = fileURLToPath(new URL('../dist/index.html', import.meta.url))
 
 const server = await createServer({
+  mode: 'production',
   server: { middlewareMode: true },
   appType: 'custom',
   logLevel: 'error',
 })
-let hero
+let pages
+let notFound
 let locales
+let appTitle
 try {
-  ;({
-    default: {
-      home: { hero },
-    },
-  } = await server.ssrLoadModule('/src/constants/language/EnglishContentConstants.js'))
+  const renderer = await server.ssrLoadModule('/src/services/rendering/PageRenderService.jsx')
+  ;({ pages, notFound } = await renderer.renderPages())
   ;({ LOCALES: locales } = await server.ssrLoadModule('/src/services/language/LocaleService.js'))
+  const { default: english } = await server.ssrLoadModule(
+    '/src/constants/language/EnglishContentConstants.js'
+  )
+  appTitle = english.brand.fullName
 } finally {
   await server.close()
 }
@@ -33,42 +38,33 @@ const escape = text =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
 
-const BUTTON =
-  'group relative inline-flex select-none items-center justify-center gap-2 rounded-df-sm text-center font-700 uppercase tracking-[0.1em] transition-[background-color,color,border-color,box-shadow] duration-df-fast ease-df-out disabled:pointer-events-none disabled:opacity-45 h-df-control-lg px-7 text-[13px] w-full sm:w-auto'
-const PRIMARY = `${BUTTON} border border-df-accent-deep bg-df-accent text-df-on-accent shadow-df-key hover:bg-df-accent-deep hover:shadow-df-key-soft`
-const SECONDARY = `${BUTTON} border border-df-border-strong bg-df-surface-2 text-df-text shadow-df-key-soft hover:border-df-border-hover hover:bg-df-surface-3`
-const ARROW =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>'
+/* Replaces exactly one match, and stops the build when index.html no longer has it. The replacement
+   is a function so a `$` in a price is never read as a pattern. */
+function swap(html, pattern, replacement) {
+  if (!html.match(pattern)) throw new Error(`dist/index.html carries nothing matching ${pattern}`)
+  return html.replace(pattern, () => replacement)
+}
 
-const last = hero.headline.length - 1
-const lines = hero.headline
-  .map(
-    (line, index) =>
-      `${index > 0 ? ' ' : ''}<span class="block df-first-line${
-        index === last ? ' text-df-accent-bright' : ''
-      }">${escape(line)}</span>`
-  )
-  .join('')
+const jsonLd = (id, data) =>
+  `<script type="application/ld+json" data-jsonld="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 
-const badge = `<span class="inline-flex items-center gap-3 text-[11px] font-700 uppercase tracking-[0.22em] text-df-accent-bright"><span class="h-px w-7 bg-df-accent" aria-hidden="true"></span><span class="inline-block">${escape(hero.badge)}</span></span>`
-
-const photo = `<figure class="relative overflow-hidden rounded-df-lg border border-df-border-strong bg-df-surface aspect-[4/5]"><img src="/brand/studio-portrait-dumbbells.webp" srcset="/brand/studio-portrait-dumbbells-480.webp 480w, /brand/studio-portrait-dumbbells-800.webp 800w, /brand/studio-portrait-dumbbells-1200.webp 1200w, /brand/studio-portrait-dumbbells.webp 1600w" sizes="(min-width: 640px) 18rem, 15rem" width="1600" height="2240" alt="${escape(hero.imageAlt)}" loading="eager" fetchpriority="high" decoding="sync" onerror="window.__dfPhotoAsk(this)" onload="window.__dfPhotoArrived(this)" class="absolute inset-0 h-full w-full object-cover"><div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_70%_15%,var(--df-accent-wash),transparent_70%)] mix-blend-overlay"></div><div aria-hidden="true" class="pointer-events-none absolute inset-0 rounded-df-lg ring-1 ring-inset ring-df-glass-border"></div></figure>`
-
-const shell = `<div id="df-first-screen" class="min-h-dvh"><div class="flex min-h-dvh flex-col"><main class="min-h-dvh flex-1"><section id="top" data-theme="dark" class="relative isolate overflow-hidden bg-df-bg text-df-text"><div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_45%_at_80%_5%,var(--df-accent-wash-soft),transparent_60%)]"></div><div class="mx-auto w-full px-5 sm:px-6 lg:px-8 max-w-6xl pb-12 pt-[calc(var(--df-header-height)+1.5rem)] sm:pb-16 lg:pb-20"><div class="grid items-end gap-10 lg:grid-cols-[1.45fr_1fr] lg:gap-14"><div class="min-w-0">${badge}<h1 class="font-400 mt-6 pb-[0.14em] font-display text-[clamp(2.75rem,10vw,6.5rem)] uppercase leading-[0.86] tracking-[-0.015em] text-df-text sm:mt-8">${lines}</h1><p class="mt-6 max-w-xl text-base leading-relaxed text-df-text-muted sm:mt-8 sm:text-lg">${escape(hero.subhead)}</p><div class="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row"><a href="${escape(hero.primaryCtaHref)}" class="${PRIMARY}">${escape(hero.primaryCta)}${ARROW}</a><a href="${escape(hero.secondaryCtaHref)}" class="${SECONDARY}">${escape(hero.secondaryCta)}</a></div></div><div class="relative mx-auto w-full max-w-[15rem] sm:max-w-[18rem] lg:mx-0 lg:justify-self-end df-first-photo">${photo}</div></div></div></section></main></div></div>`
-
-/* The shell holds the hero at the app's opening offset so the app's first frame matches it. */
+/* The drawn page holds its entrance at the first frame, and the app plays it. With reduced motion, or
+   with no script to play it, everything stands in its final place. */
+const AT_REST =
+  '[data-df-drawn] [style*="transform"]{transform:none!important}[data-df-drawn] [style*="opacity:0;"]{opacity:1!important}'
 const style =
-  '<style>@media (prefers-reduced-motion:no-preference){.df-first-line{transform:translateY(.4em)}.df-first-photo{transform:translateY(20px)}}</style>'
+  `<style>[data-df-drawn] *{animation-play-state:paused!important}.df-other-language #root{visibility:hidden}` +
+  `@media (prefers-reduced-motion:reduce){${AT_REST}}</style>` +
+  `<noscript><style>${AT_REST}</style></noscript>`
 
-/* Runs in the head: restores the hero preload on the home page only, srcset and sizes before href. */
+/* The files are in English. A visitor who reads the site in another language gets an empty root, which
+   the app fills, so no page shows one language and then the other. */
 const codes = JSON.stringify(Object.keys(locales))
-const guard = `<script>(function(){try{var p=location.pathname.replace(/\\/+$/,"")||"/";var l=null;try{l=localStorage.getItem("deluxfit:locale")}catch(e){}if(!l){var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<t.length;i++){var b=String(t[i]||"").toLowerCase().split("-")[0];if(${codes}.indexOf(b)>=0){l=b;break}}}if(p!=="/"||(l&&l!=="en")){document.documentElement.classList.add("df-no-first-screen");return}var k=document.querySelector("link[data-df-href]");if(!k)return;var s=k.getAttribute("data-df-imagesrcset");if(s)k.setAttribute("imagesrcset",s);var z=k.getAttribute("data-df-imagesizes");if(z)k.setAttribute("imagesizes",z);k.setAttribute("href",k.getAttribute("data-df-href"))}catch(e){}})()</script>`
+const guard = `<script>(function(){try{var l=null;try{l=localStorage.getItem("deluxfit:locale")}catch(e){}if(!l){var t=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<t.length;i++){var b=String(t[i]||"").toLowerCase().split("-")[0];if(${codes}.indexOf(b)>=0){l=b;break}}}if(l&&l!=="en")document.documentElement.classList.add("df-other-language")}catch(e){}})()</script>`
+const clear = `<script>(function(){var d=document.documentElement;if(!d.classList.contains("df-other-language"))return;document.getElementById("root").textContent="";d.classList.remove("df-other-language")})()</script>`
 
-/* Clones the template into the root as soon as it is parsed, so the first frame shows it. */
-const insert = `<script>(function(){try{if(document.documentElement.classList.contains("df-no-first-screen"))return;var t=document.getElementById("df-first-screen-source");var r=document.getElementById("root");if(t&&r)r.appendChild(t.content.cloneNode(true))}catch(e){}})()</script>`
-
-/* The app does not render the shell's hero image, so this copies ImageUtility.js's retry as an onerror
-   attribute and reports only if the image never loads. */
+/* The app's own image retry (ImageUtility.js) is not running yet, so this copies it for the images in
+   the file and reports only if one never loads. */
 const photoGuard =
   `<script>(function(){` +
   `var DELAYS=[350,1400,5000,15000];var waiting=[];var watching=false;` +
@@ -99,16 +95,10 @@ const photoGuard =
   `img.dataset.retrySpent=String(spent+1);` +
   `setTimeout(function(){askAgain(img)},DELAYS[spent])}})()</script>`
 
-let html = readFileSync(dist, 'utf8')
-if (!html.includes('<div id="root"></div>'))
-  throw new Error('dist/index.html carries no empty root')
-if (!html.includes('data-df-href='))
-  throw new Error('dist/index.html carries no parked hero preload for the guard to hand back')
-html = html.replace(
-  '<div id="root"></div>',
-  `${photoGuard}<template id="df-first-screen-source">${shell}</template><div id="root"></div>${insert}`
-)
-html = html.replace('</head>', `${style}${guard}</head>`)
+const ROOT = '<div id="root"></div>'
+
+let html = readFileSync(`${distDir}index.html`, 'utf8')
+if (!html.includes(ROOT)) throw new Error('dist/index.html carries no empty root')
 
 const entry = html.match(/^[ \t]*<script type="module" crossorigin src="([^"]+)"><\/script>\n/m)
 if (!entry) throw new Error('dist/index.html carries no module entry')
@@ -142,21 +132,6 @@ const boot =
   `      })\n` +
   `    }))</script>\n`
 html = html.replace(tag, boot)
-
-/* Inlines the shell's rules so the first frame does not wait on the stylesheet. Rules on data- and aria-
-   attributes and the font faces go too, since nothing in the build matches them yet. */
-const inlined = await new Beasties({
-  path: distDir,
-  publicPath: '/',
-  preload: 'media',
-  pruneSource: false,
-  inlineFonts: true,
-  preloadFonts: false,
-  allowRules: [/\[(data|aria)-/],
-  reduceInlineStyles: false,
-  mergeStylesheets: false,
-  logLevel: 'silent',
-}).process(html)
 
 /* A failed stylesheet retries once, then reads the current document for the new hashed name instead of
    reloading, since the one reload per visit may already be spent. */
@@ -193,16 +168,120 @@ const sheetGuard =
   `if(applied(href))return;if(n>2)return fromCurrentDocument(href);` +
   `setTimeout(function(){add(href,function(){window.__dfStylesheetGone(this)})},n*600)}})()</script>`
 
-// Beasties adds this marker to the element it treats as the document; the page does not need it.
-let out = inlined.replace(' data-beasties-container', '')
+const SHEET = /<link rel="stylesheet"[^>]*>/
+const PROGRAMS = /<script type="application\/ld\+json" data-jsonld="programs">([\s\S]*?)<\/script>/
+const programs = JSON.parse(html.match(PROGRAMS)[1]).itemListElement.map(({ item }) => item)
 
-const sheet = out.match(/<link rel="stylesheet"[^>]*media="print" onload="this\.media='all'">/)
-if (!sheet) throw new Error('dist/index.html carries no deferred stylesheet to cover')
-out = out.replace(
-  sheet[0],
-  sheetGuard +
-    sheet[0].slice(0, -1) +
-    ' data-df-recovers onerror="window.__dfStylesheetGone(this)">'
-)
+/* Each page's program is described on that page; the home page lists all four. */
+function programFor({ path, head }) {
+  if (path === '/') return null
+  const program = programs.find(({ url }) => url === head.canonical)
+  return program ? { '@context': 'https://schema.org', ...program } : null
+}
 
-writeFileSync(dist, out)
+function withHead(page) {
+  const { title, description, canonical, robots, breadcrumb } = page.head
+  let out = html
+  out = swap(out, /<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`)
+  const metas = [
+    ['name', 'description', description],
+    ['name', 'robots', robots],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:url', canonical],
+    ['name', 'twitter:title', title],
+    ['name', 'twitter:description', description],
+  ]
+  for (const [attribute, name, content] of metas) {
+    out = swap(
+      out,
+      new RegExp(`<meta\\s+${attribute}="${name}"\\s+content="[^"]*"\\s*/?>`),
+      `<meta ${attribute}="${name}" content="${escape(content)}">`
+    )
+  }
+  out = swap(
+    out,
+    /<link rel="canonical"[^>]*>/,
+    `<link rel="canonical" href="${escape(canonical)}">`
+  )
+  if (page.path !== '/') {
+    const program = programFor(page)
+    const described = [
+      program && jsonLd('program', program),
+      breadcrumb && jsonLd('breadcrumb', breadcrumb),
+    ]
+    out = swap(out, PROGRAMS, described.filter(Boolean).join(''))
+  }
+  return out
+}
+
+/* React writes its preloads at the top of the page. Only the main photo's is worth having, and it
+   belongs in the head, ahead of the fonts. */
+function splitPreloads(markup) {
+  const links = []
+  const body = markup.replace(/<link rel="preload" as="image"[^>]*>/g, link => {
+    if (/fetchpriority="high"/i.test(link)) links.push(link)
+    return ''
+  })
+  return { body, preloads: links.join('') }
+}
+
+async function writePage(file, page) {
+  if (!/<h1[\s>]/.test(page.html)) throw new Error(`${page.path} was drawn without its heading`)
+  const { body, preloads } = splitPreloads(page.html)
+  const drawn = body
+    .replace('<div ', '<div data-df-drawn ')
+    .replace(
+      /<img /g,
+      '<img onerror="window.__dfPhotoAsk(this)" onload="window.__dfPhotoArrived(this)" '
+    )
+  let out = withHead(page)
+  out = swap(out, ROOT, `${photoGuard}<div id="root">${drawn}</div>${clear}`)
+  out = swap(out, '</head>', `${style}${guard}</head>`)
+  out = swap(out, /<link\s+rel="preload"\s+as="font"/, `${preloads}<link rel="preload" as="font"`)
+
+  /* Inlines the page's rules so the first frame does not wait on the stylesheet. Rules on data- and
+     aria- attributes and the font faces go too, since the app sets those after this runs. */
+  out = await new Beasties({
+    path: distDir,
+    publicPath: '/',
+    preload: 'media',
+    pruneSource: false,
+    inlineFonts: true,
+    preloadFonts: false,
+    allowRules: [/\[(data|aria)-/],
+    reduceInlineStyles: false,
+    mergeStylesheets: false,
+    logLevel: 'silent',
+  }).process(out)
+  // Beasties adds this marker to the element it treats as the document; the page does not need it.
+  out = out.replace(' data-beasties-container', '')
+  if (!/<link rel="stylesheet"[^>]*media="print"/.test(out))
+    throw new Error(`${file} carries no deferred stylesheet to cover`)
+  writeFileSync(`${distDir}${file}`, guardSheet(out))
+}
+
+function guardSheet(out) {
+  const [sheet] = out.match(SHEET)
+  const guarded = `${sheet.slice(0, -1)} data-df-recovers onerror="window.__dfStylesheetGone(this)">`
+  return swap(out, SHEET, sheetGuard + guarded)
+}
+
+/* Neither file is a page of its own, so neither names an address for itself. */
+const withoutAddress = out =>
+  out.replace(/<link rel="canonical"[^>]*>/, '').replace(/<meta property="og:url"[^>]*>/, '')
+
+for (const page of pages) {
+  const folder = page.path === '/' ? '' : `${page.path.slice(1)}/`
+  mkdirSync(`${distDir}${folder}`, { recursive: true })
+  await writePage(`${folder}index.html`, page)
+}
+
+await writePage('404.html', notFound)
+writeFileSync(`${distDir}404.html`, withoutAddress(readFileSync(`${distDir}404.html`, 'utf8')))
+
+let shell = html
+shell = swap(shell, /<title>[^<]*<\/title>/, `<title>${escape(appTitle)}</title>`)
+shell = swap(shell, /<meta\s+name="robots"[^>]*>/, '<meta name="robots" content="noindex">')
+shell = swap(shell, PROGRAMS, '')
+writeFileSync(`${distDir}app.html`, guardSheet(withoutAddress(shell)))

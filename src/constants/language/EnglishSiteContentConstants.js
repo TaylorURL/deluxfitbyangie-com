@@ -16,7 +16,7 @@ export const routes = {
     breadcrumb: 'Home',
   },
   '/about': {
-    title: 'About Angie: Certified Personal Trainer',
+    title: 'About Angie: Certified Personal Trainer | DeluxFit',
     description:
       'Meet Angie: a certified personal trainer who builds every program around the person. Her story, her credentials, and how she coaches.',
     breadcrumb: 'About',
@@ -28,49 +28,49 @@ export const routes = {
     breadcrumb: 'Membership',
   },
   '/online-coaching': {
-    title: 'Personalized Online Coaching: Coming Soon',
+    title: 'Personalized Online Coaching: Coming Soon | DeluxFit',
     description:
-      'Personalized online coaching with Angie is paused and coming soon: a workout plan, a training schedule, and monthly progress reviews built around your goals.',
+      'Personalized online coaching with Angie is coming soon: a workout plan, a training schedule, and monthly progress reviews built around your goals.',
     breadcrumb: 'Online Coaching',
   },
   '/single-session': {
-    title: 'Single Live Training Session: $75',
+    title: 'Single Live Training Session: $75 | DeluxFit',
     description:
       'One private 45 to 60 minute live session with Angie over video. Learn technique, fix your form, and try Delux Fit before you commit.',
     breadcrumb: 'Single Session',
   },
   '/training': {
-    title: 'Live Online Personal Training: $50 a Session',
+    title: 'Live Online Personal Training: $50 a Session | DeluxFit',
     description:
       'Ongoing live personal training over Zoom with Angie coaching every rep, at $50 a session. The closest thing to training with her in person.',
     breadcrumb: 'Live Training',
   },
   '/testimonials': {
-    title: 'Client Stories and Transformations',
+    title: 'Client Stories and Transformations | DeluxFit by Angie',
     description:
       'Success stories, reviews, and before and after photos from the people who finished a DeluxFit program, in their own words and with permission.',
     breadcrumb: 'Testimonials',
   },
   '/contact': {
-    title: 'Contact Angie',
+    title: 'Contact Angie | DeluxFit by Angie',
     description:
       'Questions about the membership, online coaching, or live training? Send Angie a message and she will get back to you by email personally.',
     breadcrumb: 'Contact',
   },
   '/privacy': {
-    title: 'Privacy Policy',
+    title: 'Privacy Policy | DeluxFit by Angie',
     description:
       'What DeluxFit by Angie collects, what it is used for, who else holds it, how long it is kept, and how to have it deleted.',
     breadcrumb: 'Privacy',
   },
   '/terms': {
-    title: 'Terms of Service',
+    title: 'Terms of Service | DeluxFit by Angie',
     description:
       'Billing, cancellation, rescheduling, refunds, and health terms for a DeluxFit membership, coaching, or a live training session.',
     breadcrumb: 'Terms',
   },
   notFound: {
-    title: 'Page Not Found',
+    title: 'Page Not Found | DeluxFit by Angie',
     description:
       'This page does not exist. Head back to the programs to find the membership or live training with Angie.',
     breadcrumb: 'Not Found',

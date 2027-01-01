@@ -49,7 +49,7 @@ export default function AboutView() {
         <AnimatedBackdrop variant="aurora" opacity={0.4} />
         <Container size="lg">
           <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
-            <Reveal className="relative">
+            <Reveal onMount fade={false} className="relative">
               <div
                 aria-hidden="true"
                 className="absolute -inset-4 -z-10 rounded-df-2xl bg-df-accent-soft blur-3xl"
@@ -62,7 +62,7 @@ export default function AboutView() {
               />
             </Reveal>
 
-            <Reveal delay={0.1} className="flex flex-col items-start">
+            <Reveal onMount fade={false} delay={0.1} className="flex flex-col items-start">
               <SectionEyebrow>{about.hero.eyebrow}</SectionEyebrow>
               <SplitHeading
                 as="h1"

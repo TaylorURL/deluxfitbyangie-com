@@ -3,10 +3,11 @@
   "buildCommand": "npm run build",
   "installCommand": "npm ci",
   "outputDirectory": "dist",
+  "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/((?!assets/|fonts/|brand/|art/)(?!.*\\.[^/]*$).*)",
-      "destination": "/index.html"
+      "source": "/:page(portal|admin|login|signup|reset-password|update-password)/:rest*",
+      "destination": "/app.html"
     }
   ],
   "headers": [

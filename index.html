@@ -31,8 +31,8 @@
       content="Memberships and live one-on-one training with certified personal trainer Angie, with personalized online coaching coming soon. Discipline over excuses."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <!-- The shell is served for every path; App.jsx rewrites this canonical and the
-         share card on each route change. -->
+    <!-- Written for the home page. scripts/FirstScreenService.js writes each other page's own head
+         into its file, and App.jsx rewrites it on a route change. -->
     <link rel="canonical" href="https://www.deluxfitbyangie.com/" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -65,7 +65,7 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "HealthAndBeautyBusiness",
+        "@type": "Organization",
         "@id": "https://www.deluxfitbyangie.com/#organization",
         "name": "DeluxFit by Angie",
         "alternateName": "Delux Fit",
@@ -74,7 +74,6 @@
         "image": "https://www.deluxfitbyangie.com/og.png",
         "slogan": "Discipline over excuses",
         "description": "Fitness memberships and live one-on-one training with certified personal trainer Angie, with personalized online coaching coming soon.",
-        "priceRange": "$14.99 - $150",
         "founder": {
           "@type": "Person",
           "name": "Angie",
@@ -93,7 +92,7 @@
         "publisher": { "@id": "https://www.deluxfitbyangie.com/#organization" }
       }
     </script>
-    <script type="application/ld+json">
+    <script type="application/ld+json" data-jsonld="programs">
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -184,16 +183,6 @@
       }
     </script>
 
-    <!-- Preloads the hero photo, which sits in a lazy chunk, ahead of the fonts. The href waits
-         in data- attributes so other routes skip it; scripts/FirstScreenService.js restores them on the hero page. -->
-    <link
-      rel="preload"
-      as="image"
-      fetchpriority="high"
-      data-df-href="/brand/studio-portrait-dumbbells.webp"
-      data-df-imagesrcset="/brand/studio-portrait-dumbbells-480.webp 480w, /brand/studio-portrait-dumbbells-800.webp 800w, /brand/studio-portrait-dumbbells-1200.webp 1200w, /brand/studio-portrait-dumbbells.webp 1600w"
-      data-df-imagesizes="(min-width: 1024px) 28rem, (min-width: 640px) 22rem, 16rem"
-    />
     <!-- Starts the two first-screen fonts beside the bundle instead of after the stylesheet. -->
     <link
       rel="preload"

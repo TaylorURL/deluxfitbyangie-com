@@ -55,8 +55,16 @@ export function importChunk(load) {
   })
 }
 
+// `preload` fetches the page ahead of rendering it. Once it has, the component resolves at once,
+// so the page's first render is the page and not its placeholder.
 export function lazyChunk(load) {
-  return lazy(() => importChunk(load))
+  let ready = null
+  const Page = lazy(() => (ready ? { then: resolve => resolve(ready) } : importChunk(load)))
+  Page.preload = () =>
+    importChunk(load).then(module => {
+      ready = module
+    })
+  return Page
 }
 
 /** A component that is only decoration: when its file can't load, nothing is drawn in its place. */

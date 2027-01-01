@@ -15,7 +15,7 @@ export const routes = {
     breadcrumb: 'Inicio',
   },
   '/about': {
-    title: 'Sobre Angie: Entrenadora Personal Certificada',
+    title: 'Sobre Angie: Entrenadora Personal Certificada | DeluxFit',
     description:
       'Conoce a Angie: entrenadora personal certificada que construye cada programa alrededor de la persona. Su historia, sus credenciales y su método.',
     breadcrumb: 'Sobre Angie',
@@ -27,49 +27,49 @@ export const routes = {
     breadcrumb: 'Membresía',
   },
   '/online-coaching': {
-    title: 'Coaching Online Personalizado: Próximamente',
+    title: 'Coaching Online Personalizado: Próximamente | DeluxFit',
     description:
-      'El coaching online personalizado con Angie está en pausa y llega pronto: un plan de entrenamiento, un calendario y revisiones mensuales hechos para tus metas.',
+      'El coaching online personalizado con Angie llega pronto: un plan de entrenamiento, un calendario y revisiones mensuales hechos para tus metas.',
     breadcrumb: 'Coaching Online',
   },
   '/single-session': {
-    title: 'Sesión de Entrenamiento en Vivo: $75',
+    title: 'Sesión de Entrenamiento en Vivo: $75 | DeluxFit',
     description:
       'Una sesión privada en vivo de 45 a 60 minutos con Angie por video. Aprende la técnica, corrige tu forma y prueba Delux Fit antes de comprometerte.',
     breadcrumb: 'Sesión Única',
   },
   '/training': {
-    title: 'Entrenamiento Personal en Vivo: $50 por Sesión',
+    title: 'Entrenamiento Personal en Vivo: $50 por Sesión | DeluxFit',
     description:
       'Entrenamiento personal en vivo y continuo por Zoom con Angie guiando cada repetición, a $50 por sesión. Lo más cercano a entrenar en persona.',
     breadcrumb: 'Entrenamiento en Vivo',
   },
   '/testimonials': {
-    title: 'Historias y Transformaciones de Clientes',
+    title: 'Historias y Transformaciones de Clientes | DeluxFit',
     description:
       'Historias de éxito, reseñas y fotos de antes y después de quienes terminaron un programa DeluxFit, en sus propias palabras y con su permiso.',
     breadcrumb: 'Testimonios',
   },
   '/contact': {
-    title: 'Contactar a Angie',
+    title: 'Contactar a Angie | DeluxFit by Angie',
     description:
       '¿Preguntas sobre la membresía, el coaching online o el entrenamiento en vivo? Envía un mensaje y Angie te responderá por correo personalmente.',
     breadcrumb: 'Contacto',
   },
   '/privacy': {
-    title: 'Política de Privacidad',
+    title: 'Política de Privacidad | DeluxFit by Angie',
     description:
       'Qué recoge DeluxFit by Angie, para qué se usa, quién más lo guarda, cuánto tiempo se conserva y cómo pedir que se borre.',
     breadcrumb: 'Privacidad',
   },
   '/terms': {
-    title: 'Términos del Servicio',
+    title: 'Términos del Servicio | DeluxFit by Angie',
     description:
       'Facturación, cancelación, cambios de fecha, reembolsos y términos de salud de la membresía, el coaching y las sesiones en vivo.',
     breadcrumb: 'Términos',
   },
   notFound: {
-    title: 'Página No Encontrada',
+    title: 'Página No Encontrada | DeluxFit by Angie',
     description:
       'Esta página no existe. Vuelve a los programas para encontrar la membresía o el entrenamiento en vivo con Angie.',
     breadcrumb: 'No Encontrada',

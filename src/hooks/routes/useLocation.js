@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useState } from 'react'
 
+// The build renders each page without a browser, so it says which page that is.
+let builtPath = '/'
+
+export function setBuiltPath(path) {
+  builtPath = path
+}
+
 function readLocation() {
   if (typeof window === 'undefined') {
-    return { pathname: '/', hash: '' }
+    return { pathname: builtPath, hash: '' }
   }
   return { pathname: window.location.pathname || '/', hash: window.location.hash || '' }
 }
